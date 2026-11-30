@@ -100,7 +100,7 @@ jobs:
             repo_structure_validation_warning_only: true
     steps:
       - name: Run deployment repo validation
-        uses: pagopa/interop-infra-commons/.github/actions/deployment-repo-validation@a61e0728b88ff1096b8f114cf62c9df5f3b3bed6
+        uses: pagopa/interop-infra-commons/.github/actions/deployment-repo-validation@d2b13cc41226bd2f4430a305fb18822180114fdc
         with:
           environment: ${{ matrix.environment }}
           infra_commons_tag: ${{ matrix.infra_commons_tag }}
