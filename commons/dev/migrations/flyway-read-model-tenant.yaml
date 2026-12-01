@@ -144,7 +144,7 @@ migrations:
       GRANT USAGE ON SCHEMA "${NAMESPACE}_tenant" to "${NAMESPACE}_delegation_process_user";    
       GRANT USAGE ON SCHEMA "${NAMESPACE}_tenant" to "${NAMESPACE}_eservice_template_process_user";    
       GRANT USAGE ON SCHEMA "${NAMESPACE}_tenant" to "${NAMESPACE}_purpose_process_user";    
-
+   
     V1.3__Index_Schema_Tenant.sql: |-
       CREATE INDEX idx_tenant_mail_tenant_id ON "${NAMESPACE}_tenant".tenant_mail (tenant_id);
       CREATE INDEX idx_tenant_feature_tenant_id ON "${NAMESPACE}_tenant".tenant_feature (tenant_id);
@@ -153,7 +153,7 @@ migrations:
       CREATE INDEX idx_tenant_verified_attribute_tenant_id ON "${NAMESPACE}_tenant".tenant_verified_attribute (tenant_id);
       CREATE INDEX idx_verifier_attr_id ON "${NAMESPACE}_tenant".tenant_verified_attribute_verifier (tenant_verified_attribute_id);
       CREATE INDEX idx_revoker_attr_id ON "${NAMESPACE}_tenant".tenant_verified_attribute_revoker (tenant_verified_attribute_id);
-
+    
     V1.3.1__Grant_Tenant_on_ClientUserUpdater.sql: |-
       GRANT USAGE ON SCHEMA "${NAMESPACE}_tenant" to "${NAMESPACE}_selfcare_client_users_updater_user";
       GRANT SELECT ON TABLE "${NAMESPACE}_tenant".tenant TO "${NAMESPACE}_selfcare_client_users_updater_user";
@@ -239,7 +239,7 @@ migrations:
     V1.6__Add_SelfcareInstitutionType_Tenant.sql: |-
       ALTER TABLE "${NAMESPACE}_tenant".tenant
         ADD COLUMN selfcare_institution_type VARCHAR;
-
+    
     V1.7__Grant_Access_JobPrivateCertifiedAttributesImporter_Tenant.sql: |-
       GRANT USAGE ON SCHEMA "${NAMESPACE}_tenant" to "${NAMESPACE}_private_certified_attributes_importer_user";
       GRANT SELECT ON ALL TABLES IN SCHEMA "${NAMESPACE}_tenant" TO "${NAMESPACE}_private_certified_attributes_importer_user";
@@ -277,16 +277,16 @@ migrations:
       GRANT SELECT, UPDATE, INSERT, DELETE ON TABLE "${NAMESPACE}_tenant".tenant_remote_id TO "${NAMESPACE}_tenant_rmw_user";
       GRANT SELECT ON TABLE "${NAMESPACE}_tenant".tenant_remote_id TO "${NAMESPACE}_tenant_process_user";
       GRANT SELECT ON TABLE "${NAMESPACE}_tenant".tenant_remote_id TO readonly_user;
-
+      
       GRANT USAGE ON SCHEMA "${NAMESPACE}_tenant" TO "${NAMESPACE}_istat_certified_discrete_attributes_importer_user";
       GRANT SELECT ON ALL TABLES IN SCHEMA "${NAMESPACE}_tenant" TO "${NAMESPACE}_istat_certified_discrete_attributes_importer_user";
 
       GRANT SELECT ON TABLE "${NAMESPACE}_tenant".tenant_remote_id TO "${NAMESPACE}_ipa_certified_attributes_importer_user";
-
+    
     V1.8.1__Add_New_Istat_Job_username_GRANTS_Tenant.sql: |-
       GRANT USAGE ON SCHEMA "${NAMESPACE}_tenant" TO "${NAMESPACE}_istat_certified_attributes_importer_user";
       GRANT SELECT ON ALL TABLES IN SCHEMA "${NAMESPACE}_tenant" TO "${NAMESPACE}_istat_certified_attributes_importer_user";
-
+    
     V1.8.2__ipa_Job_username_GRANTS_new_table_Tenant.sql: |-
       GRANT SELECT ON TABLE "${NAMESPACE}_tenant".tenant_certified_discrete_attribute TO "${NAMESPACE}_ipa_certified_attributes_importer_user";
 
