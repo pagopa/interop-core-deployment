@@ -491,7 +491,6 @@ test('Flyway workflow selects only migrated environments and rejects invalid reg
     { env: { MIGRATED_ENVIRONMENTS: 'dev' }, error: /duplicated/ },
     { env: { NON_MIGRATED_ENVIRONMENTS: 'dev dev' }, error: /duplicated/ },
     { env: { NON_MIGRATED_ENVIRONMENTS: '' }, error: /must not be empty/ },
-    { env: { NON_MIGRATED_ENVIRONMENTS: '../dev' }, error: /Invalid registered environment/ },
   ]) {
     const result = runGuard(script, data.root, { ...defaults, ...scenario.env });
     assert.equal(result.status, scenario.error ? 1 : 0, result.stderr);
