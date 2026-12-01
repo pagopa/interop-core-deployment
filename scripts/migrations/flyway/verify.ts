@@ -1,5 +1,7 @@
 import { createHash } from 'node:crypto';
-import { existsSync, readdirSync, statSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { existsSync, mkdtempSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join, relative } from 'node:path';
 import { crc32 } from 'node:zlib';
 import { fail, field, keys, mapping, parseOptions, paths, readSourceConfigMap, scalarText, SourceConfigMapError, sourceConfigMapFiles, yamlDocument, type SourceConfigMap } from './common.js';
@@ -27,6 +29,22 @@ const DEFINITIONS: Record<string, StatusDefinition> = {
   INVALID_GENERATED_FILE: { severity: 'critical', description: 'Generated YAML is invalid or does not contain only a root migrations mapping with domain mappings.' },
 };
 const COLUMNS = ['configMap', 'key', 'sourceChecksum', 'generatedChecksum', 'sourceFile', 'targetFile'];
+
+function printMigrationDiff(source: string, target: string, sourceLabel: string, targetLabel: string): void {
+  const directory = mkdtempSync(join(tmpdir(), 'flyway-diff-'));
+  try {
+    const sourceFile = join(directory, 'source.sql');
+    const targetFile = join(directory, 'target.sql');
+    writeFileSync(sourceFile, source);
+    writeFileSync(targetFile, target);
+    const result = spawnSync('diff', ['-u', '-L', sourceLabel, '-L', targetLabel, sourceFile, targetFile], { encoding: 'utf8' });
+    if (result.error) throw result.error;
+    if (result.status !== 0 && result.status !== 1) fail(`Cannot print migration diff: ${result.stderr || result.signal || result.status}`);
+    process.stderr.write(result.stdout);
+  } finally {
+    rmSync(directory, { recursive: true, force: true });
+  }
+}
 
 function checksum(value: string, mode: ChecksumMode): string | number {
   const raw = `${value}\n`;
@@ -154,6 +172,9 @@ Expected layout: commons/<environment>/configmaps/flyway*.yaml (or .yml)
     if (!existsSync(targetFile)) {
       errors.push(`Missing generated file: ${targetLabel}`);
       rows.push({ status: 'MISSING_GENERATED_FILE', ...location, detail: errors.at(-1)! });
+      for (const [key, value] of Object.entries(source.data)) {
+        printMigrationDiff(value, '', `${sourceLabel}:data.${key}`, `/dev/null (${targetLabel}:${key})`);
+      }
       continue;
     }
 
@@ -177,6 +198,7 @@ Expected layout: commons/<environment>/configmaps/flyway*.yaml (or .yml)
       if (!targetSet.has(migrationName)) {
         errors.push(`${configmapName}: missing migration '${migrationName}'.`);
         rows.push({ status: 'MISSING_IN_GENERATED', ...location, key: migrationName, detail: errors.at(-1)! });
+        printMigrationDiff(source.data[migrationName], '', `${sourceLabel}:data.${migrationName}`, `/dev/null (${targetLabel}:${migrationName})`);
         continue;
       }
       const sourceValue = source.data[migrationName];
@@ -193,6 +215,7 @@ Expected layout: commons/<environment>/configmaps/flyway*.yaml (or .yml)
       if (sourceHash !== targetHash) {
         errors.push(`${configmapName}/${migrationName}: ${mode === 'sha256' ? 'SHA-256' : 'Flyway checksum'} mismatch (source=${sourceHash}, generated=${targetHash}).`);
         rows.push({ status: 'MISMATCH', ...location, ...checksums, detail: errors.at(-1)! });
+        printMigrationDiff(sourceValue, targetValue, `${sourceLabel}:data.${migrationName}`, `${targetLabel}:migrations.${configmapName}.${migrationName}`);
       } else {
         rows.push({ status: 'MATCH', ...location, ...checksums, detail: `${mode === 'sha256' ? 'SHA-256' : 'Flyway CRC32 checksum'} ${sourceHash} identical in source and generated file.` });
         console.log(`MATCH - ${configmapName}/${migrationName} ${mode === 'sha256' ? 'sha256' : 'checksum'}=${sourceHash}`);
@@ -203,6 +226,10 @@ Expected layout: commons/<environment>/configmaps/flyway*.yaml (or .yml)
       if (!sourceSet.has(migrationName)) {
         errors.push(`${configmapName}: unexpected migration '${migrationName}'.`);
         rows.push({ status: 'UNEXPECTED_IN_GENERATED', ...location, key: migrationName, detail: errors.at(-1)! });
+        const value = scalarText(field(targetData, migrationName));
+        if (value !== undefined) {
+          printMigrationDiff('', value, `/dev/null (${sourceLabel}:${migrationName})`, `${targetLabel}:migrations.${configmapName}.${migrationName}`);
+        }
       }
     }
   }

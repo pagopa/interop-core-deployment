@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
-import { isMap, parseDocument } from 'yaml';
+import { isMap, isSeq, parseDocument } from 'yaml';
 import { createHash } from 'node:crypto';
 import { writePhaseReport } from './phase-report.js';
 
@@ -90,12 +90,36 @@ test('both verifiers report mismatches and extra keys', context => {
   assert.equal(run(entrypoints.generate, data.root).status, 0);
   const target = join(data.migrations, 'flyway-test.yaml');
   writeFileSync(target, readFileSync(target, 'utf8').replace('SELECT 1;', 'SELECT 2;') + '    V2__Extra.sql: extra\n');
+  const before = snapshot(data.root);
   for (const script of [entrypoints.crc32, entrypoints.sha256]) {
     const result = run(script, data.root);
     assert.equal(result.status, 1);
     assert.match(result.stderr, /2 error\(s\)/);
     assert.match(result.stderr, /mismatch/);
     assert.match(result.stderr, /unexpected migration 'V2__Extra.sql'/);
+    assert.match(result.stderr, /--- commons\/dev\/configmaps\/flyway-test.yaml:data.V1__Init.sql/);
+    assert.match(result.stderr, /\+\+\+ commons\/dev\/migrations\/flyway-test.yaml:migrations.flyway-test.V1__Init.sql/);
+    assert.match(result.stderr, /^-SELECT 1;$/m);
+    assert.match(result.stderr, /^\+SELECT 2;$/m);
+    assert.match(result.stderr, /^\+extra$/m);
+  }
+  assert.deepEqual(snapshot(data.root), before);
+});
+
+test('both verifiers print SQL deletions for missing migrations and missing values files', context => {
+  const data = fixture();
+  context.after(() => rmSync(data.root, { recursive: true, force: true }));
+  const target = join(data.migrations, 'flyway-test.yaml');
+  for (const missingFile of [false, true]) {
+    if (missingFile) rmSync(target);
+    else writeFileSync(target, 'migrations:\n  flyway-test: {}\n');
+    for (const script of [entrypoints.crc32, entrypoints.sha256]) {
+      const result = run(script, data.root);
+      assert.equal(result.status, 1, result.stderr);
+      assert.match(result.stderr, missingFile ? /Missing generated file/ : /missing migration/);
+      assert.match(result.stderr, /\+\+\+ \/dev\/null/);
+      assert.match(result.stderr, /^-SELECT 1;$/m);
+    }
   }
 });
 
@@ -420,4 +444,83 @@ test('reports escape CSV, replace environment placeholders and reject missing de
   assert.throws(() => writePhaseReport(undefined, 'report', { ...input, rows: [{ status: 'OTHER', detail: 'unknown' }] }), /Undefined report status/);
   assert.equal(writePhaseReport(data.root, 'report', { ...input, rows: [{ status: 'FATAL_ERROR', detail: 'failed' }] }), false);
   assert.equal(JSON.parse(readFileSync(join(data.root, 'report.json'), 'utf8')).success, false);
+});
+
+const guard = parseDocument(readFileSync(join(directory, '../../../.github/workflows/check-flyway-migrations.yaml'), 'utf8'));
+
+function guardScript(name: string): string {
+  const steps = guard.getIn(['jobs', 'check', 'steps']);
+  assert.ok(isSeq(steps));
+  const step = steps.items.find(step => isMap(step) && step.get('name') === name);
+  assert.ok(isMap(step));
+  const script = step.get('run');
+  assert.ok(typeof script === 'string');
+  return script;
+}
+
+function runGuard(script: string, root: string, env: Record<string, string>) {
+  const output = join(root, 'github-output');
+  const summary = join(root, 'github-summary');
+  writeFileSync(output, '');
+  writeFileSync(summary, '');
+  const result = spawnSync('bash', ['-e', '-u', '-o', 'pipefail', '-c', script], {
+    cwd: join(directory, '../../..'),
+    encoding: 'utf8',
+    env: { ...process.env, GITHUB_WORKSPACE: root, GITHUB_OUTPUT: output, GITHUB_STEP_SUMMARY: summary, ...env },
+  });
+  return { ...result, output: readFileSync(output, 'utf8'), summary: readFileSync(summary, 'utf8') };
+}
+
+test('Flyway workflow selects only migrated environments and rejects invalid registries or targets', context => {
+  const data = fixture();
+  context.after(() => rmSync(data.root, { recursive: true, force: true }));
+  const script = guardScript('Select environments');
+  const defaults = {
+    MIGRATED_ENVIRONMENTS: '',
+    NON_MIGRATED_ENVIRONMENTS: 'dev test qa vapt att prod',
+    TARGET_ENVIRONMENT: '',
+  };
+  for (const scenario of [
+    { env: {}, selected: '' },
+    { env: { TARGET_ENVIRONMENT: 'dev' }, selected: '' },
+    { env: { MIGRATED_ENVIRONMENTS: 'dev qa', NON_MIGRATED_ENVIRONMENTS: 'test vapt att prod' }, selected: 'dev qa' },
+    { env: { MIGRATED_ENVIRONMENTS: 'dev\tqa', NON_MIGRATED_ENVIRONMENTS: 'test', TARGET_ENVIRONMENT: 'qa' }, selected: 'qa' },
+    { env: { MIGRATED_ENVIRONMENTS: 'dev', NON_MIGRATED_ENVIRONMENTS: 'qa', TARGET_ENVIRONMENT: 'qa' }, selected: '' },
+    { env: { TARGET_ENVIRONMENT: 'unknown' }, error: /not registered/ },
+    { env: { TARGET_ENVIRONMENT: 'dev test' }, error: /not registered/ },
+    { env: { MIGRATED_ENVIRONMENTS: 'dev' }, error: /duplicated/ },
+    { env: { NON_MIGRATED_ENVIRONMENTS: 'dev dev' }, error: /duplicated/ },
+    { env: { NON_MIGRATED_ENVIRONMENTS: '' }, error: /must not be empty/ },
+    { env: { NON_MIGRATED_ENVIRONMENTS: '../dev' }, error: /Invalid registered environment/ },
+  ]) {
+    const result = runGuard(script, data.root, { ...defaults, ...scenario.env });
+    assert.equal(result.status, scenario.error ? 1 : 0, result.stderr);
+    if (scenario.error) assert.match(result.stdout, scenario.error);
+    else assert.equal(result.output, `selected=${scenario.selected}\n`);
+  }
+});
+
+test('Flyway workflow runs both checks and continues across environments after failure', context => {
+  const data = fixture();
+  context.after(() => rmSync(data.root, { recursive: true, force: true }));
+  assert.equal(run(entrypoints.generate, data.root).status, 0);
+  const script = guardScript('Validate CRC32 and SHA256');
+  const env = { SELECTED_ENVIRONMENTS: 'dev' };
+  const success = runGuard(script, data.root, env);
+  assert.equal(success.status, 0, success.stderr);
+  assert.match(success.summary, /dev \/ crc32: passed/);
+  assert.match(success.summary, /dev \/ sha256: passed/);
+
+  const target = join(data.migrations, 'flyway-test.yaml');
+  writeFileSync(target, readFileSync(target, 'utf8').replace('SELECT 1;', 'SELECT 2;'));
+  const failure = runGuard(script, data.root, { SELECTED_ENVIRONMENTS: 'qa dev' });
+  assert.equal(failure.status, 1, failure.stderr);
+  for (const environment of ['qa', 'dev']) {
+    for (const mode of ['crc32', 'sha256']) {
+      assert.ok(failure.summary.includes(`${environment} / ${mode}: FAILED`), failure.summary);
+    }
+  }
+  assert.match(failure.stderr, /^-SELECT 1;$/m);
+  assert.match(failure.stderr, /^\+SELECT 2;$/m);
+  assert.ok(readFileSync(target, 'utf8').includes('SELECT 2;'), 'validation must not regenerate values');
 });
