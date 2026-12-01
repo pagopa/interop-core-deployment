@@ -1,7 +1,7 @@
 apiVersion: argoproj.io/v1alpha1
 kind: ApplicationSet
 metadata:
-  name: interop-cronjobs
+  name: interop-core-cronjobs-dev
   namespace: argocd
 spec:
   syncPolicy:
@@ -11,25 +11,23 @@ spec:
   generators:
     - matrix:
         generators:
-          - matrix:
-              generators:
-                - git:
-                    repoURL: git@github.com:pagopa/interop-core-deployment.git
-                    revision: HEAD
-                    files:
-                      - path: commons/dev/images.yaml
-                - git:
-                    repoURL: git@github.com:pagopa/interop-core-deployment.git
-                    revision: HEAD
-                    pathParamPrefix: cj
-                    directories:
-                      - path: jobs/*/dev
+          - git:
+              repoURL: git@github.com:pagopa/interop-core-deployment.git
+              revision: HEAD
+              files:
+                - path: commons/dev/images.yaml
+          - git:
+              repoURL: git@github.com:pagopa/interop-core-deployment.git
+              revision: HEAD
+              pathParamPrefix: cj
+              directories:
+                - path: jobs/*/dev
   template:
     metadata:
-      name: "{{index .cj.path.segments 2}}"
+      name: "{{index .cj.path.segments 1}}"
       namespace: argocd
     spec:
-      project: "interop-dev"
+      project: "interop-core-dev"
       sources:
         - repoURL: git@github.com:pagopa/interop-core-deployment.git
           path: "."
@@ -37,20 +35,20 @@ spec:
           ref: values
         - repoURL: https://pagopa.github.io/interop-eks-cronjob-chart
           chart: interop-eks-cronjob-chart
-          targetRevision: 1.16.0
+          targetRevision: 1.20.q
           helm:
-            releaseName: "{{index .cj.path.segments 2}}"
+            releaseName: "{{index .cj.path.segments 1}}"
             valueFiles:
               #- $values/commons/dev/values-commons.yaml
               - $values/commons/dev/values-cronjob.yaml
-              - $values/jobs/{{index .cj.path.segments 2}}/dev/values.yaml
-              - $values/commons/dev/migrations/flyway*.yaml
+              - $values/jobs/{{index .cj.path.segments 1}}/dev/values.yaml
+              #- $values/commons/dev/migrations/flyway*.yaml
               - $values/commons/dev/images.yaml
             ignoreMissingValueFiles: true
             values: |
               {{- $images := .images | default dict -}}
               {{- $jobsmap := (index $images "jobs") | default dict -}}
-              {{- $cj := (index $jobsmap (index .cj.path.segments 2)) | default dict -}}
+              {{- $cj := (index $jobsmap (index .cj.path.segments 1)) | default dict -}}
               cronjob:
                 image:
                   tag: {{ get $cj "tag" | default "" }}
@@ -64,7 +62,6 @@ spec:
           jsonPointers:
             - /data
       syncPolicy:
-        automated: {}
         syncOptions:
           - CreateNamespace=false
           - RespectIgnoreDifferences=true
