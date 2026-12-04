@@ -140,6 +140,7 @@ deployment:
     TENANT_KIND_HISTORY_DB_SCHEMA: "common-tenant-kind-history-db.DB_SCHEMA"
     FEATURE_FLAG_ATTRIBUTE_CERTIFIED_DISCRETE: "common-feature-flags.FEATURE_FLAG_ATTRIBUTE_CERTIFIED_DISCRETE"
     SELFCARE_V2_URL: "common-selfcare.SELFCARE_V2_URL"
+    FEATURE_FLAG_PRODUCER_DASHBOARD: "common-feature-flags.FEATURE_FLAG_PRODUCER_DASHBOARD"
   livenessProbe:
     httpGet:
       path: /status
