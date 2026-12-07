@@ -10,7 +10,7 @@ serviceAccount:
 
 configmap:
   ACCEPTED_AUDIENCES: "{{.Values.namespace}}.interop.pagopa.it/m2m,{{.Values.namespace}}.interop.pagopa.it/internal"
-  PII_DETECTIONS_S3_BUCKET: "interop-pii-suspects-{{.Values.namespace}}-es1"
+  PII_DETECTIONS_S3_BUCKET: "interop-pii-suspects-{{.Values.namespace}}"
   PII_DETECTIONS_S3_PATH: "detection-instances"
 
 deployment:
