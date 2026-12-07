@@ -14,6 +14,16 @@ externalSecrets:
           key: rds/interop-platform-data-dev/users/readonly_user
           property: password
           version: uuid/terraform-20250318135026653300000007
+      - secretKey: CONTACT_DATA_DB_USERNAME
+        remoteRef:
+          key: rds/interop-platform-data-dev/users/contact_data_user
+          property: username
+          version: uuid/terraform-
+      - secretKey: CONTACT_DATA_DB_PASSWORD
+        remoteRef:
+          key: rds/interop-platform-data-dev/users/contact_data_user
+          property: password
+          version: uuid/terraform-
 
 cronjob:
   suspend: true
@@ -37,6 +47,3 @@ cronjob:
     READMODEL_SQL_DB_NAME: "common-read-model-sql.DB_NAME"
     READMODEL_SQL_DB_USE_SSL: "common-read-model-sql.DB_USE_SSL"
     READMODEL_SQL_DB_SCHEMA_TENANT: "common-read-model-sql.DB_SCHEMA_TENANT"
-  envFromSecrets:
-    CONTACT_DATA_DB_USERNAME: "platform-data-contact-data-cleaner-user.username"
-    CONTACT_DATA_DB_PASSWORD: "platform-data-contact-data-cleaner-user.password"

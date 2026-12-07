@@ -37,6 +37,16 @@ externalSecrets:
           key: app/backend/selfcare-v2
           property: SELFCARE_V2_API_KEY
           version: uuid/833a6680-7f16-45ed-ba65-55c3bd4407d1
+      - secretKey: CONTACT_DATA_DB_USERNAME
+        remoteRef:
+          key: rds/interop-platform-data-dev/users/contact_data_user
+          property: username
+          version: uuid/terraform-
+      - secretKey: CONTACT_DATA_DB_PASSWORD
+        remoteRef:
+          key: rds/interop-platform-data-dev/users/contact_data_user
+          property: password
+          version: uuid/terraform-
 
 deployment:
   envFromConfigmaps:
@@ -64,9 +74,6 @@ deployment:
     CONTACT_DATA_DB_PORT: "common-contact-data-db.DB_PORT"
     CONTACT_DATA_DB_USE_SSL: "common-contact-data-db.DB_USE_SSL"    
     SELFCARE_V2_URL: "common-selfcare.SELFCARE_V2_URL"
-  envFromSecrets:
-    CONTACT_DATA_DB_USERNAME: "platform-data-contact-data-cleaner-user.username"
-    CONTACT_DATA_DB_PASSWORD: "platform-data-contact-data-cleaner-user.password"    
   envFromFieldRef:
     AWS_ROLE_SESSION_NAME: "metadata.name"
     KAFKA_CLIENT_ID: "metadata.name"

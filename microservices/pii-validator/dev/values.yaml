@@ -17,7 +17,6 @@ deployment:
   env:
     PORT: "8088"
     HOST: "0.0.0.0"
-    AWS_REGION: "eu-south-1"
     SERVICE_VERSION: "{{.Values.deployment.image.tag}}"
     FEATURE_FLAG_APPLICATION_AUDIT_STRICT: "false"
     WELL_KNOWN_URLS: >-
