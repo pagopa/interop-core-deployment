@@ -39,14 +39,14 @@ externalSecrets:
           version: uuid/833a6680-7f16-45ed-ba65-55c3bd4407d1
       - secretKey: CONTACT_DATA_DB_USERNAME
         remoteRef:
-          key: rds/interop-platform-data-dev/users/contact_data_user
+          key: rds/interop-platform-data-dev/users/dev_contact_data_cleaner_user
           property: username
-          version: uuid/terraform-
+          version: uuid/terraform-rN6SofC9GPdXsez9f8RMFgcNvj
       - secretKey: CONTACT_DATA_DB_PASSWORD
         remoteRef:
-          key: rds/interop-platform-data-dev/users/contact_data_user
+          key: rds/interop-platform-data-dev/users/dev_contact_data_cleaner_user
           property: password
-          version: uuid/terraform-
+          version: uuid/terraform-rN6SofC9GPdXsez9f8RMFgcNvj
 
 deployment:
   envFromConfigmaps:
