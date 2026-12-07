@@ -10,8 +10,8 @@ serviceAccount:
 
 configmap:
   ACCEPTED_AUDIENCES: "{{.Values.namespace}}.interop.pagopa.it/m2m,{{.Values.namespace}}.interop.pagopa.it/internal"
-  PII_DETECTIONS_S3_BUCKET: "interop-pii-detections-{{.Values.namespace}}-es1"
-  PII_DETECTIONS_S3_PATH: "detection-samples"
+  PII_DETECTIONS_S3_BUCKET: "interop-pii-suspects-{{.Values.namespace}}-es1"
+  PII_DETECTIONS_S3_PATH: "detection-instances"
 
 deployment:
   env:
@@ -20,7 +20,7 @@ deployment:
     SERVICE_VERSION: "{{.Values.deployment.image.tag}}"
     FEATURE_FLAG_APPLICATION_AUDIT_STRICT: "false"
     WELL_KNOWN_URLS: >-
-      {{.Values.local.well_known_url.AUTHSRV}}, {{.Values.local.well_known_url.BFF}}, {{.Values.local.well_known_url.INTERNAL}}, {{.Values.local.well_known_url.MAINTENANCE}}
+      {{.Values.local.well_known_url.INTERNAL}}
   envFromFieldRef:
     POD_NAME: "metadata.name"
     NODE_IP: "status.hostIP"
