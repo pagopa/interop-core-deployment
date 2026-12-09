@@ -69,7 +69,7 @@ deployment:
     READMODEL_SQL_DB_SCHEMA_PURPOSE: "common-read-model-sql.DB_SCHEMA_PURPOSE"
     READMODEL_SQL_DB_SCHEMA_PURPOSE_TEMPLATE: "common-read-model-sql.DB_SCHEMA_PURPOSE_TEMPLATE"
     READMODEL_SQL_DB_SCHEMA_TENANT: "common-read-model-sql.DB_SCHEMA_TENANT"
-    CONTACT_DATA_DB_HOST: "common-contact-data-db.DB_HOST"
+    CONTACT_DATA_DB_HOST: "common-contact-data-db.DB_HOST_RO"
     CONTACT_DATA_DB_NAME: "common-contact-data-db.DB_NAME"
     CONTACT_DATA_DB_PORT: "common-contact-data-db.DB_PORT"
     CONTACT_DATA_DB_USE_SSL: "common-contact-data-db.DB_USE_SSL"

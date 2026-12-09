@@ -105,7 +105,7 @@ deployment:
     READMODEL_DB_HOST: "common-read-model.READMODEL_DB_HOST"
     READMODEL_DB_NAME: "common-read-model.READMODEL_DB_NAME"
     READMODEL_DB_PORT: "common-read-model.READMODEL_DB_PORT"
-    CONTACT_DATA_DB_HOST: "common-contact-data-db.DB_HOST"
+    CONTACT_DATA_DB_HOST: "common-contact-data-db.DB_HOST_RW"
     CONTACT_DATA_DB_NAME: "common-contact-data-db.DB_NAME"
     CONTACT_DATA_DB_PORT: "common-contact-data-db.DB_PORT"
     CONTACT_DATA_DB_USE_SSL: "common-contact-data-db.DB_USE_SSL"

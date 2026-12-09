@@ -65,7 +65,7 @@ cronjob:
     CONTACT_SCAN_PAGE_SIZE: "500"
     CONTACT_DELETION_ENABLED: "false"
   envFromConfigmaps:
-    CONTACT_DATA_DB_HOST: "common-contact-data-db.DB_HOST"
+    CONTACT_DATA_DB_HOST: "common-contact-data-db.DB_HOST_RW"
     CONTACT_DATA_DB_NAME: "common-contact-data-db.DB_NAME"
     CONTACT_DATA_DB_PORT: "common-contact-data-db.DB_PORT"
     CONTACT_DATA_DB_USE_SSL: "common-contact-data-db.DB_USE_SSL"
