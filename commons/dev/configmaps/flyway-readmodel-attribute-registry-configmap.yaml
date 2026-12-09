@@ -100,3 +100,7 @@ data:
   V1.15__Grant_Read_Attribute_Schema_to_Purpose_Process_User_for_Producer_Dashboard.sql: |-
     GRANT USAGE ON SCHEMA "${NAMESPACE}_attribute" TO "${NAMESPACE}_purpose_process_user";
     GRANT SELECT ON ALL TABLES IN SCHEMA "${NAMESPACE}_attribute" TO "${NAMESPACE}_purpose_process_user";
+
+  V1.16__Add_Subunit_Propagation_Enabled_Attribute.sql: |-
+    ALTER TABLE "${NAMESPACE}_attribute".attribute
+      ADD COLUMN IF NOT EXISTS subunit_propagation_enabled BOOLEAN;
