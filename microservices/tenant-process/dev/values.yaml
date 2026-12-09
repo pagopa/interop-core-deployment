@@ -61,6 +61,16 @@ externalSecrets:
           key: rds/interop-platform-data-dev/users/dev_tenant_process_user
           property: password
           version: uuid/terraform-2025041516223316250000000a
+      - secretKey: CONTACT_DATA_DB_USERNAME
+        remoteRef:
+          key: rds/interop-platform-data-dev/users/dev_tenant_process_user
+          property: username
+          version: uuid/terraform-2025041516223316250000000a
+      - secretKey: CONTACT_DATA_DB_PASSWORD
+        remoteRef:
+          key: rds/interop-platform-data-dev/users/dev_tenant_process_user
+          property: password
+          version: uuid/terraform-2025041516223316250000000a
 
 deployment:
   flywayInitContainer:
@@ -95,6 +105,11 @@ deployment:
     READMODEL_DB_HOST: "common-read-model.READMODEL_DB_HOST"
     READMODEL_DB_NAME: "common-read-model.READMODEL_DB_NAME"
     READMODEL_DB_PORT: "common-read-model.READMODEL_DB_PORT"
+    CONTACT_DATA_DB_HOST: "common-contact-data-db.DB_HOST_RW"
+    CONTACT_DATA_DB_NAME: "common-contact-data-db.DB_NAME"
+    CONTACT_DATA_DB_PORT: "common-contact-data-db.DB_PORT"
+    CONTACT_DATA_DB_USE_SSL: "common-contact-data-db.DB_USE_SSL"
+    CONTACT_DATA_DB_SCHEMA: "common-contact-data-db.DB_SCHEMA"
     APPLICATION_AUDIT_TOPIC: "common-kafka.APPLICATION_AUDIT_TOPIC"
     APPLICATION_AUDIT_FALLBACK_SQS_URL: "common-sqs.APPLICATION_AUDIT_FALLBACK_SQS_URL"
     PRODUCER_KAFKA_BROKERS: "common-kafka.KAFKA_BROKERS"
@@ -116,6 +131,7 @@ deployment:
     READMODEL_SQL_DB_SCHEMA_PURPOSE_TEMPLATE: "common-read-model-sql.DB_SCHEMA_PURPOSE_TEMPLATE"
     READMODEL_SQL_DB_SCHEMA_TENANT: "common-read-model-sql.DB_SCHEMA_TENANT"
     FEATURE_FLAG_SQL: "common-feature-flags.FEATURE_FLAG_SQL"
+    FEATURE_FLAG_TENANT_EVENTS_V3: "common-feature-flags.FEATURE_FLAG_TENANT_EVENTS_V3"
   livenessProbe:
     httpGet:
       path: /status
