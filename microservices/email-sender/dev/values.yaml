@@ -72,7 +72,8 @@ deployment:
     CONTACT_DATA_DB_HOST: "common-contact-data-db.DB_HOST"
     CONTACT_DATA_DB_NAME: "common-contact-data-db.DB_NAME"
     CONTACT_DATA_DB_PORT: "common-contact-data-db.DB_PORT"
-    CONTACT_DATA_DB_USE_SSL: "common-contact-data-db.DB_USE_SSL"    
+    CONTACT_DATA_DB_USE_SSL: "common-contact-data-db.DB_USE_SSL"
+    CONTACT_DATA_DB_SCHEMA: "common-contact-data-db.DB_SCHEMA"
     SELFCARE_V2_URL: "common-selfcare.SELFCARE_V2_URL"
   envFromFieldRef:
     AWS_ROLE_SESSION_NAME: "metadata.name"

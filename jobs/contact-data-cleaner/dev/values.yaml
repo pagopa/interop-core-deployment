@@ -69,6 +69,7 @@ cronjob:
     CONTACT_DATA_DB_NAME: "common-contact-data-db.DB_NAME"
     CONTACT_DATA_DB_PORT: "common-contact-data-db.DB_PORT"
     CONTACT_DATA_DB_USE_SSL: "common-contact-data-db.DB_USE_SSL"
+    CONTACT_DATA_DB_SCHEMA: "common-contact-data-db.DB_SCHEMA"
     READMODEL_SQL_DB_HOST: "common-read-model-sql.DB_HOST_RO"
     READMODEL_SQL_DB_PORT: "common-read-model-sql.DB_PORT"
     READMODEL_SQL_DB_NAME: "common-read-model-sql.DB_NAME"
