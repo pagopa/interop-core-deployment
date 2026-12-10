@@ -14,6 +14,7 @@ type CliArgs = {
   outputCoverageCsv: string;
   outputCoverageJson: string;
   outputCoverageMd: string;
+  outputSyncMappingJson: string;
 };
 
 /** Fields of the TASK 3 mapping JSON. */
@@ -99,7 +100,14 @@ function parseArgs(argv: string[]): CliArgs {
     arg.get("output-coverage-md") ?? path.join(reportsDir, `task-5-build-values-coverage-${env}.md`),
   );
 
-  return { env, root, mappingJson, outputYaml, outputCoverageCsv, outputCoverageJson, outputCoverageMd };
+  const outputSyncMappingJson = path.resolve(
+    arg.get("output-sync-mapping-json") ?? path.join(reportsDir, `task-5-build-values-sync-mapping-${env}.json`),
+  );
+  if ([mappingJson, outputYaml, outputCoverageCsv, outputCoverageJson, outputCoverageMd].includes(outputSyncMappingJson)) {
+    throw new Error("The sync mapping must have a separate output path.");
+  }
+
+  return { env, root, mappingJson, outputYaml, outputCoverageCsv, outputCoverageJson, outputCoverageMd, outputSyncMappingJson };
 }
 
 function ensureDir(dirPath: string): void {
@@ -347,11 +355,11 @@ function main(): void {
   }
 
   const { configMaps: applicationConfigMaps, excluded: migrationConfigMaps } = readApplicationConfigMaps(args.root, args.env);
-  const configMaps = new Map([...applicationConfigMaps].map(([name, configMap]) => [name, configMap.data]));
   const documentRoot: Record<string, unknown> = {};
   const expectedPaths = new Set<string>();
   const expectedValues = new Map<string, string>();
 
+  const syncMappings = [];
   for (const row of migratedRows) {
     const migrationConfigMap = migrationConfigMaps.get(row.sourceConfigMap);
     if (migrationConfigMap) {
@@ -368,12 +376,12 @@ function main(): void {
       // Mapping targetRef is templated by design; reject only if targetPath itself is malformed.
     }
 
-    const configMapData = configMaps.get(row.sourceConfigMap);
-    if (!configMapData) {
+    const configMap = applicationConfigMaps.get(row.sourceConfigMap);
+    if (!configMap) {
       throw new Error(`Source ConfigMap not found: ${row.sourceConfigMap}`);
     }
 
-    const rawValue = configMapData.get(row.sourceKey);
+    const rawValue = configMap.data.get(row.sourceKey);
     if (rawValue === undefined) {
       throw new Error(`Source key not found: ${row.sourceConfigMap}.${row.sourceKey}`);
     }
@@ -385,6 +393,10 @@ function main(): void {
     expectedPaths.add(row.targetPath);
     expectedValues.set(row.targetPath, rawValue);
     setNestedString(documentRoot, row.targetPath, rawValue);
+    syncMappings.push({
+      legacy: { file: configMap.file, configMap: row.sourceConfigMap, dataKey: row.sourceKey },
+      commonPath: row.targetPath,
+    });
   }
 
   const actualPaths: string[] = [];
@@ -411,21 +423,32 @@ function main(): void {
     lineWidth: 0,
     minContentWidth: 0,
   });
-  writeVerifiedYaml(args.outputYaml, yamlOutput, (document) => {
-    const generatedPaths: string[] = [];
-    collectLeafPaths(document.toJS(), "", generatedPaths);
-    if (generatedPaths.length !== expectedValues.size) {
-      throw new Error(`Generated values-commons has ${generatedPaths.length} values, expected ${expectedValues.size}.`);
-    }
-    for (const [targetPath, value] of expectedValues) {
-      if (scalarText(document.getIn(targetPath.split("."), true)) !== value) {
-        throw new Error(`Generated values-commons does not preserve the source value of ${targetPath}.`);
+  const syncMappingDir = path.dirname(args.outputSyncMappingJson);
+  ensureDir(syncMappingDir);
+  const stagingDir = fs.mkdtempSync(path.join(syncMappingDir, ".sync-mapping-"));
+  const stagedReport = path.join(stagingDir, "mapping.json");
+  try {
+    fs.writeFileSync(stagedReport, `${JSON.stringify({ schemaVersion: 1, mappings: syncMappings }, null, 2)}\n`, "utf8");
+    writeVerifiedYaml(args.outputYaml, yamlOutput, (document) => {
+      const generatedPaths: string[] = [];
+      collectLeafPaths(document.toJS(), "", generatedPaths);
+      if (generatedPaths.length !== expectedValues.size) {
+        throw new Error(`Generated values-commons has ${generatedPaths.length} values, expected ${expectedValues.size}.`);
       }
-    }
-  });
-  fs.writeFileSync(args.outputCoverageCsv, `${toCoverageCsv(coverageRows)}\n`, "utf8");
-  writeJsonReport(args.outputCoverageJson, toCoverageJson(coverageRows));
-  fs.writeFileSync(args.outputCoverageMd, `${toCoverageMarkdown(coverageRows, args.env)}\n`, "utf8");
+      for (const [targetPath, value] of expectedValues) {
+        if (scalarText(document.getIn(targetPath.split("."), true)) !== value) {
+          throw new Error(`Generated values-commons does not preserve the source value of ${targetPath}.`);
+        }
+      }
+    });
+    fs.writeFileSync(args.outputCoverageCsv, `${toCoverageCsv(coverageRows)}\n`, "utf8");
+    writeJsonReport(args.outputCoverageJson, toCoverageJson(coverageRows));
+    fs.writeFileSync(args.outputCoverageMd, `${toCoverageMarkdown(coverageRows, args.env)}\n`, "utf8");
+    fs.renameSync(stagedReport, args.outputSyncMappingJson);
+  } finally {
+    fs.rmSync(stagingDir, { recursive: true, force: true });
+  }
+
 
   console.log(`Environment: ${args.env}`);
   console.log(`Input mapping: ${path.relative(args.root, args.mappingJson)}`);
@@ -433,6 +456,7 @@ function main(): void {
   console.log(`Output coverage CSV: ${path.relative(args.root, args.outputCoverageCsv)}`);
   console.log(`Output coverage JSON: ${path.relative(args.root, args.outputCoverageJson)}`);
   console.log(`Output coverage MD: ${path.relative(args.root, args.outputCoverageMd)}`);
+  console.log(`Sync mapping: ${path.relative(args.root, args.outputSyncMappingJson)} (${syncMappings.length} keys)`);
   console.log(`COMMON_VALUE rows materialized: ${migratedRows.length}`);
   console.log(`Validated paths: ${actualPaths.length}`);
   console.log(`Excluded from commons: ${coverageRows.filter((row) => row.migrationStatus === "EXCLUDED_FROM_COMMONS").length}`);
