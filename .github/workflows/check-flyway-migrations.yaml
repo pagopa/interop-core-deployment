@@ -1,0 +1,159 @@
+# Flyway transition guard
+#
+# Checks that legacy Flyway ConfigMaps and their ported migration values stay
+# aligned. PR validation includes its result in the blocking Validation Result
+# job. Configure that job as a required check in branch protection.
+#
+# Independent environment registry:
+# - MIGRATED_ENVIRONMENTS: checksum validation enabled.
+# - NON_MIGRATED_ENVIRONMENTS: explicitly skipped.
+#
+# Initially all environments are non-migrated. To enable one, commit its migration
+# values and move its name from NON_MIGRATED_ENVIRONMENTS to MIGRATED_ENVIRONMENTS.
+# Do not list it in both. This registry is independent of deployment-mode migration.
+#
+# Call without inputs to validate every enabled environment, or pass environment
+# to select one registered environment. Unknown environments, duplicate
+# registrations and an empty registry fail validation.
+#
+# Both existing verifiers run for each enabled environment, even when one fails.
+# Equivalent local commands (from the repository root):
+#   npm ci --prefix scripts/migrations/flyway
+#   npm --prefix scripts/migrations/flyway run verify:crc32 -- --root "$PWD" --environment dev
+#   npm --prefix scripts/migrations/flyway run verify:sha256 -- --root "$PWD" --environment dev
+#
+# Requires Node.js >=22.2.0 and diff (both available in the workflow).
+# Sources: commons/<env>/configmaps/flyway*.yaml or .yml.
+# Values: commons/<env>/migrations/<metadata.name>.yaml.
+#
+# CRC32 uses Flyway's signed checksum, ignoring BOM and newlines; SHA256 also
+# detects those content differences. Missing or extra migrations, missing files
+# and invalid catalogs also fail. Content mismatches and missing/extra SQL keys
+# print a unified SQL diff with source and target labels. Checks are read-only:
+# they never regenerate values or change tracked files. YAML formatting alone
+# does not cause a checksum mismatch.
+#
+# During the transition, update both the ConfigMap and its migration values in
+# the same PR. When removing legacy ConfigMaps, disable this transitional check
+# for that environment as part of the removal.
+
+name: Flyway migrations guard
+
+on:
+  workflow_call:
+    inputs:
+      environment:
+        description: Environment to validate; empty validates all registered environments
+        required: false
+        default: ''
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Flyway migrations guard
+    runs-on: ubuntu-22.04
+    env:
+      # Move an environment here when both Flyway ConfigMaps and migration values are committed.
+      MIGRATED_ENVIRONMENTS: ''
+      NON_MIGRATED_ENVIRONMENTS: 'dev test qa vapt att prod'
+    steps:
+      - name: Checkout caller repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Select environments
+        id: environments
+        env:
+          TARGET_ENVIRONMENT: ${{ inputs.environment }}
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          read -r -a migrated <<< "$MIGRATED_ENVIRONMENTS"
+          read -r -a non_migrated <<< "$NON_MIGRATED_ENVIRONMENTS"
+          environments=("${migrated[@]}" "${non_migrated[@]}")
+          registered=" "
+          selected=()
+          target_found=false
+
+          if [[ ${#environments[@]} -eq 0 ]]; then
+            echo "::error::The environment registry must not be empty."
+            exit 1
+          fi
+
+          for environment in "${environments[@]}"; do
+            if [[ "$registered" == *" $environment "* ]]; then
+              echo "::error::Environment '$environment' is duplicated or belongs to both migration lists."
+              exit 1
+            fi
+            registered+="$environment "
+            if [[ "$environment" == "$TARGET_ENVIRONMENT" ]]; then
+              target_found=true
+            fi
+          done
+
+          if [[ -n "$TARGET_ENVIRONMENT" && "$target_found" == false ]]; then
+            echo "::error::Environment '$TARGET_ENVIRONMENT' is not registered in either migration list."
+            exit 1
+          fi
+
+          for environment in "${environments[@]}"; do
+            if [[ -n "$TARGET_ENVIRONMENT" && "$environment" != "$TARGET_ENVIRONMENT" ]]; then
+              continue
+            fi
+            if [[ " ${migrated[*]} " == *" $environment "* ]]; then
+              selected+=("$environment")
+              echo "$environment: Flyway checksum validation enabled."
+            else
+              echo "$environment: Flyway checksum validation skipped (not migrated)."
+            fi
+          done
+
+          echo "selected=${selected[*]}" >> "$GITHUB_OUTPUT"
+          {
+            echo "### Flyway migrations guard"
+            echo "- Migrated environments (enabled): ${MIGRATED_ENVIRONMENTS:-none}"
+            echo "- Non-migrated environments (skipped): ${NON_MIGRATED_ENVIRONMENTS:-none}"
+            echo "- Selected environments: ${selected[*]:-none}"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Setup Node.js
+        if: steps.environments.outputs.selected != ''
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: scripts/migrations/flyway/package-lock.json
+
+      - name: Install Flyway validation dependencies
+        if: steps.environments.outputs.selected != ''
+        run: npm ci --prefix scripts/migrations/flyway
+
+      - name: Validate CRC32 and SHA256
+        if: steps.environments.outputs.selected != ''
+        env:
+          SELECTED_ENVIRONMENTS: ${{ steps.environments.outputs.selected }}
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          read -r -a environments <<< "$SELECTED_ENVIRONMENTS"
+          result=0
+          
+          for environment in "${environments[@]}"; do
+            for checksum in crc32 sha256; do
+              echo "::group::Flyway $environment / $checksum"
+              if npm --prefix scripts/migrations/flyway run "verify:$checksum" -- \
+                --root "$GITHUB_WORKSPACE" --environment "$environment"; then
+                echo "- $environment / $checksum: passed" >> "$GITHUB_STEP_SUMMARY"
+              else
+                echo "::error::Flyway $checksum validation failed for '$environment'. Keep ConfigMaps and migration values aligned."
+                echo "- $environment / $checksum: FAILED (see log for errors and SQL diff)" >> "$GITHUB_STEP_SUMMARY"
+                result=1
+              fi
+              echo "::endgroup::"
+            done
+          done
+          exit "$result"
