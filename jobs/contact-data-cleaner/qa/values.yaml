@@ -26,15 +26,17 @@ externalSecrets:
         remoteRef:
           key: rds/interop-platform-data-qa/users/readonly_user
           property: password
-          version: uuid/terraform-<UUID>
+          version: uuid/terraform-20250507102432592600000018
       - secretKey: CONTACT_DATA_DB_USERNAME
         remoteRef:
           key: rds/interop-platform-data-qa/users/qa_contact_data_cleaner_user
           property: username
+          version: uuid/terraform-wr5mFnrJuZlmaWVK8UJQf7bD4p
       - secretKey: CONTACT_DATA_DB_PASSWORD
         remoteRef:
           key: rds/interop-platform-data-qa/users/qa_contact_data_cleaner_user
           property: password
+          version: uuid/terraform-wr5mFnrJuZlmaWVK8UJQf7bD4p
 
 cronjob:
   suspend: true

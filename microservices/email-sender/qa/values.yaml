@@ -41,12 +41,12 @@ externalSecrets:
         remoteRef:
           key: rds/interop-platform-data-qa/users/qa_email_sender_user
           property: username
-          version: uuid/terraform-<UUID>
+          version: uuid/terraform-20251114091126338900000015
       - secretKey: CONTACT_DATA_DB_PASSWORD
         remoteRef:
           key: rds/interop-platform-data-qa/users/qa_email_sender_user
           property: password
-          version: uuid/terraform-<UUID>
+          version: uuid/terraform-20251114091126338900000015
 
 deployment:
   envFromConfigmaps:
