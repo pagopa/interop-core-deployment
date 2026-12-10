@@ -4,7 +4,7 @@
 
 
 ## Flyway migrations refactor: developer guide
-Use this guide to manage Flyway migrations **after the target environment has been refactored from shared Flyway ConfigMaps to Helm values**.<br>
+Use this guide to manage Flyway migrations after the target environment has been refactored from **shared Flyway ConfigMaps** to **Helm values**.<br>
 It does not describe how to refactor an environment.<br>
 The refactoring procedure and the timing of legacy ConfigMap cleanup are owned by the infrastructure team.
 
