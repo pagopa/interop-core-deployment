@@ -1,0 +1,17 @@
+[
+  {
+    "metric": "status",
+    "value": "FAILED",
+    "description": "Task execution outcome"
+  },
+  {
+    "metric": "exitCode",
+    "value": 1,
+    "description": "Task process exit code"
+  },
+  {
+    "metric": "reason",
+    "value": "Error: JSON report not found: /Users/manuelm/Documents/repo/PagoPA/Interop/interop-core-deployment/reports/refactor-common-configmaps/task-3-mapping-common-values-dev.json",
+    "description": "Task outcome details"
+  }
+]
