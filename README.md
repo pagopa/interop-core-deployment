@@ -15,7 +15,7 @@ Once the refactor is complete for a given environment, the `commons/<env>/migrat
 Moreover, the `flywayInitContainer.migrationsConfigmap` key is the workload's values.yaml files will be replaced by the `flywayInitContainer.migrationDomain` key.<br>
 
 Each domain file is a **Helm values file**, not a Kubernetes manifest as in the legacy model.<br>
-It is recommended to have **extacly one file per domain**, with a `flyway` prefix in the name.<br>
+It is recommended to have **exactly one file per domain**, with a `flyway` prefix in the name.<br>
 
 Example of domain file in the `commons/<env>/migrations/` directory:
 ```yaml
@@ -46,7 +46,7 @@ This refactor affects only ConfigMaps containing Flyway migrations, not the appl
 | Add a versioned migration to an existing ConfigMap | Edit the `data` key in the ConfigMap manifest in `commons/<env>/configmaps/`. | Edit `migrations.<domain>` in the domain file in `commons/<env>/migrations/`. |
 | Add a new domain | Create a Kubernetes manifest for a new ConfigMap in `commons/<env>/configmaps/`. | Create a `.yaml` or `.yml` file with a top-level `migrations` key and a nested key for the domain name. |
 | Have a workload to apply a migration | Reference the ConfigMap name in `flywayInitContainer.migrationsConfigmap` in the workload's values.yaml file. | Reference the domain name in `flywayInitContainer.migrationDomain` in the workload's values.yaml file |
-| Create the ConfigMap in the cluster | Deploy the shared ConfigMap manifest | The Helm chart renders the workload and generates a ConfigMap specific to it: deploy such specific ConfigMap |
+| Create the ConfigMap in the cluster | The shared ConfigMap manifest is applied during the deployment process | The Helm chart renders the workload and generates a dedicated ConfigMap which is applied during the deployment process |
 
 ---
 ### Prerequisites
@@ -57,7 +57,7 @@ Before performing operations on Flyway migrations for a target environment:
 
 ---
 ### Add a versioned migration to an existing domain
-To add a versioned migration to an extisting domain:
+To add a versioned migration to an existing domain:
 1. find the domain file in `commons/<env>/migrations/`;
 2. check the migrations already defined in the domain file while considering migrations in concurrent PRs as well; 
 3. choose an unused SQL key that follows the convention, such as `V2__Add_status.sql`;
