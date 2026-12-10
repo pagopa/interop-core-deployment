@@ -1,0 +1,128 @@
+environment,sourceConfigMap,sourceKey,classification,destinationType,targetPath,consumerCount,migrationStatus,exclusionReason,note
+dev,common-contact-data-db,DB_HOST_RW,COMMON_VALUE,COMMON_VALUE,commons.contactDataDb.dbHostRw,2,MIGRATED_TO_COMMONS,Included in commons,Referenced by multiple consumers
+dev,common-contact-data-db,DB_NAME,COMMON_VALUE,COMMON_VALUE,commons.contactDataDb.dbName,3,MIGRATED_TO_COMMONS,Included in commons,Referenced by multiple consumers
+dev,common-contact-data-db,DB_PORT,COMMON_VALUE,COMMON_VALUE,commons.contactDataDb.dbPort,3,MIGRATED_TO_COMMONS,Included in commons,Referenced by multiple consumers
+dev,common-contact-data-db,DB_SCHEMA,COMMON_VALUE,COMMON_VALUE,commons.contactDataDb.dbSchema,3,MIGRATED_TO_COMMONS,Included in commons,Referenced by multiple consumers
+dev,common-contact-data-db,DB_USE_SSL,COMMON_VALUE,COMMON_VALUE,commons.contactDataDb.dbUseSsl,3,MIGRATED_TO_COMMONS,Included in commons,Referenced by multiple consumers
+dev,common-event-store,EVENTSTORE_DB_HOST,COMMON_VALUE,COMMON_VALUE,commons.eventStore.eventstoreDbHost,12,MIGRATED_TO_COMMONS,Included in commons,Referenced by multiple consumers
+dev,common-event-store,EVENTSTORE_DB_NAME,COMMON_VALUE,COMMON_VALUE,commons.eventStore.eventstoreDbName,11,MIGRATED_TO_COMMONS,Included in commons,Referenced by multiple consumers
+dev,common-event-store,EVENTSTORE_DB_PORT,COMMON_VALUE,COMMON_VALUE,commons.eventStore.eventstoreDbPort,12,MIGRATED_TO_COMMONS,Included in commons,Referenced by multiple consumers
+dev,common-feature-flags,FEATURE_FLAG_ADMIN_CLIENT,COMMON_VALUE,COMMON_VALUE,commons.featureFlags.featureFlagAdminClient,2,MIGRATED_TO_COMMONS,Included in commons,Referenced by multiple consumers
+dev,common-feature-flags,FEATURE_FLAG_AGREEMENT_APPROVAL_POLICY_UPDATE,COMMON_VALUE,COMMON_VALUE,commons.featureFlags.featureFlagAgreementApprovalPolicyUpdate,2,MIGRATED_TO_COMMONS,Included in commons,Referenced by multiple consumers
+dev,common-feature-flags,FEATURE_FLAG_ASYNC_EXCHANGE,COMMON_VALUE,COMMON_VALUE,commons.featureFlags.featureFlagAsyncExchange,4,MIGRATED_TO_COMMONS,Included in commons,Referenced by multiple consumers
+dev,common-feature-flags,FEATURE_FLAG_ATTRIBUTE_CERTIFIED_DISCRETE,COMMON_VALUE,COMMON_VALUE,commons.featureFlags.featureFlagAttributeCertifiedDiscrete,9,MIGRATED_TO_COMMONS,Included in commons,Referenced by multiple consumers
+dev,common-feature-flags,FEATURE_FLAG_CLIENT_ASSERTION_STRICT_CLAIMS_VALIDATION,COMMON_VALUE,COMMON_VALUE,commons.featureFlags.featureFlagClientAssertionStrictClaimsValidation,2,MIGRATED_TO_COMMONS,Included in commons,Referenced by multiple consumers
+dev,common-feature-flags,FEATURE_FLAG_DPOP_CLIENT_ASSERTION_DEBUGGER,COMMON_VALUE,COMMON_VALUE,commons.featureFlags.featureFlagDpopClientAssertionDebugger,2,MIGRATED_TO_COMMONS,Included in commons,Referenced by multiple consumers
+dev,common-feature-flags,FEATURE_FLAG_PRODUCER_DASHBOARD,COMMON_VALUE,COMMON_VALUE,commons.featureFlags.featureFlagProducerDashboard,4,MIGRATED_TO_COMMONS,Included in commons,Referenced by multiple consumers
+dev,common-feature-flags,FEATURE_FLAG_SQL,COMMON_VALUE,COMMON_VALUE,commons.featureFlags.featureFlagSql,23,MIGRATED_TO_COMMONS,Included in commons,Referenced by multiple consumers
+dev,common-feature-flags,FEATURE_FLAG_TENANT_KIND_IN_RISK_ANALYSIS,COMMON_VALUE,COMMON_VALUE,commons.featureFlags.featureFlagTenantKindInRiskAnalysis,2,MIGRATED_TO_COMMONS,Included in commons,Referenced by multiple consumers
+dev,common-in-app-notification-db,DB_HOST,COMMON_VALUE,COMMON_VALUE,commons.inAppNotificationDb.dbHost,4,MIGRATED_TO_COMMONS,Included in commons,Referenced by multiple consumers
+dev,common-in-app-notification-db,DB_NAME,COMMON_VALUE,COMMON_VALUE,commons.inAppNotificationDb.dbName,4,MIGRATED_TO_COMMONS,Included in commons,Referenced by multiple consumers
+dev,common-in-app-notification-db,DB_PORT,COMMON_VALUE,COMMON_VALUE,commons.inAppNotificationDb.dbPort,4,MIGRATED_TO_COMMONS,Included in commons,Referenced by multiple consumers
+dev,common-in-app-notification-db,DB_SCHEMA,COMMON_VALUE,COMMON_VALUE,commons.inAppNotificationDb.dbSchema,4,MIGRATED_TO_COMMONS,Included in commons,Referenced by multiple consumers
+dev,common-in-app-notification-db,DB_USE_SSL,COMMON_VALUE,COMMON_VALUE,commons.inAppNotificationDb.dbUseSsl,4,MIGRATED_TO_COMMONS,Included in commons,Referenced by multiple consumers
+dev,common-kafka,AGREEMENT_TOPIC,COMMON_VALUE,COMMON_VALUE,commons.kafka.agreementTopic,15,MIGRATED_TO_COMMONS,Included in commons,Referenced by multiple consumers
+dev,common-kafka,API_TOKEN_AUDITING_TOPIC,COMMON_VALUE,COMMON_VALUE,commons.kafka.apiTokenAuditingTopic,2,MIGRATED_TO_COMMONS,Included in commons,Referenced by multiple consumers
+dev,common-kafka,APPLICATION_AUDIT_TOPIC,COMMON_VALUE,COMMON_VALUE,commons.kafka.applicationAuditTopic,18,MIGRATED_TO_COMMONS,Included in commons,Referenced by multiple consumers
+dev,common-kafka,ATTRIBUTE_TOPIC,COMMON_VALUE,COMMON_VALUE,commons.kafka.attributeTopic,5,MIGRATED_TO_COMMONS,Included in commons,Referenced by multiple consumers
+dev,common-kafka,AUTHORIZATION_TOPIC,COMMON_VALUE,COMMON_VALUE,commons.kafka.authorizationTopic,18,MIGRATED_TO_COMMONS,Included in commons,Referenced by multiple consumers
+dev,common-kafka,CATALOG_TOPIC,COMMON_VALUE,COMMON_VALUE,commons.kafka.catalogTopic,16,MIGRATED_TO_COMMONS,Included in commons,Referenced by multiple consumers
+dev,common-kafka,CONSUMER_TOKEN_AUDITING_TOPIC,COMMON_VALUE,COMMON_VALUE,commons.kafka.consumerTokenAuditingTopic,2,MIGRATED_TO_COMMONS,Included in commons,Referenced by multiple consumers
+dev,common-kafka,DELEGATION_TOPIC,COMMON_VALUE,COMMON_VALUE,commons.kafka.delegationTopic,10,MIGRATED_TO_COMMONS,Included in commons,Referenced by multiple consumers
+dev,common-kafka,EMAIL_DISPATCH_TOPIC,COMMON_VALUE,COMMON_VALUE,commons.kafka.emailDispatchTopic,4,MIGRATED_TO_COMMONS,Included in commons,Referenced by multiple consumers
+dev,common-kafka,ESERVICE_TEMPLATE_TOPIC,COMMON_VALUE,COMMON_VALUE,commons.kafka.eserviceTemplateTopic,6,MIGRATED_TO_COMMONS,Included in commons,Referenced by multiple consumers
+dev,common-kafka,KAFKA_BROKERS,COMMON_VALUE,COMMON_VALUE,commons.kafka.kafkaBrokers,76,MIGRATED_TO_COMMONS,Included in commons,Referenced by multiple consumers
+dev,common-kafka,PURPOSE_TEMPLATE_TOPIC,COMMON_VALUE,COMMON_VALUE,commons.kafka.purposeTemplateTopic,5,MIGRATED_TO_COMMONS,Included in commons,Referenced by multiple consumers
+dev,common-kafka,PURPOSE_TOPIC,COMMON_VALUE,COMMON_VALUE,commons.kafka.purposeTopic,14,MIGRATED_TO_COMMONS,Included in commons,Referenced by multiple consumers
+dev,common-kafka,TENANT_TOPIC,COMMON_VALUE,COMMON_VALUE,commons.kafka.tenantTopic,9,MIGRATED_TO_COMMONS,Included in commons,Referenced by multiple consumers
+dev,common-m2m-events-db,DB_HOST_RW,COMMON_VALUE,COMMON_VALUE,commons.m2mEventsDb.dbHostRw,3,MIGRATED_TO_COMMONS,Included in commons,Referenced by multiple consumers
+dev,common-m2m-events-db,DB_NAME,COMMON_VALUE,COMMON_VALUE,commons.m2mEventsDb.dbName,3,MIGRATED_TO_COMMONS,Included in commons,Referenced by multiple consumers
+dev,common-m2m-events-db,DB_PORT,COMMON_VALUE,COMMON_VALUE,commons.m2mEventsDb.dbPort,3,MIGRATED_TO_COMMONS,Included in commons,Referenced by multiple consumers
+dev,common-m2m-events-db,DB_SCHEMA,COMMON_VALUE,COMMON_VALUE,commons.m2mEventsDb.dbSchema,3,MIGRATED_TO_COMMONS,Included in commons,Referenced by multiple consumers
+dev,common-m2m-events-db,DB_USE_SSL,COMMON_VALUE,COMMON_VALUE,commons.m2mEventsDb.dbUseSsl,3,MIGRATED_TO_COMMONS,Included in commons,Referenced by multiple consumers
+dev,common-read-model,READMODEL_DB_HOST,COMMON_VALUE,COMMON_VALUE,commons.readModel.readmodelDbHost,40,MIGRATED_TO_COMMONS,Included in commons,Referenced by multiple consumers
+dev,common-read-model,READMODEL_DB_NAME,COMMON_VALUE,COMMON_VALUE,commons.readModel.readmodelDbName,40,MIGRATED_TO_COMMONS,Included in commons,Referenced by multiple consumers
+dev,common-read-model,READMODEL_DB_PORT,COMMON_VALUE,COMMON_VALUE,commons.readModel.readmodelDbPort,40,MIGRATED_TO_COMMONS,Included in commons,Referenced by multiple consumers
+dev,common-read-model,READMODEL_READ_PREFERENCE,COMMON_VALUE,COMMON_VALUE,commons.readModel.readmodelReadPreference,4,MIGRATED_TO_COMMONS,Included in commons,Referenced by multiple consumers
+dev,common-read-model,READMODEL_REPLICA_SET,COMMON_VALUE,COMMON_VALUE,commons.readModel.readmodelReplicaSet,4,MIGRATED_TO_COMMONS,Included in commons,Referenced by multiple consumers
+dev,common-read-model-sql,DB_HOST_RO,COMMON_VALUE,COMMON_VALUE,commons.readModelSql.dbHostRo,39,MIGRATED_TO_COMMONS,Included in commons,Referenced by multiple consumers
+dev,common-read-model-sql,DB_HOST_RW,COMMON_VALUE,COMMON_VALUE,commons.readModelSql.dbHostRw,14,MIGRATED_TO_COMMONS,Included in commons,Referenced by multiple consumers
+dev,common-read-model-sql,DB_NAME,COMMON_VALUE,COMMON_VALUE,commons.readModelSql.dbName,53,MIGRATED_TO_COMMONS,Included in commons,Referenced by multiple consumers
+dev,common-read-model-sql,DB_PORT,COMMON_VALUE,COMMON_VALUE,commons.readModelSql.dbPort,53,MIGRATED_TO_COMMONS,Included in commons,Referenced by multiple consumers
+dev,common-read-model-sql,DB_SCHEMA_AGREEMENT,COMMON_VALUE,COMMON_VALUE,commons.readModelSql.dbSchemaAgreement,49,MIGRATED_TO_COMMONS,Included in commons,Referenced by multiple consumers
+dev,common-read-model-sql,DB_SCHEMA_ATTRIBUTE,COMMON_VALUE,COMMON_VALUE,commons.readModelSql.dbSchemaAttribute,51,MIGRATED_TO_COMMONS,Included in commons,Referenced by multiple consumers
+dev,common-read-model-sql,DB_SCHEMA_CATALOG,COMMON_VALUE,COMMON_VALUE,commons.readModelSql.dbSchemaCatalog,50,MIGRATED_TO_COMMONS,Included in commons,Referenced by multiple consumers
+dev,common-read-model-sql,DB_SCHEMA_CLIENT,COMMON_VALUE,COMMON_VALUE,commons.readModelSql.dbSchemaClient,46,MIGRATED_TO_COMMONS,Included in commons,Referenced by multiple consumers
+dev,common-read-model-sql,DB_SCHEMA_CLIENT_JWK_KEY,COMMON_VALUE,COMMON_VALUE,commons.readModelSql.dbSchemaClientJwkKey,46,MIGRATED_TO_COMMONS,Included in commons,Referenced by multiple consumers
+dev,common-read-model-sql,DB_SCHEMA_DELEGATION,COMMON_VALUE,COMMON_VALUE,commons.readModelSql.dbSchemaDelegation,49,MIGRATED_TO_COMMONS,Included in commons,Referenced by multiple consumers
+dev,common-read-model-sql,DB_SCHEMA_ESERVICE_TEMPLATE,COMMON_VALUE,COMMON_VALUE,commons.readModelSql.dbSchemaEserviceTemplate,50,MIGRATED_TO_COMMONS,Included in commons,Referenced by multiple consumers
+dev,common-read-model-sql,DB_SCHEMA_NOTIFICATION_CONFIG,COMMON_VALUE,COMMON_VALUE,commons.readModelSql.dbSchemaNotificationConfig,48,MIGRATED_TO_COMMONS,Included in commons,Referenced by multiple consumers
+dev,common-read-model-sql,DB_SCHEMA_PRODUCER_JWK_KEY,COMMON_VALUE,COMMON_VALUE,commons.readModelSql.dbSchemaProducerJwkKey,46,MIGRATED_TO_COMMONS,Included in commons,Referenced by multiple consumers
+dev,common-read-model-sql,DB_SCHEMA_PRODUCER_KEYCHAIN,COMMON_VALUE,COMMON_VALUE,commons.readModelSql.dbSchemaProducerKeychain,46,MIGRATED_TO_COMMONS,Included in commons,Referenced by multiple consumers
+dev,common-read-model-sql,DB_SCHEMA_PURPOSE,COMMON_VALUE,COMMON_VALUE,commons.readModelSql.dbSchemaPurpose,50,MIGRATED_TO_COMMONS,Included in commons,Referenced by multiple consumers
+dev,common-read-model-sql,DB_SCHEMA_PURPOSE_TEMPLATE,COMMON_VALUE,COMMON_VALUE,commons.readModelSql.dbSchemaPurposeTemplate,46,MIGRATED_TO_COMMONS,Included in commons,Referenced by multiple consumers
+dev,common-read-model-sql,DB_SCHEMA_TENANT,COMMON_VALUE,COMMON_VALUE,commons.readModelSql.dbSchemaTenant,52,MIGRATED_TO_COMMONS,Included in commons,Referenced by multiple consumers
+dev,common-read-model-sql,DB_USE_SSL,COMMON_VALUE,COMMON_VALUE,commons.readModelSql.dbUseSsl,53,MIGRATED_TO_COMMONS,Included in commons,Referenced by multiple consumers
+dev,common-redis,REDIS_HOST,COMMON_VALUE,COMMON_VALUE,commons.redis.redisHost,7,MIGRATED_TO_COMMONS,Included in commons,Referenced by multiple consumers
+dev,common-redis,REDIS_PORT,COMMON_VALUE,COMMON_VALUE,commons.redis.redisPort,7,MIGRATED_TO_COMMONS,Included in commons,Referenced by multiple consumers
+dev,common-safe-storage,BASE_URL,COMMON_VALUE,COMMON_VALUE,commons.safeStorage.baseUrl,5,MIGRATED_TO_COMMONS,Included in commons,Referenced by multiple consumers
+dev,common-safe-storage,DOC_STATUS,COMMON_VALUE,COMMON_VALUE,commons.safeStorage.docStatus,5,MIGRATED_TO_COMMONS,Included in commons,Referenced by multiple consumers
+dev,common-safe-storage,DOC_TYPE,COMMON_VALUE,COMMON_VALUE,commons.safeStorage.docType,5,MIGRATED_TO_COMMONS,Included in commons,Referenced by multiple consumers
+dev,common-safe-storage,LIVE_REQUESTS_DYNAMO_TABLE_NAME,COMMON_VALUE,COMMON_VALUE,commons.safeStorage.liveRequestsDynamoTableName,5,MIGRATED_TO_COMMONS,Included in commons,Referenced by multiple consumers
+dev,common-scheduled-notification-db,DB_HOST,COMMON_VALUE,COMMON_VALUE,commons.scheduledNotificationDb.dbHost,4,MIGRATED_TO_COMMONS,Included in commons,Referenced by multiple consumers
+dev,common-scheduled-notification-db,DB_NAME,COMMON_VALUE,COMMON_VALUE,commons.scheduledNotificationDb.dbName,4,MIGRATED_TO_COMMONS,Included in commons,Referenced by multiple consumers
+dev,common-scheduled-notification-db,DB_PORT,COMMON_VALUE,COMMON_VALUE,commons.scheduledNotificationDb.dbPort,4,MIGRATED_TO_COMMONS,Included in commons,Referenced by multiple consumers
+dev,common-scheduled-notification-db,DB_SCHEMA,COMMON_VALUE,COMMON_VALUE,commons.scheduledNotificationDb.dbSchema,4,MIGRATED_TO_COMMONS,Included in commons,Referenced by multiple consumers
+dev,common-scheduled-notification-db,DB_USE_SSL,COMMON_VALUE,COMMON_VALUE,commons.scheduledNotificationDb.dbUseSsl,4,MIGRATED_TO_COMMONS,Included in commons,Referenced by multiple consumers
+dev,common-selfcare,SELFCARE_KAFKA_BROKERS,COMMON_VALUE,COMMON_VALUE,commons.selfcare.selfcareKafkaBrokers,2,MIGRATED_TO_COMMONS,Included in commons,Referenced by multiple consumers
+dev,common-selfcare,SELFCARE_USERS_TOPIC,COMMON_VALUE,COMMON_VALUE,commons.selfcare.selfcareUsersTopic,2,MIGRATED_TO_COMMONS,Included in commons,Referenced by multiple consumers
+dev,common-selfcare,SELFCARE_V2_URL,COMMON_VALUE,COMMON_VALUE,commons.selfcare.selfcareV2Url,6,MIGRATED_TO_COMMONS,Included in commons,Referenced by multiple consumers
+dev,common-services-urls,AGREEMENT_PROCESS_URL,COMMON_VALUE,COMMON_VALUE,commons.servicesUrls.agreementProcessUrl,8,MIGRATED_TO_COMMONS,Included in commons,Referenced by multiple consumers
+dev,common-services-urls,ATTRIBUTE_REGISTRY_PROCESS_URL,COMMON_VALUE,COMMON_VALUE,commons.servicesUrls.attributeRegistryProcessUrl,7,MIGRATED_TO_COMMONS,Included in commons,Referenced by multiple consumers
+dev,common-services-urls,AUTHORIZATION_MANAGEMENT_URL,COMMON_VALUE,COMMON_VALUE,commons.servicesUrls.authorizationManagementUrl,3,MIGRATED_TO_COMMONS,Included in commons,Referenced by multiple consumers
+dev,common-services-urls,AUTHORIZATION_PROCESS_URL,COMMON_VALUE,COMMON_VALUE,commons.servicesUrls.authorizationProcessUrl,6,MIGRATED_TO_COMMONS,Included in commons,Referenced by multiple consumers
+dev,common-services-urls,CATALOG_PROCESS_URL,COMMON_VALUE,COMMON_VALUE,commons.servicesUrls.catalogProcessUrl,10,MIGRATED_TO_COMMONS,Included in commons,Referenced by multiple consumers
+dev,common-services-urls,DELEGATION_PROCESS_URL,COMMON_VALUE,COMMON_VALUE,commons.servicesUrls.delegationProcessUrl,6,MIGRATED_TO_COMMONS,Included in commons,Referenced by multiple consumers
+dev,common-services-urls,ESERVICE_TEMPLATE_PROCESS_URL,COMMON_VALUE,COMMON_VALUE,commons.servicesUrls.eserviceTemplateProcessUrl,5,MIGRATED_TO_COMMONS,Included in commons,Referenced by multiple consumers
+dev,common-services-urls,EVENT_MANAGER_URL,COMMON_VALUE,COMMON_VALUE,commons.servicesUrls.eventManagerUrl,2,MIGRATED_TO_COMMONS,Included in commons,Referenced by multiple consumers
+dev,common-services-urls,NOTIFICATION_CONFIG_PROCESS_URL,COMMON_VALUE,COMMON_VALUE,commons.servicesUrls.notificationConfigProcessUrl,3,MIGRATED_TO_COMMONS,Included in commons,Referenced by multiple consumers
+dev,common-services-urls,NOTIFIER_URL,COMMON_VALUE,COMMON_VALUE,commons.servicesUrls.notifierUrl,3,MIGRATED_TO_COMMONS,Included in commons,Referenced by multiple consumers
+dev,common-services-urls,PURPOSE_PROCESS_URL,COMMON_VALUE,COMMON_VALUE,commons.servicesUrls.purposeProcessUrl,8,MIGRATED_TO_COMMONS,Included in commons,Referenced by multiple consumers
+dev,common-services-urls,PURPOSE_TEMPLATE_PROCESS_URL,COMMON_VALUE,COMMON_VALUE,commons.servicesUrls.purposeTemplateProcessUrl,5,MIGRATED_TO_COMMONS,Included in commons,Referenced by multiple consumers
+dev,common-services-urls,TENANT_PROCESS_URL,COMMON_VALUE,COMMON_VALUE,commons.servicesUrls.tenantProcessUrl,10,MIGRATED_TO_COMMONS,Included in commons,Referenced by multiple consumers
+dev,common-sqs,APPLICATION_AUDIT_FALLBACK_SQS_URL,COMMON_VALUE,COMMON_VALUE,commons.sqs.applicationAuditFallbackSqsUrl,18,MIGRATED_TO_COMMONS,Included in commons,Referenced by multiple consumers
+dev,common-tenant-kind-history-db,DB_HOST_RO,COMMON_VALUE,COMMON_VALUE,commons.tenantKindHistoryDb.dbHostRo,2,MIGRATED_TO_COMMONS,Included in commons,Referenced by multiple consumers
+dev,common-tenant-kind-history-db,DB_NAME,COMMON_VALUE,COMMON_VALUE,commons.tenantKindHistoryDb.dbName,3,MIGRATED_TO_COMMONS,Included in commons,Referenced by multiple consumers
+dev,common-tenant-kind-history-db,DB_PORT,COMMON_VALUE,COMMON_VALUE,commons.tenantKindHistoryDb.dbPort,3,MIGRATED_TO_COMMONS,Included in commons,Referenced by multiple consumers
+dev,common-tenant-kind-history-db,DB_SCHEMA,COMMON_VALUE,COMMON_VALUE,commons.tenantKindHistoryDb.dbSchema,3,MIGRATED_TO_COMMONS,Included in commons,Referenced by multiple consumers
+dev,common-tenant-kind-history-db,DB_USE_SSL,COMMON_VALUE,COMMON_VALUE,commons.tenantKindHistoryDb.dbUseSsl,3,MIGRATED_TO_COMMONS,Included in commons,Referenced by multiple consumers
+dev,common-token-generation-read-model,PRODUCER_KEYCHAIN_PLATFORM_STATES_TABLE_NAME,COMMON_VALUE,COMMON_VALUE,commons.tokenGenerationReadModel.producerKeychainPlatformStatesTableName,3,MIGRATED_TO_COMMONS,Included in commons,Referenced by multiple consumers
+dev,common-token-generation-read-model,TOKEN_READMODEL_INTERACTIONS_TABLE_NAME,COMMON_VALUE,COMMON_VALUE,commons.tokenGenerationReadModel.tokenReadmodelInteractionsTableName,3,MIGRATED_TO_COMMONS,Included in commons,Referenced by multiple consumers
+dev,common-token-generation-read-model,TOKEN_READMODEL_PLATFORM_STATES_TABLE_NAME,COMMON_VALUE,COMMON_VALUE,commons.tokenGenerationReadModel.tokenReadmodelPlatformStatesTableName,8,MIGRATED_TO_COMMONS,Included in commons,Referenced by multiple consumers
+dev,common-token-generation-read-model,TOKEN_READMODEL_TOKEN_STATES_TABLE_NAME,COMMON_VALUE,COMMON_VALUE,commons.tokenGenerationReadModel.tokenReadmodelTokenStatesTableName,8,MIGRATED_TO_COMMONS,Included in commons,Referenced by multiple consumers
+dev,common-digest-tracking-db,DB_HOST_RO,OBSOLETE,OBSOLETE,obsolete.digestTrackingDb.dbHostRo,0,EXCLUDED_FROM_COMMONS,No active consumers in TASK 1 inventory; excluded from commons,Key has no consumers in task1 inventory
+dev,common-kafka,ESERVICE_TEMPLATE_OUTBOUND_TOPIC,OBSOLETE,OBSOLETE,obsolete.kafka.eserviceTemplateOutboundTopic,0,EXCLUDED_FROM_COMMONS,No active consumers in TASK 1 inventory; excluded from commons,Key has no consumers in task1 inventory
+dev,common-selfcare,SELFCARE_CONTRACTS_TOPIC,OBSOLETE,OBSOLETE,obsolete.selfcare.selfcareContractsTopic,0,EXCLUDED_FROM_COMMONS,No active consumers in TASK 1 inventory; excluded from commons,Key has no consumers in task1 inventory
+dev,common-contact-data-db,DB_HOST_RO,WORKLOAD_VALUE,WORKLOAD_VALUE,workload.contactDataDb.dbHostRo,1,EXCLUDED_FROM_COMMONS,Single-consumer or workload-specific value; intentionally left outside commons,Referenced by a single consumer
+dev,common-digest-tracking-db,DB_HOST_RW,WORKLOAD_VALUE,WORKLOAD_VALUE,workload.digestTrackingDb.dbHostRw,1,EXCLUDED_FROM_COMMONS,Single-consumer or workload-specific value; intentionally left outside commons,Referenced by a single consumer
+dev,common-digest-tracking-db,DB_NAME,WORKLOAD_VALUE,WORKLOAD_VALUE,workload.digestTrackingDb.dbName,1,EXCLUDED_FROM_COMMONS,Single-consumer or workload-specific value; intentionally left outside commons,Referenced by a single consumer
+dev,common-digest-tracking-db,DB_PORT,WORKLOAD_VALUE,WORKLOAD_VALUE,workload.digestTrackingDb.dbPort,1,EXCLUDED_FROM_COMMONS,Single-consumer or workload-specific value; intentionally left outside commons,Referenced by a single consumer
+dev,common-digest-tracking-db,DB_SCHEMA,WORKLOAD_VALUE,WORKLOAD_VALUE,workload.digestTrackingDb.dbSchema,1,EXCLUDED_FROM_COMMONS,Single-consumer or workload-specific value; intentionally left outside commons,Referenced by a single consumer
+dev,common-digest-tracking-db,DB_USE_SSL,WORKLOAD_VALUE,WORKLOAD_VALUE,workload.digestTrackingDb.dbUseSsl,1,EXCLUDED_FROM_COMMONS,Single-consumer or workload-specific value; intentionally left outside commons,Referenced by a single consumer
+dev,common-feature-flags,FEATURE_FLAG_AOO_UO_ATTRIBUTES,WORKLOAD_VALUE,WORKLOAD_VALUE,workload.featureFlags.featureFlagAooUoAttributes,1,EXCLUDED_FROM_COMMONS,Single-consumer or workload-specific value; intentionally left outside commons,Referenced by a single consumer
+dev,common-feature-flags,FEATURE_FLAG_IMPROVED_PRODUCER_VERIFICATION_CLAIMS,WORKLOAD_VALUE,WORKLOAD_VALUE,workload.featureFlags.featureFlagImprovedProducerVerificationClaims,1,EXCLUDED_FROM_COMMONS,Single-consumer or workload-specific value; intentionally left outside commons,Referenced by a single consumer
+dev,common-feature-flags,FEATURE_FLAG_NEW_OPERATORS,WORKLOAD_VALUE,WORKLOAD_VALUE,workload.featureFlags.featureFlagNewOperators,1,EXCLUDED_FROM_COMMONS,Single-consumer or workload-specific value; intentionally left outside commons,Referenced by a single consumer
+dev,common-feature-flags,FEATURE_FLAG_PERSONAL_DATA_PREVENTION,WORKLOAD_VALUE,WORKLOAD_VALUE,workload.featureFlags.featureFlagPersonalDataPrevention,1,EXCLUDED_FROM_COMMONS,Single-consumer or workload-specific value; intentionally left outside commons,Referenced by a single consumer
+dev,common-feature-flags,FEATURE_FLAG_TENANT_EVENTS_V3,WORKLOAD_VALUE,WORKLOAD_VALUE,workload.featureFlags.featureFlagTenantEventsV3,1,EXCLUDED_FROM_COMMONS,Single-consumer or workload-specific value; intentionally left outside commons,Referenced by a single consumer
+dev,common-kafka,AGREEMENT_OUTBOUND_TOPIC,WORKLOAD_VALUE,WORKLOAD_VALUE,workload.kafka.agreementOutboundTopic,1,EXCLUDED_FROM_COMMONS,Single-consumer or workload-specific value; intentionally left outside commons,Referenced by a single consumer
+dev,common-kafka,CATALOG_OUTBOUND_TOPIC,WORKLOAD_VALUE,WORKLOAD_VALUE,workload.kafka.catalogOutboundTopic,1,EXCLUDED_FROM_COMMONS,Single-consumer or workload-specific value; intentionally left outside commons,Referenced by a single consumer
+dev,common-kafka,DELEGATION_OUTBOUND_TOPIC,WORKLOAD_VALUE,WORKLOAD_VALUE,workload.kafka.delegationOutboundTopic,1,EXCLUDED_FROM_COMMONS,Single-consumer or workload-specific value; intentionally left outside commons,Referenced by a single consumer
+dev,common-kafka,NOTIFICATION_CONFIG_TOPIC,WORKLOAD_VALUE,WORKLOAD_VALUE,workload.kafka.notificationConfigTopic,1,EXCLUDED_FROM_COMMONS,Single-consumer or workload-specific value; intentionally left outside commons,Referenced by a single consumer
+dev,common-kafka,PURPOSE_OUTBOUND_TOPIC,WORKLOAD_VALUE,WORKLOAD_VALUE,workload.kafka.purposeOutboundTopic,1,EXCLUDED_FROM_COMMONS,Single-consumer or workload-specific value; intentionally left outside commons,Referenced by a single consumer
+dev,common-kafka,TENANT_OUTBOUND_TOPIC,WORKLOAD_VALUE,WORKLOAD_VALUE,workload.kafka.tenantOutboundTopic,1,EXCLUDED_FROM_COMMONS,Single-consumer or workload-specific value; intentionally left outside commons,Referenced by a single consumer
+dev,common-m2m-events-db,DB_HOST_RO,WORKLOAD_VALUE,WORKLOAD_VALUE,workload.m2mEventsDb.dbHostRo,1,EXCLUDED_FROM_COMMONS,Single-consumer or workload-specific value; intentionally left outside commons,Referenced by a single consumer
+dev,common-selfcare,SELFCARE_BASE_URL,WORKLOAD_VALUE,WORKLOAD_VALUE,workload.selfcare.selfcareBaseUrl,1,EXCLUDED_FROM_COMMONS,Single-consumer or workload-specific value; intentionally left outside commons,Referenced by a single consumer
+dev,common-selfcare,SELFCARE_LOGIN_URL,WORKLOAD_VALUE,WORKLOAD_VALUE,workload.selfcare.selfcareLoginUrl,1,EXCLUDED_FROM_COMMONS,Single-consumer or workload-specific value; intentionally left outside commons,Referenced by a single consumer
+dev,common-services-urls,IN_APP_NOTIFICATION_MANAGER_URL,WORKLOAD_VALUE,WORKLOAD_VALUE,workload.servicesUrls.inAppNotificationManagerUrl,1,EXCLUDED_FROM_COMMONS,Single-consumer or workload-specific value; intentionally left outside commons,Referenced by a single consumer
+dev,common-services-urls,PII_VALIDATOR_URL,WORKLOAD_VALUE,WORKLOAD_VALUE,workload.servicesUrls.piiValidatorUrl,1,EXCLUDED_FROM_COMMONS,Single-consumer or workload-specific value; intentionally left outside commons,Referenced by a single consumer
+dev,common-tenant-kind-history-db,DB_HOST_RW,WORKLOAD_VALUE,WORKLOAD_VALUE,workload.tenantKindHistoryDb.dbHostRw,1,EXCLUDED_FROM_COMMONS,Single-consumer or workload-specific value; intentionally left outside commons,Referenced by a single consumer

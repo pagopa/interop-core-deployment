@@ -1,0 +1,4 @@
+metric,value,description
+status,SUCCESS,Task execution outcome
+exitCode,0,Task process exit code
+reason,Task completed successfully.,Task outcome details

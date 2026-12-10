@@ -1,0 +1,4 @@
+metric,value,description
+status,FAILED,Task execution outcome
+exitCode,1,Task process exit code
+reason,Error: JSON report not found: /Users/manuelm/Documents/repo/PagoPA/Interop/interop-core-deployment/reports/refactor-common-configmaps/task-3-mapping-common-values-dev.json,Task outcome details

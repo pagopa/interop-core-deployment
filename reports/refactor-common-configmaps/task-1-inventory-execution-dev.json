@@ -1,0 +1,17 @@
+[
+  {
+    "metric": "status",
+    "value": "SUCCESS",
+    "description": "Task execution outcome"
+  },
+  {
+    "metric": "exitCode",
+    "value": 0,
+    "description": "Task process exit code"
+  },
+  {
+    "metric": "reason",
+    "value": "Task completed successfully.",
+    "description": "Task outcome details"
+  }
+]
