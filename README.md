@@ -118,7 +118,7 @@ To create a new domain and to make it referenced by a workload:
 ### Shared domains
 Several workloads can reference the same domain.<br> 
 The domain file is authored once, however the Helm chart renders a dedicated ConfigMap for each workload referencing it.<br> 
-Do not manually create a dedicated ConfigMap for a consumer workload: it is Helm chart's responsibility and it's done automatically.
+Do not manually create a dedicated ConfigMap for a consumer workload: it is Helm chart's responsibility and it's done automatically.<br>
 A change to a shared domain affects all the consumer workloads, so it is recommended to track them down before and after the deployment.<br> 
 
 To find all the workloads that reference a specific domain in a target environment:
