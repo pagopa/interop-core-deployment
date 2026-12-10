@@ -37,6 +37,16 @@ externalSecrets:
           key: app/backend/selfcare-v2
           property: SELFCARE_V2_API_KEY
           version: uuid/1f3a6db1-0f4f-4dab-b4bc-4c60e946ed3a
+      - secretKey: CONTACT_DATA_DB_USERNAME
+        remoteRef:
+          key: rds/interop-platform-data-qa/users/qa_email_sender_user
+          property: username
+          version: uuid/terraform-<UUID>
+      - secretKey: CONTACT_DATA_DB_PASSWORD
+        remoteRef:
+          key: rds/interop-platform-data-qa/users/qa_email_sender_user
+          property: password
+          version: uuid/terraform-<UUID>
 
 deployment:
   envFromConfigmaps:
@@ -59,6 +69,11 @@ deployment:
     READMODEL_SQL_DB_SCHEMA_PURPOSE: "common-read-model-sql.DB_SCHEMA_PURPOSE"
     READMODEL_SQL_DB_SCHEMA_PURPOSE_TEMPLATE: "common-read-model-sql.DB_SCHEMA_PURPOSE_TEMPLATE"
     READMODEL_SQL_DB_SCHEMA_TENANT: "common-read-model-sql.DB_SCHEMA_TENANT"
+    CONTACT_DATA_DB_HOST: "common-contact-data-db.DB_HOST_RO"
+    CONTACT_DATA_DB_NAME: "common-contact-data-db.DB_NAME"
+    CONTACT_DATA_DB_PORT: "common-contact-data-db.DB_PORT"
+    CONTACT_DATA_DB_USE_SSL: "common-contact-data-db.DB_USE_SSL"
+    CONTACT_DATA_DB_SCHEMA: "common-contact-data-db.DB_SCHEMA"
     SELFCARE_V2_URL: "common-selfcare.SELFCARE_V2_URL"
   envFromFieldRef:
     AWS_ROLE_SESSION_NAME: "metadata.name"
