@@ -367,3 +367,12 @@ data:
       ON "${NAMESPACE}_tenant".tenant USING GIN (search_vector);
     CREATE INDEX IF NOT EXISTS tenant_name_trgm
       ON "${NAMESPACE}_tenant".tenant USING GIN (public.normalize_text(name) public.gin_trgm_ops);
+
+  V1.10__Add_ContactId_Tenant.sql: |-
+    ALTER TABLE "${NAMESPACE}_tenant".tenant
+      ADD COLUMN IF NOT EXISTS contact_id UUID;
+
+  V1.11__Add_Tenant_Hierarchy.sql: |-
+    ALTER TABLE "${NAMESPACE}_tenant".tenant
+      ADD COLUMN IF NOT EXISTS parent_tenant_id UUID,
+      ADD COLUMN IF NOT EXISTS root_tenant_id UUID;
