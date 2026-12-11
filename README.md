@@ -20,7 +20,7 @@ Moreover, the references to **values in shared applications ConfigMaps** that we
 The `values-commons.yaml` file is a **Helm values file**.<br>
 There will be **only one** file for each environment.<br>
 It contains a top-level `commons` key and second-level keys.<br>
-Each second-level key is referred to as a **shared value domain** and represents in **camel case** the file name of the **shared applications ConfigMap** to which it has been removed the `-configmap.yaml` suffix (e.g. from `kafka-configmap.yaml` to `kafka`).<br>
+Each second-level key is referred to as a **shared value domain** and represents in **camel case** the name of the **shared applications ConfigMap** to which it has been removed the `common-` prefix (e.g. from `common-kafka` to `kafka`).<br>
 These second-level key contains multiple third-level keys that represent in camel case the keys under the `data` key in the legacy shared application ConfigMap manifest.<br>
 
 Example of `values-commons.yaml` file:
@@ -30,7 +30,7 @@ commons:
     kafkaBrokers: "broker-1:9098,broker-2:9098"
 ```
 
-Example of the legacy `kafka-configmap.yaml` shared applications ConfigMap file:
+Example of the legacy `common-kafka` ConfigMap manifest:
 ```yaml
 apiVersion: v1
 kind: ConfigMap
