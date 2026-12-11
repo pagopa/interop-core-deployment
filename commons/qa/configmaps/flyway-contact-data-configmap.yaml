@@ -1,0 +1,23 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: flyway-contact-data
+  namespace: qa
+data:
+  V1__Init.sql: |-
+    CREATE SCHEMA IF NOT EXISTS "${NAMESPACE}_contact_data";
+
+    GRANT USAGE ON SCHEMA "${NAMESPACE}_contact_data" to
+      "${NAMESPACE}_contact_data_cleaner_user",
+      "${NAMESPACE}_tenant_process_user",
+      "${NAMESPACE}_email_sender_user",
+      readonly_user;
+
+    CREATE TABLE IF NOT EXISTS "${NAMESPACE}_contact_data".contact (
+      id UUID PRIMARY KEY,
+      email VARCHAR NOT NULL,
+      created_at TIMESTAMP WITH TIME ZONE NOT NULL
+    );
+
+    GRANT SELECT, UPDATE, INSERT, DELETE ON TABLE "${NAMESPACE}_contact_data".contact TO "${NAMESPACE}_contact_data_cleaner_user", "${NAMESPACE}_tenant_process_user";
+    GRANT SELECT ON TABLE "${NAMESPACE}_contact_data".contact TO "${NAMESPACE}_email_sender_user", readonly_user;
