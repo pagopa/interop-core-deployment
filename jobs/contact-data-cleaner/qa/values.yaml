@@ -1,0 +1,77 @@
+name: "interop-be-contact-data-cleaner"
+
+externalSecrets:
+  flywayInitContainer:
+    create: true
+    data:
+      - secretKey: FLYWAY_USER
+        remoteRef:
+          key: rds/interop-platform-data-qa/users/flyway_user
+          property: username
+          version: uuid/terraform-20250507102429526800000002
+      - secretKey: FLYWAY_PASSWORD
+        remoteRef:
+          key: rds/interop-platform-data-qa/users/flyway_user
+          property: password
+          version: uuid/terraform-20250507102429526800000002
+  app:
+    create: true
+    data:
+      - secretKey: READMODEL_SQL_DB_USERNAME
+        remoteRef:
+          key: rds/interop-platform-data-qa/users/readonly_user
+          property: username
+          version: uuid/terraform-20250507102432592600000018
+      - secretKey: READMODEL_SQL_DB_PASSWORD
+        remoteRef:
+          key: rds/interop-platform-data-qa/users/readonly_user
+          property: password
+          version: uuid/terraform-20250507102432592600000018
+      - secretKey: CONTACT_DATA_DB_USERNAME
+        remoteRef:
+          key: rds/interop-platform-data-qa/users/qa_contact_data_cleaner_user
+          property: username
+          version: uuid/terraform-wr5mFnrJuZlmaWVK8UJQf7bD4p
+      - secretKey: CONTACT_DATA_DB_PASSWORD
+        remoteRef:
+          key: rds/interop-platform-data-qa/users/qa_contact_data_cleaner_user
+          property: password
+          version: uuid/terraform-wr5mFnrJuZlmaWVK8UJQf7bD4p
+
+cronjob:
+  suspend: true
+  schedule: "0 3 * * *"
+  failedJobsHistoryLimit: 1
+  successfulJobsHistoryLimit: 1
+  concurrencyPolicy: Forbid
+  restartPolicy: OnFailure
+
+  flywayInitContainer:
+    create: true
+    migrationsConfigmap: "flyway-contact-data"
+    env:
+      FLYWAY_CREATE_SCHEMAS: true
+      FLYWAY_PLACEHOLDER_REPLACEMENT: true
+      FLYWAY_PLACEHOLDERS_NAMESPACE: "{{.Values.namespace}}"
+      FLYWAY_URL: jdbc:postgresql://$(POSTGRES_HOST):$(POSTGRES_PORT)/$(POSTGRES_DB)
+      FLYWAY_SCHEMAS: "{{.Values.namespace}}_contact_data"
+    envFromConfigmaps:
+      POSTGRES_HOST: "common-contact-data-db.DB_HOST_RW"
+      POSTGRES_PORT: "common-contact-data-db.DB_PORT"
+      POSTGRES_DB: "common-contact-data-db.DB_NAME"
+
+  env:
+    CONTACT_PROTECTION_PERIOD_HOURS: "168"
+    CONTACT_SCAN_PAGE_SIZE: "500"
+    CONTACT_DELETION_ENABLED: "false"
+  envFromConfigmaps:
+    CONTACT_DATA_DB_HOST: "common-contact-data-db.DB_HOST_RW"
+    CONTACT_DATA_DB_NAME: "common-contact-data-db.DB_NAME"
+    CONTACT_DATA_DB_PORT: "common-contact-data-db.DB_PORT"
+    CONTACT_DATA_DB_USE_SSL: "common-contact-data-db.DB_USE_SSL"
+    CONTACT_DATA_DB_SCHEMA: "common-contact-data-db.DB_SCHEMA"
+    READMODEL_SQL_DB_HOST: "common-read-model-sql.DB_HOST_RO"
+    READMODEL_SQL_DB_PORT: "common-read-model-sql.DB_PORT"
+    READMODEL_SQL_DB_NAME: "common-read-model-sql.DB_NAME"
+    READMODEL_SQL_DB_USE_SSL: "common-read-model-sql.DB_USE_SSL"
+    READMODEL_SQL_DB_SCHEMA_TENANT: "common-read-model-sql.DB_SCHEMA_TENANT"
