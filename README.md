@@ -57,7 +57,7 @@ deployment:
     KAFKA_BROKERS: "{{.Values.commons.kafka.kafkaBrokers}}"
 ```
 
-For the **frontend** workload the shared values references is slightly different.<br>
+⚠️ For the **frontend** workload, the shared values references is slightly different.<br>
 Example of referencing a feature flag value defined in the `values-commons.yaml` file as environment variable in the frontend's values.yaml file:
 ```yaml
 frontend:
@@ -128,14 +128,14 @@ commons:
 ```
 
 
-#### **Referencing a shared value**
+#### 1.1.7. **Referencing a shared value**
 To reference a shared value in a workload's values.yaml file:
 1. add a key under the `env` key that will represent an environment variable; 
 2. set its value to `{{.Values.commons.<domain>.<key>}}` making sure to reference a shared values domain and key that exist in the `commons/<env>/values-commons.yaml` file;
 3. open the PR.
 
 
-#### **Referencing a shared value in the frontend**
+#### 1.1.8. **Referencing a shared value in the frontend**
 To reference a shared value in a workload's values.yaml file:
 1. add a key under `frontend.env.js.window.pagopa_env` that will represent an environment variable; 
 2. set its value to `{{.Values.commons.<domain>.<key>}}` making sure to reference a shared values domain and key that exist in the `commons/<env>/values-commons.yaml` file;
