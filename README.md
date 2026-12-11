@@ -160,7 +160,7 @@ deployment:
       FLYWAY_URL: jdbc:postgresql://{{.Values.commons.eventStore.eventstoreDbHost}}:$(POSTGRES_PORT)/$(POSTGRES_DB)
 ```
 
-⚠️ In the previous example, references to `POSTGRES_DB` and `POSTGRES_PORT` remains under `<workload_type>.flywayInitContainer.envFromConfigmaps`: in such case, make sure to **keep** those tokens in the `FLYWAY_URL` value.
+⚠️ In the previous example, references to `POSTGRES_DB` and `POSTGRES_PORT` remains under `<workload_type>.flywayInitContainer.envFromConfigmaps`: in such case, make sure to **keep** those tokens in the `FLYWAY_URL` value:
 ```yaml
 deployment:
   flywayInitContainer:
