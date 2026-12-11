@@ -17,7 +17,7 @@ Once the refactor is complete for a given environment, a new `values-commons.yam
 Moreover, all of the references to values in shared applications ConfigMaps that were defined as keys under `envFromConfigmaps` in the workload's values.yaml files will be replaced by keys under `env` and the values will reference Helm values in the new `values-commons.yaml` file.<br>
 
 The `values-commons.yaml` file is a **Helm values file**.<br>
-There will be **only one** file for each environment.
+There will be **only one** file for each environment.<br>
 It contains a top-level `commons` key and second-level keys.<br>
 Each second-level key is referred to as a **shared value domain** and represents the file name of the **shared applications ConfigMap** to which it has been removed the `-configmap.yaml` suffix (e.g. from `kafka-configmap.yaml` to `kafka`).<br>
 These second-level key contains multiple third-level keys that represent in camel case the keys under the `data` key in the legacy shared application ConfigMap manifest.<br>
