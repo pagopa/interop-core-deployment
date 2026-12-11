@@ -2,24 +2,25 @@
 
 ## 1. Common ConfigMaps refactor: developer guide
 Use this guide to manage **common ConfigMaps** after the target environment has been refactored.<br>
-The refactoring process includes porting both **applications** and **Flyway migrations** ConfigMaps to **Helm values**.<br>
+The refactoring process includes porting both shared **applications** and **Flyway migrations** ConfigMaps to **Helm values**.<br>
 The guide does not describe how to refactor an environment.<br>
 The refactoring process and the timing of legacy ConfigMap cleanup are owned by the infrastructure team.
 
 ---
 ### 1.1. Applications ConfigMaps refactor
-The following section describes how to manage applications ConfigMaps after the target environment has been refactored from **shared ConfigMaps** to **Helm values**.<br>
+The following section describes how to manage shared applications ConfigMaps after the target environment has been refactored from **shared ConfigMaps** to **Helm values**.<br>
 
 
 #### 1.1.1. **Files structure**
 Refactoring shared applications ConfigMaps to Helm values changes the structure and contents of the files.<br>
 Once the refactor is complete for a given environment, a new `values-commons.yaml` file will be present in the `commons/<env>/` directory.<br>
-Moreover, all of the references to values in shared applications ConfigMaps that were defined as keys under `envFromConfigmaps` in the workload's values.yaml files will be replaced by keys under `env` and the values will reference Helm values in the new `values-commons.yaml` file.<br>
+Moreover, the references to **values in shared applications ConfigMaps** that were defined as keys under `envFromConfigmaps` in the workload's values.yaml files will be replaced by keys under `env` and the values will reference Helm values in the new `values-commons.yaml` file.<br>
+⚠️ The `envFromConfigmaps` key may **still be present** in the workload's values.yaml file as they continue to reference values in **dedicated** ConfigMaps, **not in shared ones**.
 
 The `values-commons.yaml` file is a **Helm values file**.<br>
 There will be **only one** file for each environment.<br>
 It contains a top-level `commons` key and second-level keys.<br>
-Each second-level key is referred to as a **shared value domain** and represents the file name of the **shared applications ConfigMap** to which it has been removed the `-configmap.yaml` suffix (e.g. from `kafka-configmap.yaml` to `kafka`).<br>
+Each second-level key is referred to as a **shared value domain** and represents in **camel case** the file name of the **shared applications ConfigMap** to which it has been removed the `-configmap.yaml` suffix (e.g. from `kafka-configmap.yaml` to `kafka`).<br>
 These second-level key contains multiple third-level keys that represent in camel case the keys under the `data` key in the legacy shared application ConfigMap manifest.<br>
 
 Example of `values-commons.yaml` file:
@@ -72,7 +73,8 @@ frontend:
 | Edit a shared value | Edit the value under the `data` key in the shared applications ConfigMap manifest in `commons/<env>/configmaps/`. | Edit the value in the `commons/<env>/values-commons.yaml` file. |
 | Add a shared value | Add a key-value pair under `data` in the ConfigMap manifest in `commons/<env>/configmaps/`. | Add a key-value pair under `commons.<domain>` in the `commons/<env>/values-commons.yaml` file. |
 | Add a new shared values domain | Create a Kubernetes manifest for a new applications ConfigMap in `commons/<env>/configmaps/`. | Add a second-level key under `commons` in the `commons/<env>/values-commons.yaml` |  
-| Referencing a shared value | Reference to `<configmap_name>.<key>` under the `envFromConfigmaps` key in the workload's values.yaml. | Reference to `{{.Values.commons.<domain>.<key>}}` under the `env` key in the workload's values.yaml. |
+| Referencing a shared value | Reference to `<configmap_name>.<key>` under the `deployment.envFromConfigmaps` or `cronjob.envFromConfigmaps` key in the workload's values.yaml. | Reference to `{{.Values.commons.<domain>.<key>}}` under the `deployment.env` or `cronjob.env` key in the workload's values.yaml. |
+| Referencing a shared value in `flywayInitContainer` | Reference to `<configmap_name>.<key>` under `deployment.flywayInitContainer.envFromConfigmaps` or `cronjob.flywayInitContainer.envFromConfigmaps` key in the workload's values.yaml. | Reference to `{{.Values.commons.<domain>.<key>}}` under the `deployment.flywayInitContainer.env` or `cronjob.flywayInitContainer.env` key in the workload's values.yaml. |
 | Referencing a shared value in frontend | Reference to `<configmap_name>.<key>` under `frontend.env.js.window.pagopa_env.fromConfigmaps` in the frontend's values.yaml. | Reference to `{{.Values.commons.<domain>.<key>}}` under `frontend.env.js.window.pagopa_env` in the frontend's values.yaml. |
 
 
@@ -114,7 +116,7 @@ Make sure to define **unique** third-level key **per shared value domain** in ea
 #### 1.1.6. **Add a shared value in a new domain**
 To add a shared value in a new domain:
 1. think to a new domain name that must be **unique** among the second-level keys in the `commons/<env>/values-commons.yaml` file;
-2. edit the `commons/<env>/values-commons.yaml` file by adding a second-level key representing the new domain (e.g. `commons.timestream-db`);
+2. edit the `commons/<env>/values-commons.yaml` file by adding a second-level key representing the new domain that must be in **camel case** (e.g. `commons.timestreamDb`);
 3. add a third-level key-value pair under the new domain;
 4. open the PR.
 
@@ -123,19 +125,55 @@ Example of adding a value in a new shared values domain:
 commons:
   kafka:                                         # already existing shared values domain
     kafkaBrokers: "broker-1:9098,broker-2:9098"
-  timestream-db:                                 # new shared values domain
+  timestreamDb:                                  # new shared values domain
     port: "8086"                                 # new key-value pair
 ```
 
 
 #### 1.1.7. **Referencing a shared value**
 To reference a shared value in a workload's values.yaml file:
-1. add a key under the `env` key that will represent an environment variable; 
+1. add a key under the `deployment.env` or `cronjob.env` key that will represent an environment variable; 
 2. set its value to `{{.Values.commons.<domain>.<key>}}` making sure to reference a shared values domain and key that exist in the `commons/<env>/values-commons.yaml` file;
 3. open the PR.
 
 
-#### 1.1.8. **Referencing a shared value in the frontend**
+#### 1.1.8. **Referencing a shared value in `flywayInitContainer`**
+To reference a shared value under the `deployment.flywayInitContainer` or `cronjob.flywayInitContainer` key in a workload's values.yaml file:
+1. add a key under `<workload_type>.flywayInitContainer.env` that will represent an environment variable; 
+2. set its value to `{{.Values.commons.<domain>.<key>}}` making sure to reference a shared values domain and key that exist in the `commons/<env>/values-commons.yaml` file;
+3. open the PR.
+
+Example of referencing a shared value in the `flywayInitContainer` block:
+```yaml
+deployment:
+  flywayInitContainer:
+    env:
+      POSTGRES_HOST: "{{.Values.commons.eventStore.eventstoreDbHost}}"
+```
+
+⚠️ Make sure to **replace** the `$(POSTGRES_HOST)` token used in other environment variables value under `<workload_type>.flywayInitContainer.env` (e.g. `FLYWAY_URL`) with the shared value:
+```yaml
+deployment:
+  flywayInitContainer:
+    env:
+      POSTGRES_HOST: "{{.Values.commons.eventStore.eventstoreDbHost}}"
+      FLYWAY_URL: jdbc:postgresql://{{.Values.commons.eventStore.eventstoreDbHost}}:$(POSTGRES_PORT)/$(POSTGRES_DB)
+```
+
+Note: in the previous example, references to `POSTGRES_DB` and `POSTGRES_PORT` remains under `<workload_type>.flywayInitContainer.envFromConfigmaps`, so make sure to **keep** the tokens in the `FLYWAY_URL` value.
+```yaml
+deployment:
+  flywayInitContainer:
+    env:
+      POSTGRES_HOST: "{{.Values.commons.eventStore.eventstoreDbHost}}"
+      FLYWAY_URL: jdbc:postgresql://{{.Values.commons.eventStore.eventstoreDbHost}}:$(POSTGRES_PORT)/$(POSTGRES_DB)
+    envFromConfigmaps:
+      POSTGRES_DB: "{{.Values.name}}.POSTGRES_DB"
+      POSTGRES_PORT: "common-event-store.EVENTSTORE_DB_PORT"
+```
+
+
+#### 1.1.9. **Referencing a shared value in the frontend**
 To reference a shared value in a workload's values.yaml file:
 1. add a key under `frontend.env.js.window.pagopa_env` that will represent an environment variable; 
 2. set its value to `{{.Values.commons.<domain>.<key>}}` making sure to reference a shared values domain and key that exist in the `commons/<env>/values-commons.yaml` file;
