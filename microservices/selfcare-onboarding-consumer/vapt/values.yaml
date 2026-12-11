@@ -29,7 +29,7 @@ externalSecrets:
         remoteRef:
           key: app/backend/selfcare-v2
           property: SELFCARE_BROKER_CONNECTION_STRING
-          version: uuid/e6b4391e-1932-45a8-85bc-cb1bea2af272
+          version: uuid/add2b20f-8ea7-4331-befd-197270737398
 
 deployment:
   replicas: 0
