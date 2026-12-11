@@ -151,7 +151,7 @@ deployment:
       POSTGRES_HOST: "{{.Values.commons.eventStore.eventstoreDbHost}}"
 ```
 
-⚠️ Make sure to **replace** the `$(POSTGRES_HOST)` token used in other environment variables value under `<workload_type>.flywayInitContainer.env` (e.g. `FLYWAY_URL`) with the shared value:
+⚠️ Make sure to **replace** the `$(POSTGRES_HOST)` token used in other environment variables value under `<workload_type>.flywayInitContainer.env` (e.g. in `FLYWAY_URL`) with the shared value:
 ```yaml
 deployment:
   flywayInitContainer:
@@ -160,7 +160,7 @@ deployment:
       FLYWAY_URL: jdbc:postgresql://{{.Values.commons.eventStore.eventstoreDbHost}}:$(POSTGRES_PORT)/$(POSTGRES_DB)
 ```
 
-Note: in the previous example, references to `POSTGRES_DB` and `POSTGRES_PORT` remains under `<workload_type>.flywayInitContainer.envFromConfigmaps`, so make sure to **keep** the tokens in the `FLYWAY_URL` value.
+⚠️ In the previous example, references to `POSTGRES_DB` and `POSTGRES_PORT` remains under `<workload_type>.flywayInitContainer.envFromConfigmaps`: in such case, make sure to **keep** those tokens in the `FLYWAY_URL` value.
 ```yaml
 deployment:
   flywayInitContainer:
