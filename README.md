@@ -159,7 +159,7 @@ deployment:
       POSTGRES_HOST: "{{.Values.commons.eventStore.eventstoreDbHost}}"
       POSTGRES_DB: "{{.Values.commons.eventStore.eventstoreDbName}}"
       POSTGRES_PORT: "{{.Values.commons.eventStore.eventstoreDbPort}}"
-      FLYWAY_URL: jdbc:postgresql://{{.Values.commons.eventStore.eventstoreDbHost}}:$(POSTGRES_PORT)/$(POSTGRES_DB)
+      FLYWAY_URL: jdbc:postgresql://{{.Values.commons.eventStore.eventstoreDbHost}}:{{.Values.commons.eventStore.eventstoreDbPort}}/{{.Values.commons.eventStore.eventstoreDbName}}
 ```
 
 ⚠️ In some workload's values.yaml files (e.g. in `authorization-management`), references to `POSTGRES_DB` are kept under `<workload_type>.flywayInitContainer.envFromConfigmaps` as they reference a value in the workload's **dedicated ConfigMap**, not in the shared one.<br>
@@ -170,7 +170,7 @@ deployment:
     env:
       POSTGRES_HOST: "{{.Values.commons.eventStore.eventstoreDbHost}}"
       POSTGRES_PORT: "{{.Values.commons.eventStore.eventstoreDbPort}}"
-      FLYWAY_URL: jdbc:postgresql://{{.Values.commons.eventStore.eventstoreDbHost}}:$(POSTGRES_PORT)/$(POSTGRES_DB)
+      FLYWAY_URL: jdbc:postgresql://{{.Values.commons.eventStore.eventstoreDbHost}}:$(POSTGRES_PORT)/{{.Values.commons.eventStore.eventstoreDbName}}
     envFromConfigmaps:
       POSTGRES_DB: "{{.Values.name}}.POSTGRES_DB"
 ```
