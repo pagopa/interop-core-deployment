@@ -207,7 +207,8 @@ run_build_values() {
     --output-yaml "$VALUES_FILE" \
     --output-coverage-csv "$OUTPUT_DIR/task-5-build-values-coverage-$ENVIRONMENT.csv" \
     --output-coverage-json "$OUTPUT_DIR/task-5-build-values-coverage-$ENVIRONMENT.json" \
-    --output-coverage-md "$OUTPUT_DIR/task-5-build-values-coverage-$ENVIRONMENT.md"
+    --output-coverage-md "$OUTPUT_DIR/task-5-build-values-coverage-$ENVIRONMENT.md" \
+    --output-sync-mapping-json "$OUTPUT_DIR/task-5-build-values-sync-mapping-$ENVIRONMENT.json"
 }
 
 run_validate() {
