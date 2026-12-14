@@ -170,7 +170,7 @@ deployment:
     env:
       POSTGRES_HOST: "{{.Values.commons.eventStore.eventstoreDbHost}}"
       POSTGRES_PORT: "{{.Values.commons.eventStore.eventstoreDbPort}}"
-      FLYWAY_URL: jdbc:postgresql://{{.Values.commons.eventStore.eventstoreDbHost}}:$(POSTGRES_PORT)/{{.Values.commons.eventStore.eventstoreDbName}}
+      FLYWAY_URL: jdbc:postgresql://{{.Values.commons.eventStore.eventstoreDbHost}}:{{.Values.commons.eventStore.eventstoreDbPort}}/$(POSTGRES_DB)
     envFromConfigmaps:
       POSTGRES_DB: "{{.Values.name}}.POSTGRES_DB"
 ```
