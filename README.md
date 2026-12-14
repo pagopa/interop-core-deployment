@@ -21,7 +21,7 @@ The `values-commons.yaml` file is a **Helm values file**.<br>
 There will be **only one** file for each environment.<br>
 It contains a top-level `commons` key and second-level keys.<br>
 Each second-level key is referred to as a **shared value domain** and represents in **camel case** the name of the **shared applications ConfigMap** to which it has been removed the `common-` prefix (e.g. from `common-kafka` to `kafka`).<br>
-These second-level key contains multiple third-level keys that represent in camel case the keys under the `data` key in the legacy shared application ConfigMap manifest.<br>
+Each second-level key contains multiple third-level keys that represent in **camel case** the keys under the `data` key in the legacy shared application ConfigMap manifest.<br>
 
 Example of `values-commons.yaml` file:
 ```yaml
@@ -151,25 +151,28 @@ deployment:
       POSTGRES_HOST: "{{.Values.commons.eventStore.eventstoreDbHost}}"
 ```
 
-⚠️ Make sure to **replace** the `$(POSTGRES_HOST)` token used in other environment variables value under `<workload_type>.flywayInitContainer.env` (e.g. in `FLYWAY_URL`) with the shared value:
+⚠️ Make sure to **replace** the `$(POSTGRES_HOST)`, `$(POSTGRES_DB)` and `$(POSTGRES_PORT)` tokens used in other environment variables value under `<workload_type>.flywayInitContainer.env` (e.g. in `FLYWAY_URL`) with their relative Helm values:
 ```yaml
 deployment:
   flywayInitContainer:
     env:
       POSTGRES_HOST: "{{.Values.commons.eventStore.eventstoreDbHost}}"
+      POSTGRES_DB: "{{.Values.commons.eventStore.eventstoreDbName}}"
+      POSTGRES_PORT: "{{.Values.commons.eventStore.eventstoreDbPort}}"
       FLYWAY_URL: jdbc:postgresql://{{.Values.commons.eventStore.eventstoreDbHost}}:$(POSTGRES_PORT)/$(POSTGRES_DB)
 ```
 
-⚠️ In the previous example, references to `POSTGRES_DB` and `POSTGRES_PORT` remains under `<workload_type>.flywayInitContainer.envFromConfigmaps`: in such case, make sure to **keep** those tokens in the `FLYWAY_URL` value:
+⚠️ In some workload's values.yaml files (e.g. in `authorization-management`), references to `POSTGRES_DB` are kept under `<workload_type>.flywayInitContainer.envFromConfigmaps` as they reference a value in the workload's **dedicated ConfigMap**, not in the shared one.<br>
+   In such cases, make sure to **keep** the `$(POSTGRES_DB)` token in the `FLYWAY_URL` value:
 ```yaml
 deployment:
   flywayInitContainer:
     env:
       POSTGRES_HOST: "{{.Values.commons.eventStore.eventstoreDbHost}}"
+      POSTGRES_PORT: "{{.Values.commons.eventStore.eventstoreDbPort}}"
       FLYWAY_URL: jdbc:postgresql://{{.Values.commons.eventStore.eventstoreDbHost}}:$(POSTGRES_PORT)/$(POSTGRES_DB)
     envFromConfigmaps:
       POSTGRES_DB: "{{.Values.name}}.POSTGRES_DB"
-      POSTGRES_PORT: "common-event-store.EVENTSTORE_DB_PORT"
 ```
 
 
