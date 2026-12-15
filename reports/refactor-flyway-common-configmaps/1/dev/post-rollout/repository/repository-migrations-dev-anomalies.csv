@@ -1,0 +1,2 @@
+code,severity,configMap,description,affectedItems,sourceFiles
+CM_IGNORED,info,common-db-migrations,"Known exception, excluded from checks: MongoDB migration used only by deprecated Scala services authorization-management and notifier. (ConfigMap not present in repository).",Deployment/interop-be-authorization-management; Deployment/interop-be-notifier,microservices/authorization-management/dev/values.yaml; microservices/notifier/dev/values.yaml
