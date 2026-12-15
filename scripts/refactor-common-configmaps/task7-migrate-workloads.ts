@@ -5,8 +5,9 @@ import { isMap, isScalar, isSeq, parseDocument, type Pair, type YAMLMap } from "
 import { csvEscape } from "./csv.js";
 import { readJsonRecords, writeJsonReport } from "./json-report.js";
 import { fail, scalarText, writeVerifiedYaml } from "./yaml-source.js";
+import { migratesToCommons } from "./mapping-policy.js";
 
-// TASK 7 (optional): replaces COMMON_VALUE ConfigMap references with {{.Values.commons.*}}
+// TASK 7 (optional): replaces migratable ConfigMap references with {{.Values.commons.*}}
 // reference of the TASK 3 mapping. Files are edited as text (only the affected lines change) and every result is
 // parsed back and compared with the expected transformation; nothing is written unless every file is valid.
 
@@ -22,7 +23,7 @@ type CliArgs = {
   workloads?: Set<string>;
 };
 
-type Status = "MIGRATE" | "MIGRATED" | "SKIPPED_NOT_COMMON_VALUE" | "ERROR";
+type Status = "MIGRATE" | "MIGRATED" | "SKIPPED_KEEP_AS_CONFIGMAP" | "ERROR";
 
 type ReportRow = {
   environment: string;
@@ -72,7 +73,7 @@ const DEPENDENT_VARIABLE = /\$\$|\$\(([A-Za-z_][A-Za-z0-9_]*)\)/g;
 const STATUS_DESCRIPTIONS: Record<Status, string> = {
   MIGRATE: "Would be replaced with a common values reference (plan; rerun with --apply)",
   MIGRATED: "Replaced with a common values reference; file written and verified",
-  SKIPPED_NOT_COMMON_VALUE: "Left unchanged: the key is not classified COMMON_VALUE",
+  SKIPPED_KEEP_AS_CONFIGMAP: "Left unchanged: the key is classified KEEP_AS_CONFIGMAP",
   ERROR: "File not migrated because of an error; no file was written",
 };
 
@@ -293,10 +294,10 @@ function planFile(workload: WorkloadFile, env: string, mapping: Map<string, Mapp
         sourceConfigMap: ref.slice(0, dot),
         sourceKey: ref.slice(dot + 1),
         classification: mappingEntry.classification,
-        targetRef: mappingEntry.classification === "COMMON_VALUE" ? mappingEntry.targetRef : "",
+        targetRef: migratesToCommons(mappingEntry.classification) ? mappingEntry.targetRef : "",
       };
-      if (mappingEntry.classification !== "COMMON_VALUE") {
-        rows.push({ ...base, status: "SKIPPED_NOT_COMMON_VALUE", detail: `${mappingEntry.classification} keys stay on ${referenceKey}` });
+      if (!migratesToCommons(mappingEntry.classification)) {
+        rows.push({ ...base, status: "SKIPPED_KEEP_AS_CONFIGMAP", detail: `${mappingEntry.classification} keys stay on ${referenceKey}` });
         continue;
       }
       if (!TARGET_REF.test(mappingEntry.targetRef)) {

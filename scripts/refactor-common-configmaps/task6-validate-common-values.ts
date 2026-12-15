@@ -5,9 +5,10 @@ import { csvEscape } from "./csv.js";
 import { readJsonRecords, writeJsonReport } from "./json-report.js";
 import { readApplicationConfigMaps } from "./migration-assets.js";
 import { yamlDocument } from "./yaml-source.js";
+import { migratesToCommons } from "./mapping-policy.js";
 
 // TASK 6: checks that values-commons.yaml is complete and correct with respect to the ConfigMaps in scope and
-// their classification: every COMMON_VALUE key must be present at its target path with the ConfigMap value,
+// their mapping: every migratable key must be present at its target path with the ConfigMap value,
 // nothing else may be in the file, and every ConfigMap key must be classified in the mapping.
 
 type CliArgs = {
@@ -34,13 +35,13 @@ type ValidationRow = {
 };
 
 const STATUS_DESCRIPTIONS: Record<Status, string> = {
-  OK: "COMMON_VALUE key present at its target path with the ConfigMap value",
-  MISSING: "COMMON_VALUE key missing from values-commons.yaml",
+  OK: "Migratable key present at its target path with the ConfigMap value",
+  MISSING: "Migratable key missing from values-commons.yaml",
   VALUE_MISMATCH: "Value in values-commons.yaml differs from the ConfigMap value",
   NOT_A_STRING: "Value in values-commons.yaml is not a YAML string",
-  SOURCE_MISSING: "COMMON_VALUE key of the mapping not found in the ConfigMaps in scope: the mapping is outdated",
+  SOURCE_MISSING: "Migratable key of the mapping not found in the ConfigMaps in scope: the mapping is outdated",
   UNMAPPED_KEY: "ConfigMap key in scope not classified in the mapping: the classification is outdated",
-  EXTRA: "Value in values-commons.yaml that does not correspond to any COMMON_VALUE key",
+  EXTRA: "Value in values-commons.yaml that does not correspond to any migratable key",
 };
 
 const MAPPING_SCHEMA = {
@@ -150,8 +151,11 @@ function main(): void {
     targetPath: row.targetPath,
   });
 
-  // 1. Every COMMON_VALUE key of the mapping must be in values-commons.yaml with the ConfigMap value.
-  for (const row of mappingRows.filter((mappingRow) => mappingRow.classification === "COMMON_VALUE")) {
+  // 1. Every migratable key must be in values-commons.yaml with the ConfigMap value.
+  for (const row of mappingRows.filter((mappingRow) => migratesToCommons(mappingRow.classification))) {
+    if (row.destinationType !== "COMMON_VALUE" || !row.targetPath.startsWith("commons.")) {
+      throw new Error(`Migratable row does not target commons.*: ${row.targetPath}; regenerate the mapping with task 3.`);
+    }
     expectedPaths.add(row.targetPath);
     const source = configMaps.get(row.sourceConfigMap)?.data.get(row.sourceKey);
     const leaf = leaves.get(row.targetPath);
@@ -209,7 +213,7 @@ function main(): void {
       expectedValue: "",
       actualValue: leaf.text,
       status: "EXTRA",
-      detail: mapped ? `classified ${mapped.classification}, not COMMON_VALUE` : "no COMMON_VALUE key of the mapping targets this path",
+      detail: mapped ? `classified ${mapped.classification}, excluded from commons` : "no migratable key of the mapping targets this path",
     });
   }
 
@@ -223,7 +227,7 @@ function main(): void {
   console.log(`Environment: ${args.env}`);
   console.log(`Common values file: ${path.relative(args.root, args.commonValues)}`);
   console.log(`Input mapping: ${path.relative(args.root, args.mappingJson)}`);
-  console.log(`COMMON_VALUE keys expected: ${expectedPaths.size}`);
+  console.log(`Keys expected in commons: ${expectedPaths.size}`);
   console.log(`Values in the common values file: ${leaves.size}`);
   for (const status of Object.keys(STATUS_DESCRIPTIONS) as Status[]) {
     console.log(`${status}: ${count(status)}`);

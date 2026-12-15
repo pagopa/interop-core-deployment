@@ -84,6 +84,7 @@ function main(): void {
       sourceFile: string;
       distinctWorkloadCount: number;
       referenceCount: number;
+      keyReferenceCount: number;
       references: ReturnType<typeof readJsonRecords<typeof INVENTORY_SCHEMA>>;
     }> = [];
     for (const id of [...keys.keys()].sort()) {
@@ -97,7 +98,8 @@ function main(): void {
         details.push({
           ...key, environment: snapshot.environment, classification: states[index], classificationDiffers, definedIn,
           sourceFile: classification?.sourceFile ?? "", distinctWorkloadCount: classification?.distinctWorkloadCount ?? 0,
-          referenceCount: references.length, references,
+          referenceCount: classification?.distinctWorkloadCount ?? 0,
+          keyReferenceCount: references.length, references,
         });
       }
     }
