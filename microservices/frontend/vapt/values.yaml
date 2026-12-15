@@ -34,6 +34,7 @@ frontend:
       SELFCARE_PRODUCT_ID: "prod-interop-atst"
       WELL_KNOWN_URLS: >-
         {{.Values.local.well_known_url.AUTHSRV}}
+      DOCUMENTATION_URL: "https://developer.pagopa.it/pdnd-interoperabilita/guides/manuale-operativo-pdnd-interoperabilita/v1.0"
       fromConfigmaps:
         FEATURE_FLAG_ADMIN_CLIENT: "common-feature-flags.FEATURE_FLAG_ADMIN_CLIENT"
         FEATURE_FLAG_AGREEMENT_APPROVAL_POLICY_UPDATE: "common-feature-flags.FEATURE_FLAG_AGREEMENT_APPROVAL_POLICY_UPDATE"
