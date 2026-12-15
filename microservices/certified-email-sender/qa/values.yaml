@@ -61,7 +61,7 @@ externalSecrets:
           version: uuid/terraform-20250610132729824400000015
 
 deployment:
-  replicas: 1
+  replicas: 0
   env:
     TOPIC_STARTING_OFFSET: "latest"
   envFromFieldRef:
