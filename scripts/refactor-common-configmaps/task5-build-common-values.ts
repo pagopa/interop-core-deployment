@@ -5,6 +5,7 @@ import { csvEscape } from "./csv.js";
 import { readJsonRecords, writeJsonReport } from "./json-report.js";
 import { scalarText, writeVerifiedYaml } from "./yaml-source.js";
 import { readApplicationConfigMaps } from "./migration-assets.js";
+import { migratesToCommons } from "./mapping-policy.js";
 
 type CliArgs = {
   env: string;
@@ -131,14 +132,6 @@ function toCoverageJson(rows: CoverageRow[]): object[] {
 }
 
 function exclusionReasonFor(row: MappingRow): string {
-  if (row.classification === "WORKLOAD_VALUE") {
-    return "Single-consumer or workload-specific value; intentionally left outside commons";
-  }
-
-  if (row.classification === "OBSOLETE") {
-    return "No active consumers in TASK 1 inventory; excluded from commons";
-  }
-
   if (row.classification === "KEEP_AS_CONFIGMAP") {
     return "Explicitly retained as ConfigMap rather than moved to commons values";
   }
@@ -165,7 +158,7 @@ function buildCoverageRows(mappingRows: MappingRow[], env: string): CoverageRow[
       targetRef: row.targetRef,
       consumerCount: row.consumerCount,
       migrationStatus:
-        row.classification === "COMMON_VALUE" && row.destinationType === "COMMON_VALUE"
+        migratesToCommons(row.classification)
           ? "MIGRATED_TO_COMMONS"
           : "EXCLUDED_FROM_COMMONS",
       exclusionReason: exclusionReasonFor(row),
@@ -260,8 +253,8 @@ function toCoverageMarkdown(rows: CoverageRow[], env: string): string {
     "## Notes",
     "",
     "- This report reflects TASK 3 approved mapping categories, not runtime adoption by consumers.",
-    `- Rows classified as COMMON_VALUE are the ones materialized into commons/${env}/values-commons.yaml.`,
-    "- Rows outside COMMON_VALUE remain intentionally out of commons in TASK 5.",
+    `- COMMON_VALUE, WORKLOAD_VALUE and OBSOLETE rows are materialized into commons/${env}/values-commons.yaml, regardless of consumer count.`,
+    "- Classifications are retained for historical reference; KEEP_AS_CONFIGMAP rows remain outside commons.",
   ].join("\n");
 }
 
@@ -349,7 +342,7 @@ function main(): void {
 
   if (migratedRows.length === 0) {
     throw new Error(
-      `Mapping ${mappingPath} contains no COMMON_VALUE entries for ${args.env}. ` +
+      `Mapping ${mappingPath} contains no entries to migrate to commons for ${args.env}. ` +
       "If the workloads were already migrated, use the mapping generated before migration.",
     );
   }
@@ -368,8 +361,8 @@ function main(): void {
       );
     }
 
-    if (!row.targetPath.startsWith("commons.")) {
-      throw new Error(`COMMON_VALUE row does not target commons.*: ${row.targetPath}`);
+    if (row.destinationType !== "COMMON_VALUE" || !row.targetPath.startsWith("commons.")) {
+      throw new Error(`Migratable row does not target commons.*: ${row.targetPath}; regenerate the mapping with task 3.`);
     }
 
     if (containsTemplate(row.targetRef)) {
@@ -457,7 +450,7 @@ function main(): void {
   console.log(`Output coverage JSON: ${path.relative(args.root, args.outputCoverageJson)}`);
   console.log(`Output coverage MD: ${path.relative(args.root, args.outputCoverageMd)}`);
   console.log(`Sync mapping: ${path.relative(args.root, args.outputSyncMappingJson)} (${syncMappings.length} keys)`);
-  console.log(`COMMON_VALUE rows materialized: ${migratedRows.length}`);
+  console.log(`Rows materialized in commons: ${migratedRows.length}`);
   console.log(`Validated paths: ${actualPaths.length}`);
   console.log(`Excluded from commons: ${coverageRows.filter((row) => row.migrationStatus === "EXCLUDED_FROM_COMMONS").length}`);
 }

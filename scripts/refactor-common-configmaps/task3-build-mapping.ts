@@ -2,6 +2,7 @@ import * as fs from "fs";
 import * as path from "path";
 import { csvEscape } from "./csv.js";
 import { readJsonRecords, writeJsonReport } from "./json-report.js";
+import { migratesToCommons } from "./mapping-policy.js";
 
 type CliArgs = {
   env: string;
@@ -140,7 +141,7 @@ function buildTarget(row: MappingRow): { destinationType: string; targetPath: st
   const domain = toCamel(row.sourceConfigMap.replace(/^common-/, ""));
   const keyCamel = toCamel(row.sourceKey);
 
-  if (row.classification === "COMMON_VALUE") {
+  if (migratesToCommons(row.classification)) {
     const targetPath = `commons.${domain}.${keyCamel}`;
     return {
       destinationType: "COMMON_VALUE",
@@ -149,27 +150,11 @@ function buildTarget(row: MappingRow): { destinationType: string; targetPath: st
     };
   }
 
-  if (row.classification === "WORKLOAD_VALUE") {
-    return {
-      destinationType: "WORKLOAD_VALUE",
-      targetPath: `workload.${domain}.${keyCamel}`,
-      targetRef: "workload-values-only",
-    };
-  }
-
   if (row.classification === "KEEP_AS_CONFIGMAP") {
     return {
       destinationType: "KEEP_AS_CONFIGMAP",
       targetPath: `configMap.${row.sourceConfigMap}.${row.sourceKey}`,
       targetRef: `${row.sourceConfigMap}.${row.sourceKey}`,
-    };
-  }
-
-  if (row.classification === "OBSOLETE") {
-    return {
-      destinationType: "OBSOLETE",
-      targetPath: `obsolete.${domain}.${keyCamel}`,
-      targetRef: "candidate-removal",
     };
   }
 
@@ -289,7 +274,7 @@ function buildMappingRows(classificationRows: Task2Row[], env: string): MappingR
     }
 
     row.targetPath = `${row.targetPath}__${toCamel(row.sourceConfigMap)}_${toCamel(row.sourceKey)}`;
-    if (row.classification === "COMMON_VALUE") {
+    if (migratesToCommons(row.classification)) {
       row.targetRef = `{{.Values.${row.targetPath}}}`;
     }
   }
