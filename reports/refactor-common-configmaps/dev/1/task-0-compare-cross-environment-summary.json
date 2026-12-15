@@ -1,0 +1,68 @@
+[
+  {
+    "environment": "att",
+    "inventoryReferences": 1683,
+    "commonValueKeys": 94,
+    "workloadValueKeys": 20,
+    "obsoleteKeys": 4,
+    "keepAsConfigMapKeys": 0,
+    "absentKeys": 12,
+    "keysDefinedOnlyHere": 0,
+    "keysWithDifferentClassification": 2
+  },
+  {
+    "environment": "dev",
+    "inventoryReferences": 1664,
+    "commonValueKeys": 101,
+    "workloadValueKeys": 23,
+    "obsoleteKeys": 3,
+    "keepAsConfigMapKeys": 0,
+    "absentKeys": 3,
+    "keysDefinedOnlyHere": 0,
+    "keysWithDifferentClassification": 1
+  },
+  {
+    "environment": "prod",
+    "inventoryReferences": 1674,
+    "commonValueKeys": 94,
+    "workloadValueKeys": 20,
+    "obsoleteKeys": 4,
+    "keepAsConfigMapKeys": 0,
+    "absentKeys": 12,
+    "keysDefinedOnlyHere": 0,
+    "keysWithDifferentClassification": 2
+  },
+  {
+    "environment": "qa",
+    "inventoryReferences": 1663,
+    "commonValueKeys": 101,
+    "workloadValueKeys": 24,
+    "obsoleteKeys": 4,
+    "keepAsConfigMapKeys": 0,
+    "absentKeys": 1,
+    "keysDefinedOnlyHere": 0,
+    "keysWithDifferentClassification": 2
+  },
+  {
+    "environment": "test",
+    "inventoryReferences": 1709,
+    "commonValueKeys": 95,
+    "workloadValueKeys": 19,
+    "obsoleteKeys": 4,
+    "keepAsConfigMapKeys": 0,
+    "absentKeys": 12,
+    "keysDefinedOnlyHere": 0,
+    "keysWithDifferentClassification": 2
+  },
+  {
+    "environment": "vapt",
+    "inventoryReferences": 1700,
+    "commonValueKeys": 95,
+    "workloadValueKeys": 19,
+    "obsoleteKeys": 3,
+    "keepAsConfigMapKeys": 0,
+    "absentKeys": 13,
+    "keysDefinedOnlyHere": 1,
+    "keysWithDifferentClassification": 2
+  }
+]
