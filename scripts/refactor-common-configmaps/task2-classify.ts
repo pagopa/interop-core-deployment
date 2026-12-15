@@ -68,7 +68,7 @@ type OutputRow = {
 
 /** Rows of the classification report: workloads sharing every other column are merged into one row. */
 type GroupedRow = Omit<OutputRow, "workload" | "valuesFile"> & {
-  /** References merged into this row (one per workload, section and variable). */
+  /** Distinct workloads referencing the key in this environment, repeated on every row of the key. */
   referenceCount: number;
   /** References of the key across all its rows. */
   keyReferenceCount: number;
@@ -98,22 +98,19 @@ function groupRows(rows: OutputRow[]): GroupedRow[] {
       row.classification,
     ]);
     const { workload, valuesFile, ...shared } = row;
-    const group = groups.get(id) ?? { ...shared, referenceCount: 0, keyReferenceCount: 0, classificationConflict: false, workloads: [], valuesFiles: [] };
+    const group = groups.get(id) ?? { ...shared, referenceCount: row.distinctWorkloadCount, keyReferenceCount: 0, classificationConflict: false, workloads: [], valuesFiles: [] };
     groups.set(id, group);
 
     // Rows without consumers (workloadType "none") describe the key only and are not counted as workloads.
     group.workloads.push(workload);
     group.valuesFiles.push(valuesFile);
-    if (row.workloadType !== "none") {
-      group.referenceCount += 1;
-    }
   }
 
   const countsByKey = new Map<string, { references: number; classifications: Set<Classification> }>();
   for (const group of groups.values()) {
     const id = keyId(group.configMap, group.key);
     const counts = countsByKey.get(id) ?? { references: 0, classifications: new Set<Classification>() };
-    counts.references += group.referenceCount;
+    counts.references += group.workloadType === "none" ? 0 : group.workloads.length;
     counts.classifications.add(group.classification);
     countsByKey.set(id, counts);
   }
@@ -304,16 +301,16 @@ function summaryMetrics(summary: {
 
   const classificationDescription = (classification: string): string => {
     if (classification === "COMMON_VALUE") {
-      return "Rows for keys that should be promoted to shared common values because they are reused by multiple consumers";
+      return "Rows for keys used by multiple consumers; migrated to common values";
     }
     if (classification === "WORKLOAD_VALUE") {
-      return "Rows for keys that should remain workload-scoped because they are used by only one consumer";
+      return "Rows for keys used by only one consumer; classification retained for history, migrated to common values";
     }
     if (classification === "KEEP_AS_CONFIGMAP") {
       return "Rows for keys that should stay as ConfigMap entries because automatic classification was not safe or the reference needs explicit manual handling";
     }
     if (classification === "OBSOLETE") {
-      return "Rows for keys with no detected consumers in the inventory suggesting they may be removable after validation";
+      return "Rows for keys with no detected consumers; classification retained for history, migrated to common values without adding consumers";
     }
     return `Rows classified as ${classification}`;
   };

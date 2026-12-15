@@ -17,7 +17,7 @@ Phases, in execution order:
   build-values  Run task 5: generate values-commons.yaml (requires --apply)
   validate      Run task 6: check values-commons.yaml against the ConfigMaps and their classification
   plan          Optional, run task 7 without changes: show the workload migration plan
-  migrate       Optional, run task 7: replace COMMON_VALUE ConfigMap references in workload values (requires --apply)
+  migrate       Optional, run task 7: replace COMMON_VALUE, WORKLOAD_VALUE and OBSOLETE references (requires --apply)
   equivalence   Optional, run task 8 after migrate: compare the rendered workloads with the baseline (requires Helm)
 
 Options:
@@ -31,6 +31,12 @@ Options:
 
 Requires Node.js >= 22.
 Review the classification and mapping reports before running build-values and migrate.
+All three classes migrate to commons.*; classifications are historical, not migration filters.
+Keys without consumers are preserved in values-commons.yaml without adding workload env entries.
+KEEP_AS_CONFIGMAP and Flyway migration ConfigMaps remain excluded.
+Regenerate task 3 mapping reports created before this migration policy.
+In classification/comparison reports, referenceCount counts distinct workloads per key and environment;
+keyReferenceCount counts individual references, including multiple sections of the same workload.
 Keep the reports of prepare: the baseline must describe the configuration before the migration.
 EOF
 }
