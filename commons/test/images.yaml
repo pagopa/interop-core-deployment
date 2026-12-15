@@ -83,7 +83,7 @@ images:
     events-signer:
       tag: "2.25.1"
     frontend:
-      tag: "2.8.0"
+      tag: "2.9.0"
     key-readmodel-writer:
       tag: "2.25.1"
     key-readmodel-writer-sql:
