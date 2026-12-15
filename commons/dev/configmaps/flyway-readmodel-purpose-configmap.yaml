@@ -247,7 +247,3 @@ data:
 
   V1.26__Add_WaitingForApprovalReason_PurposeVersion.sql: |-
     ALTER TABLE "${NAMESPACE}_purpose".purpose_version ADD COLUMN IF NOT EXISTS waiting_for_approval_reason VARCHAR;
-
-  V1.27__Grant_Read_Purpose_Schema_to_Catalog_Process_User_for_Producer_Dashboard.sql: |-
-    GRANT USAGE ON SCHEMA "${NAMESPACE}_purpose" TO "${NAMESPACE}_catalog_process_user";
-    GRANT SELECT ON ALL TABLES IN SCHEMA "${NAMESPACE}_purpose" TO "${NAMESPACE}_catalog_process_user";

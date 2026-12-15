@@ -122,8 +122,6 @@ images:
       tag: "1.0.x-latest"
     notifier-seeder:
       tag: "develop"
-    pii-validator:
-      tag: "develop"
     producer-keychain-platformstate-writer:
       tag: "develop"
     producer-keychain-readmodel-writer:
@@ -217,6 +215,4 @@ images:
     risk-analysis-processing:
       tag: "develop"
     eservice-descriptors-scheduled-archiver:
-      tag: "develop"
-    contact-data-cleaner:
       tag: "develop"
