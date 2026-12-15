@@ -133,13 +133,12 @@ deployment:
     TENANT_KIND_HISTORY_DB_SCHEMA: "{{.Values.commons.tenantKindHistoryDb.dbSchema}}"
     FEATURE_FLAG_ATTRIBUTE_CERTIFIED_DISCRETE: "{{.Values.commons.featureFlags.featureFlagAttributeCertifiedDiscrete}}"
     SELFCARE_V2_URL: "{{.Values.commons.selfcare.selfcareV2Url}}"
+    FEATURE_FLAG_NEW_OPERATORS: "{{.Values.commons.featureFlags.featureFlagNewOperators}}"
   envFromFieldRef:
     POD_NAME: "metadata.name"
     NODE_IP: "status.hostIP"
     AWS_ROLE_SESSION_NAME: "metadata.name"
     PRODUCER_KAFKA_CLIENT_ID: "metadata.name"
-  envFromConfigmaps:
-    FEATURE_FLAG_NEW_OPERATORS: "common-feature-flags.FEATURE_FLAG_NEW_OPERATORS"
   livenessProbe:
     httpGet:
       path: /status

@@ -1,4 +1,11 @@
 commons:
+  digestTrackingDb:
+    dbHostRo: interop-platform-data-dev.cluster-ro-cevisn7oellx.eu-south-1.rds.amazonaws.com
+    dbHostRw: interop-platform-data-dev.cluster-cevisn7oellx.eu-south-1.rds.amazonaws.com
+    dbName: digest_tracking
+    dbPort: "5432"
+    dbSchema: dev_digest_tracking
+    dbUseSsl: "true"
   eventStore:
     eventstoreDbHost: interop-platform-data-dev.cluster-cevisn7oellx.eu-south-1.rds.amazonaws.com
     eventstoreDbName: persistence_management
@@ -10,6 +17,8 @@ commons:
     featureFlagAttributeCertifiedDiscrete: "true"
     featureFlagClientAssertionStrictClaimsValidation: "true"
     featureFlagDpopClientAssertionDebugger: "true"
+    featureFlagImprovedProducerVerificationClaims: "true"
+    featureFlagNewOperators: "true"
     featureFlagSql: "true"
     featureFlagTenantKindInRiskAnalysis: "true"
   inAppNotificationDb:
@@ -19,21 +28,29 @@ commons:
     dbSchema: dev_notification
     dbUseSsl: "true"
   kafka:
+    agreementOutboundTopic: outbound.dev_agreement.events
     agreementTopic: event-store.dev_agreement.events
     apiTokenAuditingTopic: dev_authorization-server.generated-m2m-jwt
     applicationAuditTopic: dev_application.audit
     attributeTopic: event-store.dev_attribute_registry.events
     authorizationTopic: event-store.dev_authorization.events
+    catalogOutboundTopic: outbound.dev_catalog.events
     catalogTopic: event-store.dev_catalog.events
     consumerTokenAuditingTopic: dev_authorization-server.generated-jwt
+    delegationOutboundTopic: outbound.dev_delegation.events
     delegationTopic: event-store.dev_delegation.events
     emailDispatchTopic: dev_email-dispatch.emails
+    eserviceTemplateOutboundTopic: outbound.dev_eservice_template.events
     eserviceTemplateTopic: event-store.dev_eservice_template.events
     kafkaBrokers: b-1.interopplatformevents.2doelu.c2.kafka.eu-south-1.amazonaws.com:9098,b-3.interopplatformevents.2doelu.c2.kafka.eu-south-1.amazonaws.com:9098,b-2.interopplatformevents.2doelu.c2.kafka.eu-south-1.amazonaws.com:9098
+    notificationConfigTopic: event-store.dev_notification_config.events
+    purposeOutboundTopic: outbound.dev_purpose.events
     purposeTemplateTopic: event-store.dev_purpose_template.events
     purposeTopic: event-store.dev_purpose.events
+    tenantOutboundTopic: outbound.dev_tenant.events
     tenantTopic: event-store.dev_tenant.events
   m2mEventsDb:
+    dbHostRo: interop-platform-data-dev.cluster-ro-cevisn7oellx.eu-south-1.rds.amazonaws.com
     dbHostRw: interop-platform-data-dev.cluster-cevisn7oellx.eu-south-1.rds.amazonaws.com
     dbName: m2m_events
     dbPort: "5432"
@@ -79,7 +96,10 @@ commons:
     dbSchema: dev_scheduled_notification
     dbUseSsl: "true"
   selfcare:
+    selfcareBaseUrl: https://uat.selfcare.pagopa.it
+    selfcareContractsTopic: sc-contracts
     selfcareKafkaBrokers: selc-u-eventhub-ns.servicebus.windows.net:9093
+    selfcareLoginUrl: https://uat.selfcare.pagopa.it/auth/login
     selfcareUsersTopic: sc-users
     selfcareV2Url: https://api.uat.selfcare.pagopa.it/external/v2
   servicesUrls:
@@ -91,6 +111,7 @@ commons:
     delegationProcessUrl: http://interop-be-delegation-process.dev.svc.cluster.local:8088
     eserviceTemplateProcessUrl: http://interop-be-eservice-template-process.dev.svc.cluster.local:8088
     eventManagerUrl: http://interop-be-m2m-event-manager.dev.svc.cluster.local:8088
+    inAppNotificationManagerUrl: http://interop-be-in-app-notification-manager.dev.svc.cluster.local:8088
     notificationConfigProcessUrl: http://interop-be-notification-config-process.dev.svc.cluster.local:8088
     notifierUrl: http://interop-be-notifier.dev.svc.cluster.local:8088/notifier/0.0
     purposeProcessUrl: http://interop-be-purpose-process.dev.svc.cluster.local:8088
@@ -100,6 +121,7 @@ commons:
     applicationAuditFallbackSqsUrl: https://sqs.eu-south-1.amazonaws.com/505630707203/interop-analytics-application-audit-fallback-dev
   tenantKindHistoryDb:
     dbHostRo: interop-platform-data-dev.cluster-ro-cevisn7oellx.eu-south-1.rds.amazonaws.com
+    dbHostRw: interop-platform-data-dev.cluster-cevisn7oellx.eu-south-1.rds.amazonaws.com
     dbName: tenant_kind_history
     dbPort: "5432"
     dbSchema: dev_tenant_kind_history

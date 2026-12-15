@@ -47,12 +47,11 @@ deployment:
       FLYWAY_CREATE_SCHEMAS: "true"
       FLYWAY_PLACEHOLDER_REPLACEMENT: "true"
       FLYWAY_PLACEHOLDERS_NAMESPACE: "{{.Values.namespace}}"
-      FLYWAY_URL: "jdbc:postgresql://$(POSTGRES_HOST):{{.Values.commons.tenantKindHistoryDb.dbPort}}/{{.Values.commons.tenantKindHistoryDb.dbName}}"
+      FLYWAY_URL: "jdbc:postgresql://{{.Values.commons.tenantKindHistoryDb.dbHostRw}}:{{.Values.commons.tenantKindHistoryDb.dbPort}}/{{.Values.commons.tenantKindHistoryDb.dbName}}"
       FLYWAY_SCHEMAS: "{{.Values.commons.tenantKindHistoryDb.dbSchema}}"
       POSTGRES_DB: "{{.Values.commons.tenantKindHistoryDb.dbName}}"
       POSTGRES_PORT: "{{.Values.commons.tenantKindHistoryDb.dbPort}}"
-    envFromConfigmaps:
-      POSTGRES_HOST: "common-tenant-kind-history-db.DB_HOST_RW"
+      POSTGRES_HOST: "{{.Values.commons.tenantKindHistoryDb.dbHostRw}}"
 
   env:
     KAFKA_BROKERS: "{{.Values.commons.kafka.kafkaBrokers}}"
@@ -61,8 +60,7 @@ deployment:
     TENANT_KIND_HISTORY_DB_NAME: "{{.Values.commons.tenantKindHistoryDb.dbName}}"
     TENANT_KIND_HISTORY_DB_USE_SSL: "{{.Values.commons.tenantKindHistoryDb.dbUseSsl}}"
     TENANT_KIND_HISTORY_DB_SCHEMA: "{{.Values.commons.tenantKindHistoryDb.dbSchema}}"
-  envFromConfigmaps:
-    TENANT_KIND_HISTORY_DB_HOST: "common-tenant-kind-history-db.DB_HOST_RW"
+    TENANT_KIND_HISTORY_DB_HOST: "{{.Values.commons.tenantKindHistoryDb.dbHostRw}}"
   envFromFieldRef:
     AWS_ROLE_SESSION_NAME: "metadata.name"
     KAFKA_CLIENT_ID: "metadata.name"

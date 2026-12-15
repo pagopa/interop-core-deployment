@@ -66,13 +66,12 @@ deployment:
     M2M_EVENT_DB_PORT: "{{.Values.commons.m2mEventsDb.dbPort}}"
     M2M_EVENT_DB_USE_SSL: "{{.Values.commons.m2mEventsDb.dbUseSsl}}"
     M2M_EVENT_DB_SCHEMA: "{{.Values.commons.m2mEventsDb.dbSchema}}"
+    M2M_EVENT_DB_HOST: "{{.Values.commons.m2mEventsDb.dbHostRo}}"
   envFromFieldRef:
     POD_NAME: "metadata.name"
     NODE_IP: "status.hostIP"
     AWS_ROLE_SESSION_NAME: "metadata.name"
     PRODUCER_KAFKA_CLIENT_ID: "metadata.name"
-  envFromConfigmaps:
-    M2M_EVENT_DB_HOST: "common-m2m-events-db.DB_HOST_RO"
   livenessProbe:
     httpGet:
       path: /status

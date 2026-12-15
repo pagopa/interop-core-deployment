@@ -17,8 +17,8 @@ deployment:
     KAFKA_BROKERS: "{{.Values.commons.kafka.kafkaBrokers}}"
     TENANT_TOPIC: "{{.Values.commons.kafka.tenantTopic}}"
     PRODUCER_KAFKA_BROKERS: "{{.Values.commons.kafka.kafkaBrokers}}"
+    TENANT_OUTBOUND_TOPIC: "{{.Values.commons.kafka.tenantOutboundTopic}}"
   envFromFieldRef:
     AWS_ROLE_SESSION_NAME: "metadata.name"
   envFromConfigmaps:
-    TENANT_OUTBOUND_TOPIC: "common-kafka.TENANT_OUTBOUND_TOPIC"
     PRODUCER_KAFKA_CLIENT_ID: "{{.Values.name}}.KAFKA_CLIENT_ID"

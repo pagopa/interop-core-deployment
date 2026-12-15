@@ -72,8 +72,7 @@ deployment:
     READMODEL_SQL_DB_SCHEMA_PURPOSE: "{{.Values.commons.readModelSql.dbSchemaPurpose}}"
     READMODEL_SQL_DB_SCHEMA_PURPOSE_TEMPLATE: "{{.Values.commons.readModelSql.dbSchemaPurposeTemplate}}"
     READMODEL_SQL_DB_SCHEMA_TENANT: "{{.Values.commons.readModelSql.dbSchemaTenant}}"
-  envFromConfigmaps:
-    NOTIFICATION_CONFIG_TOPIC: "common-kafka.NOTIFICATION_CONFIG_TOPIC"
+    NOTIFICATION_CONFIG_TOPIC: "{{.Values.commons.kafka.notificationConfigTopic}}"
   envFromFieldRef:
     AWS_ROLE_SESSION_NAME: "metadata.name"
     KAFKA_CLIENT_ID: "metadata.name"

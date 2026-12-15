@@ -123,13 +123,12 @@ deployment:
     FEATURE_FLAG_CLIENT_ASSERTION_STRICT_CLAIMS_VALIDATION: "{{.Values.commons.featureFlags.featureFlagClientAssertionStrictClaimsValidation}}"
     FEATURE_FLAG_DPOP_CLIENT_ASSERTION_DEBUGGER: "{{.Values.commons.featureFlags.featureFlagDpopClientAssertionDebugger}}"
     FEATURE_FLAG_ATTRIBUTE_CERTIFIED_DISCRETE: "{{.Values.commons.featureFlags.featureFlagAttributeCertifiedDiscrete}}"
+    IN_APP_NOTIFICATION_MANAGER_URL: "{{.Values.commons.servicesUrls.inAppNotificationManagerUrl}}"
   envFromFieldRef:
     POD_NAME: "metadata.name"
     NODE_IP: "status.hostIP"
     AWS_ROLE_SESSION_NAME: "metadata.name"
     PRODUCER_KAFKA_CLIENT_ID: "metadata.name"
-  envFromConfigmaps:
-    IN_APP_NOTIFICATION_MANAGER_URL: "common-services-urls.IN_APP_NOTIFICATION_MANAGER_URL"
   livenessProbe:
     httpGet:
       path: "/backend-for-frontend/0.0/status"
