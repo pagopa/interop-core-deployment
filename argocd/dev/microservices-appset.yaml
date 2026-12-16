@@ -35,14 +35,14 @@ spec:
           ref: values
         - repoURL: https://pagopa.github.io/interop-eks-microservice-chart
           chart: interop-eks-microservice-chart
-          targetRevision: 1.50.1
+          targetRevision: 1.53.0
           helm:
             releaseName: "{{index .ms.path.segments 1}}"
             valueFiles:
-              #- $values/commons/dev/values-commons.yaml
+              - $values/commons/dev/values-commons.yaml
               - $values/commons/dev/values-microservice.yaml
               - $values/microservices/{{index .ms.path.segments 1}}/dev/values.yaml
-              #- $values/commons/dev/migrations/flyway*.yaml
+              - $values/commons/dev/migrations/flyway*.yaml
               - $values/commons/dev/images.yaml
             ignoreMissingValueFiles: true
             values: |

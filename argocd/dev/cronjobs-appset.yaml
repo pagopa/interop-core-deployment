@@ -35,14 +35,14 @@ spec:
           ref: values
         - repoURL: https://pagopa.github.io/interop-eks-cronjob-chart
           chart: interop-eks-cronjob-chart
-          targetRevision: 1.20.2
+          targetRevision: 1.22.0
           helm:
             releaseName: "{{index .cj.path.segments 1}}"
             valueFiles:
-              #- $values/commons/dev/values-commons.yaml
+              - $values/commons/dev/values-commons.yaml
               - $values/commons/dev/values-cronjob.yaml
               - $values/jobs/{{index .cj.path.segments 1}}/dev/values.yaml
-              #- $values/commons/dev/migrations/flyway*.yaml
+              - $values/commons/dev/migrations/flyway*.yaml
               - $values/commons/dev/images.yaml
             ignoreMissingValueFiles: true
             values: |
