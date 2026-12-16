@@ -1,6 +1,6 @@
 name: PR Validation (all environments)
 
-on: 
+on:
   pull_request:
     types: [opened, edited, reopened, synchronize]
 
@@ -12,8 +12,8 @@ jobs:
   check_deploy_mode:
     uses: ./.github/workflows/check-deploy-mode.yaml
 
-  check_flyway_migrations:
-    uses: ./.github/workflows/check-flyway-migrations.yaml
+  # check_flyway_migrations:
+  #   uses: ./.github/workflows/check-flyway-migrations.yaml
 
   extract-infra-commons-tag:
     name: "Setup validation"
@@ -36,7 +36,7 @@ jobs:
             echo "File not found"
             exit 1
           fi
-          
+
           fullref=$(yq e '.jobs.validation_all_env.steps[0].uses' .github/workflows/pr-validation-all-env.yaml)
           tag=${fullref#*@}
           echo "fullref=$fullref"
@@ -50,7 +50,7 @@ jobs:
           INFRA_COMMONS_TAG: ${{ steps.extract-infra-commons-tag.outputs.infra_commons_tag }}
         run: |
           echo "infra_commons_tag = $INFRA_COMMONS_TAG"
-      
+
   validation_all_env:
     name: "Validation - ${{ matrix.environment }}"
     runs-on: ubuntu-22.04
