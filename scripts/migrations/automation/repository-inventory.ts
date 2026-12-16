@@ -13,7 +13,7 @@ export function run(args: string[]): number {
   const { consumers, errors } = repositoryConsumers(options.root, options.environment);
   const known = new Set(sources.map(item => item.name));
   const issues = [...errors, ...consumers
-    .filter(item => item.referenceType !== 'ignored' && !known.has(item.configMap))
+    .filter(item => !known.has(item.sourceConfigMap ?? item.configMap))
     .map(item => `${item.file}: ${item.referenceType} migration domain '${item.configMap}' has no flyway source ConfigMap.`)];
   const configMaps = sources.map(item => item.name).sort();
   const migrations = sources.flatMap(item => Object.entries(item.data).map(([key, value]) => ({

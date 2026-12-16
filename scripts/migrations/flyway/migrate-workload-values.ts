@@ -3,7 +3,7 @@ import { existsSync, readFileSync, realpathSync, statSync, writeFileSync } from 
 import { dirname, isAbsolute, join, relative, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { isMap, isScalar } from 'yaml';
-import { fail, IGNORED_MIGRATION_DOMAINS, readSourceConfigMaps, yamlDocument } from './common.js';
+import { fail, migrationDomainForSourceConfigMap, readSourceConfigMaps, yamlDocument } from './common.js';
 import { extractReportDir, writePhaseReport, type ReportRow, type StatusDefinition } from './phase-report.js';
 import { flywayConfigMapName, LEGACY_KEY, readFlywayReference, TARGET_KEY, workloadValuesFiles, type FlywayReference, type WorkloadValuesFile } from './workloads.js';
 
@@ -23,7 +23,7 @@ interface Candidate {
   output: string;
 }
 
-type SkipStatus = 'NO_FLYWAY_INIT_CONTAINER' | 'NO_MIGRATION_REFERENCE' | 'IGNORED';
+type SkipStatus = 'NO_FLYWAY_INIT_CONTAINER' | 'NO_MIGRATION_REFERENCE';
 
 interface Skipped {
   skipped: SkipStatus;
@@ -36,7 +36,6 @@ const DEFINITIONS: Record<string, StatusDefinition> = {
   UPDATED: { severity: 'ok', description: 'migrationsConfigmap has been renamed to migrationDomain and the file content verified after writing.' },
   NOT_APPLIED: { severity: 'warning', description: 'Workload needs migration but no file was changed because validation failed for other workloads (all-or-nothing).' },
   ALREADY_MIGRATED: { severity: 'ok', description: 'Workload already uses migrationDomain; nothing to do.' },
-  IGNORED: { severity: 'info', description: 'Known exception (deprecated Scala MongoDB domain); reference left unchanged.' },
   NO_FLYWAY_INIT_CONTAINER: { severity: 'info', description: 'Workload values have no flywayInitContainer section; not in scope.' },
   NO_MIGRATION_REFERENCE: { severity: 'info', description: 'flywayInitContainer has neither migrationsConfigmap nor migrationDomain; not in scope.' },
   INVALID_REFERENCE: { severity: 'critical', description: 'Workload reference is invalid (malformed YAML, conflicting keys or domain without generated Flyway source); no file was changed.' },
@@ -92,14 +91,15 @@ function parseOptions(args: string[]): Options {
 export function loadMigrationDomains(configmapDirectory: string, migrationDirectory: string): Map<string, string> {
   const domains = new Map<string, string>();
   for (const source of readSourceConfigMaps(configmapDirectory)) {
-    const migrationFile = join(migrationDirectory, `${source.name}.yaml`);
+    const domain = migrationDomainForSourceConfigMap(source.name);
+    const migrationFile = join(migrationDirectory, `${domain}.yaml`);
     if (!existsSync(migrationFile)) fail(`${source.file}: generated migration values file not found: ${migrationFile}`);
     const migrations = yamlDocument(migrationFile).get('migrations', true);
     if (!isMap(migrations)) fail(`${migrationFile}: expected a root 'migrations' mapping.`);
-    if (!migrations.has(source.name)) {
-      fail(`${migrationFile}: expected migration domain key '${source.name}' generated from ${source.file}.`);
+    if (!migrations.has(domain)) {
+      fail(`${migrationFile}: expected migration domain key '${domain}' generated from ${source.file}.`);
     }
-    domains.set(source.name, migrationFile);
+    domains.set(domain, migrationFile);
   }
   return domains;
 }
@@ -109,13 +109,7 @@ function inspectCandidate(workload: WorkloadValuesFile, reference: FlywayReferen
   if (reference.state !== 'REFERENCE') return { skipped: reference.state };
   const { legacyPair, targetPair, workloadName } = reference;
   const domain = reference.domain!;
-  if (!domains.has(domain)) {
-    if (IGNORED_MIGRATION_DOMAINS.has(domain)) {
-      console.log(`IGNORED - ${relative(DEFAULT_ROOT, file)} -> ${domain} (deprecated Scala workload)`);
-      return { skipped: 'IGNORED', domain, key: legacyPair ? LEGACY_KEY : TARGET_KEY };
-    }
-    fail(`${file}: migration domain '${domain}' is referenced but has no generated Flyway migration source.`);
-  }
+  if (!domains.has(domain)) fail(`${file}: migration domain '${domain}' is referenced but has no generated Flyway migration source.`);
   const source = readFileSync(file, 'utf8');
   const candidate = { file, workloadType: workload.workloadType, workloadName, domain };
   if (!legacyPair) return { ...candidate, changed: false, output: source };
@@ -133,7 +127,23 @@ function inspectCandidate(workload: WorkloadValuesFile, reference: FlywayReferen
     const offset = keySource.indexOf(LEGACY_KEY);
     if (offset < 0) fail(`${file}: cannot replace '${LEGACY_KEY}' in the original YAML text.`);
     const start = keyRange[0] + offset;
-    output = source.slice(0, start) + TARGET_KEY + source.slice(start + LEGACY_KEY.length);
+    const value = legacyPair.value;
+    if (domain !== reference.legacy && (!isScalar(value) || !value.range)) {
+      fail(`${file}: cannot locate the original '${LEGACY_KEY}' value in the YAML text.`);
+    }
+    const replacements = [{ start, end: start + LEGACY_KEY.length, text: TARGET_KEY }];
+    if (domain !== reference.legacy && isScalar(value) && value.range) {
+      const [valueStart, valueEnd] = value.range;
+      const originalValue = source.slice(valueStart, valueEnd);
+      const quotedValue = originalValue.startsWith("'")
+        ? `'${domain.replaceAll("'", "''")}'`
+        : originalValue.startsWith('"') ? JSON.stringify(domain) : domain;
+      replacements.push({ start: valueStart, end: valueEnd, text: quotedValue });
+    }
+    output = replacements.sort((a, b) => b.start - a.start).reduce(
+      (content, replacement) => content.slice(0, replacement.start) + replacement.text + content.slice(replacement.end),
+      source,
+    );
   }
   return { ...candidate, changed: true, output };
 }
@@ -200,7 +210,6 @@ export function migrate(rawArgs: string[]): number {
           const detail = {
             NO_FLYWAY_INIT_CONTAINER: `No ${workloadFile.section}.flywayInitContainer section.`,
             NO_MIGRATION_REFERENCE: `${workloadFile.section}.flywayInitContainer has neither migrationsConfigmap nor migrationDomain.`,
-            IGNORED: `${result.key}: ${result.domain} left unchanged.`,
           }[result.skipped];
           rows.push({ status: result.skipped, ...describe(workloadFile, workloadName), configMap: result.domain ?? '', fromKey: result.key ?? '', toKey: result.key ?? '', clusterConfigMap: result.domain ?? '', detail });
           continue;

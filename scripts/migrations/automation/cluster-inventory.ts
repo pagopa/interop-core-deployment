@@ -2,7 +2,7 @@
 import { spawnSync } from 'node:child_process';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { anomalySummary, computeAnomalies, IGNORED_MIGRATION_DOMAINS, parseInventoryOptions, sha256, writeReports, type ConsumerEntry, type ContainerType, type InventoryReport } from './inventory-common.js';
+import { anomalySummary, computeAnomalies, parseInventoryOptions, sha256, writeReports, type ConsumerEntry, type ContainerType, type InventoryReport } from './inventory-common.js';
 
 const WORKLOAD_RESOURCES = ['deployments', 'cronjobs'];
 const FLYWAY_MOUNT_PATH = /^\/flyway\/sql(\/|$)/;
@@ -70,8 +70,7 @@ export function workloadReferences(items: any[]): ConsumerEntry[] {
 /**
  * A ConfigMap is considered a migration ConfigMap when at least one of these holds:
  * - it has at least one `.sql` key (this includes Flyway-named keys V<ver>__<desc>.sql / R__<desc>.sql);
- * - a workload mounts it on the Flyway location /flyway/sql;
- * - it is a known exception listed in IGNORED_MIGRATION_DOMAINS.
+ * - a workload mounts it on the Flyway location /flyway/sql.
  */
 export function buildClusterReport(configMapItems: any[], workloadItems: any[], environment: string, namespace: string): InventoryReport {
   const references = workloadReferences(workloadItems);
@@ -79,7 +78,6 @@ export function buildClusterReport(configMapItems: any[], workloadItems: any[], 
   const migrationNames = new Set<string>([
     ...configMapItems.filter((item: any) => Object.keys(item.data ?? {}).some(key => SQL_KEY.test(key))).map((item: any) => item.metadata.name as string),
     ...references.filter(item => item.mountPath && FLYWAY_MOUNT_PATH.test(item.mountPath)).map(item => item.configMap),
-    ...[...IGNORED_MIGRATION_DOMAINS.keys()].filter(name => existing.has(name) || references.some(item => item.configMap === name)),
   ]);
   const configMaps = [...migrationNames].filter(name => existing.has(name)).sort();
   const migrations = configMaps.flatMap(name => Object.entries(existing.get(name).data ?? {}).map(([key, value]) => ({
@@ -109,8 +107,7 @@ export function run(args: string[]): number {
   writeReports(report, reportDir, `cluster-migrations-${options.environment}`);
 
   const critical = report.anomalies.filter(item => item.severity === 'critical').length;
-  const migrationConfigMaps = report.configMaps.filter(name => !IGNORED_MIGRATION_DOMAINS.has(name)).length;
-  console.log(`${critical ? 'FAILED' : 'SUCCESS'} - ${migrationConfigMaps} migration ConfigMaps, ${report.migrations.length} migration keys, ${report.consumers.length} workload references (${workloadItems.length} Deployments/CronJobs scanned), ${anomalySummary(report.anomalies)}.`);
+  console.log(`${critical ? 'FAILED' : 'SUCCESS'} - ${report.configMaps.length} migration ConfigMaps, ${report.migrations.length} migration keys, ${report.consumers.length} workload references (${workloadItems.length} Deployments/CronJobs scanned), ${anomalySummary(report.anomalies)}.`);
   console.log(`Reports written to ${reportDir}.`);
   return critical ? 1 : 0;
 }

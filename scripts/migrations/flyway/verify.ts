@@ -4,7 +4,7 @@ import { existsSync, mkdtempSync, readdirSync, rmSync, statSync, writeFileSync }
 import { tmpdir } from 'node:os';
 import { join, relative } from 'node:path';
 import { crc32 } from 'node:zlib';
-import { fail, field, keys, mapping, parseOptions, paths, readSourceConfigMap, scalarText, SourceConfigMapError, sourceConfigMapFiles, yamlDocument, type SourceConfigMap } from './common.js';
+import { fail, field, keys, mapping, migrationDomainForSourceConfigMap, parseOptions, paths, readSourceConfigMap, scalarText, SourceConfigMapError, sourceConfigMapFiles, yamlDocument, type SourceConfigMap } from './common.js';
 import { extractReportDir, writePhaseReport, type ReportRow, type StatusDefinition } from './phase-report.js';
 
 type ChecksumMode = 'crc32' | 'sha256';
@@ -15,16 +15,16 @@ const DEFINITIONS: Record<string, StatusDefinition> = {
   MISSING_IN_GENERATED: { severity: 'critical', description: 'Migration key exists in the source ConfigMap but not in the generated values file.' },
   UNEXPECTED_IN_GENERATED: { severity: 'critical', description: 'Migration key exists in the generated values file but not in the source ConfigMap.' },
   INVALID_VALUE: { severity: 'critical', description: 'Source or generated migration value is not a string.' },
-  MISSING_GENERATED_FILE: { severity: 'critical', description: 'The generated migration values file for this ConfigMap does not exist in commons/<env>/migrations; run the generate phase.' },
+  MISSING_GENERATED_FILE: { severity: 'critical', description: 'The generated migration values file for this domain does not exist in commons/<env>/migrations; run the generate phase.' },
   INVALID_CONFIGMAP: { severity: 'critical', description: 'Source file is not a valid ConfigMap (kind or metadata.name).' },
   DUPLICATE_CONFIGMAP: { severity: 'critical', description: 'Another source file declares the same metadata.name.' },
   INVALID_DATA: { severity: 'critical', description: 'Source data or the generated migrations mapping for this ConfigMap is not a YAML mapping.' },
   NO_MIGRATIONS: { severity: 'critical', description: 'Source ConfigMap has no migration keys.' },
-  NO_SOURCE: { severity: 'critical', description: 'No flyway*.yaml/yml ConfigMap was found in commons/<env>/configmaps.' },
+  NO_SOURCE: { severity: 'critical', description: 'No Flyway source ConfigMap was found in commons/<env>/configmaps.' },
   DIRECTORY_MISSING: { severity: 'critical', description: 'commons/<env>/configmaps or commons/<env>/migrations does not exist.' },
-  UNEXPECTED_GENERATED_FILE: { severity: 'critical', description: 'Generated YAML file has no corresponding source filename <metadata.name>.yaml.' },
+  UNEXPECTED_GENERATED_FILE: { severity: 'critical', description: 'Generated YAML file has no corresponding migration domain file <domain>.yaml.' },
   UNEXPECTED_GENERATED_DOMAIN: { severity: 'critical', description: 'Generated domain has no validated source ConfigMap with that metadata.name.' },
-  MISPLACED_GENERATED_DOMAIN: { severity: 'critical', description: 'Known domain is defined outside its expected <metadata.name>.yaml file.' },
+  MISPLACED_GENERATED_DOMAIN: { severity: 'critical', description: 'Known domain is defined outside its expected <domain>.yaml file.' },
   DUPLICATE_GENERATED_DOMAIN: { severity: 'critical', description: 'Domain is defined in multiple generated files; Helm would merge or overwrite its values.' },
   INVALID_GENERATED_FILE: { severity: 'critical', description: 'Generated YAML is invalid or does not contain only a root migrations mapping with domain mappings.' },
 };
@@ -79,8 +79,8 @@ export function verify(mode: ChecksumMode, rawArgs: string[]): void {
 
 Usage: npm run ${mode === 'sha256' ? 'verify:sha256' : mode === 'crc32' ? 'verify:crc32' : '?'} -- --root <project_root> --environment <environment> [--report-dir <dir>]
 Requires: Node.js >=22.2.0; npm ci in scripts/migrations/flyway.
-Expected layout: commons/<environment>/configmaps/flyway*.yaml (or .yml)
-                 commons/<environment>/migrations/<metadata.name>.yaml`);
+Expected layout: commons/<environment>/configmaps/<Flyway source ConfigMap>.yaml (or .yml)
+                 commons/<environment>/migrations/<migrationDomain>.yaml`);
     return;
   }
 
@@ -128,6 +128,7 @@ Expected layout: commons/<environment>/configmaps/flyway*.yaml (or .yml)
 
   const generated = new Map<string, ReturnType<typeof yamlDocument>>();
   const domainFiles = new Map<string, string>();
+  const sourceFilesByDomain = new Map(sources.map(source => [migrationDomainForSourceConfigMap(source.name), source.name]));
   for (const filename of readdirSync(directories.migrations).sort()) {
     const targetFile = join(directories.migrations, filename);
     if (!/\.ya?ml$/.test(filename) || !statSync(targetFile).isFile()) continue;
@@ -136,8 +137,8 @@ Expected layout: commons/<environment>/configmaps/flyway*.yaml (or .yml)
       errors.push(detail);
       rows.push({ status, targetFile: targetLabel, configMap, detail });
     };
-    if (!sources.some(source => filename === `${source.name}.yaml`)) {
-      add('UNEXPECTED_GENERATED_FILE', `${targetLabel}: no source generates this filename (expected <metadata.name>.yaml).`);
+    if (!sourceFilesByDomain.has(filename.replace(/\.yaml$/, ''))) {
+      add('UNEXPECTED_GENERATED_FILE', `${targetLabel}: no source generates this domain filename.`);
     }
     let document: ReturnType<typeof yamlDocument>;
     try {
@@ -153,7 +154,8 @@ Expected layout: commons/<environment>/configmaps/flyway*.yaml (or .yml)
     }
     generated.set(targetFile, document);
     for (const domain of keys(migrations)) {
-      if (!seen.has(domain)) add('UNEXPECTED_GENERATED_DOMAIN', `${targetLabel}: domain '${domain}' has no source ConfigMap.`, domain);
+      const sourceName = sourceFilesByDomain.get(domain);
+      if (!sourceName) add('UNEXPECTED_GENERATED_DOMAIN', `${targetLabel}: domain '${domain}' has no source ConfigMap.`, domain);
       else if (filename !== `${domain}.yaml`) add('MISPLACED_GENERATED_DOMAIN', `${targetLabel}: domain '${domain}' belongs in ${domain}.yaml.`, domain);
       const previous = domainFiles.get(domain);
       if (previous) add('DUPLICATE_GENERATED_DOMAIN', `${targetLabel}: domain '${domain}' is also defined in ${previous}.`, domain);
@@ -166,7 +168,8 @@ Expected layout: commons/<environment>/configmaps/flyway*.yaml (or .yml)
     const configmapName = source.name;
     const sourceLabel = relative(options.root, source.file);
     // Determine the corresponding target migration file.
-    const targetFile = join(directories.migrations, `${configmapName}.yaml`);
+    const domain = migrationDomainForSourceConfigMap(configmapName);
+    const targetFile = join(directories.migrations, `${domain}.yaml`);
     const targetLabel = relative(options.root, targetFile);
     const location = { configMap: configmapName, sourceFile: sourceLabel, targetFile: targetLabel };
     if (!existsSync(targetFile)) {
@@ -181,9 +184,9 @@ Expected layout: commons/<environment>/configmaps/flyway*.yaml (or .yml)
     // Extract target data for comparison; source data was validated by readSourceConfigMap.
     const document = generated.get(targetFile);
     if (!document) continue;
-    const targetData = field(field(document.contents, 'migrations'), configmapName);
+    const targetData = field(field(document.contents, 'migrations'), domain);
     if (!mapping(targetData)) {
-      errors.push(`${configmapName}: generated migrations must be a YAML mapping.`);
+      errors.push(`${configmapName}: generated migrations.${domain} must be a YAML mapping.`);
       rows.push({ status: 'INVALID_DATA', ...location, detail: errors.at(-1)! });
       continue;
     }
@@ -215,7 +218,7 @@ Expected layout: commons/<environment>/configmaps/flyway*.yaml (or .yml)
       if (sourceHash !== targetHash) {
         errors.push(`${configmapName}/${migrationName}: ${mode === 'sha256' ? 'SHA-256' : 'Flyway checksum'} mismatch (source=${sourceHash}, generated=${targetHash}).`);
         rows.push({ status: 'MISMATCH', ...location, ...checksums, detail: errors.at(-1)! });
-        printMigrationDiff(sourceValue, targetValue, `${sourceLabel}:data.${migrationName}`, `${targetLabel}:migrations.${configmapName}.${migrationName}`);
+        printMigrationDiff(sourceValue, targetValue, `${sourceLabel}:data.${migrationName}`, `${targetLabel}:migrations.${domain}.${migrationName}`);
       } else {
         rows.push({ status: 'MATCH', ...location, ...checksums, detail: `${mode === 'sha256' ? 'SHA-256' : 'Flyway CRC32 checksum'} ${sourceHash} identical in source and generated file.` });
         console.log(`MATCH - ${configmapName}/${migrationName} ${mode === 'sha256' ? 'sha256' : 'checksum'}=${sourceHash}`);
@@ -228,14 +231,14 @@ Expected layout: commons/<environment>/configmaps/flyway*.yaml (or .yml)
         rows.push({ status: 'UNEXPECTED_IN_GENERATED', ...location, key: migrationName, detail: errors.at(-1)! });
         const value = scalarText(field(targetData, migrationName));
         if (value !== undefined) {
-          printMigrationDiff('', value, `/dev/null (${sourceLabel}:${migrationName})`, `${targetLabel}:migrations.${configmapName}.${migrationName}`);
+          printMigrationDiff('', value, `/dev/null (${sourceLabel}:${migrationName})`, `${targetLabel}:migrations.${domain}.${migrationName}`);
         }
       }
     }
   }
 
   if (examined === 0) {
-    errors.push(`No flyway ConfigMaps found in ${directories.configmaps}.`);
+    errors.push(`No Flyway source ConfigMaps found in ${directories.configmaps}.`);
     rows.push({ status: 'NO_SOURCE', detail: errors.at(-1)! });
   }
   writeReport();

@@ -2,7 +2,7 @@ import { copyFileSync, existsSync, mkdtempSync, mkdirSync, readFileSync, renameS
 import { pathToFileURL } from 'node:url';
 import { tmpdir } from 'node:os';
 import { basename, dirname, join, relative } from 'node:path';
-import { fail, field, files, FLYWAY_SOURCE_FILE, keys, mapping, parseOptions, paths, readSourceConfigMap, scalarText, yamlDocument } from './common.js';
+import { fail, field, files, keys, mapping, migrationDomainForSourceConfigMap, parseOptions, paths, readSourceConfigMap, scalarText, sourceConfigMapFiles, yamlDocument } from './common.js';
 import { extractReportDir, writePhaseReport, type ReportRow, type StatusDefinition } from './phase-report.js';
 
 const usage = `Generate Flyway migration values from Kubernetes ConfigMaps.
@@ -17,7 +17,7 @@ Options: -r, --root   Absolute project root
 Requires: Node.js >=22.2.0; npm ci in scripts/migrations/flyway.
 `;
 
-function rawData(source: string, name: string): string {
+function rawData(source: string, domain: string): string {
   const lines = source.split('\n');
   if (source.endsWith('\n')) lines.pop();
   
@@ -30,7 +30,7 @@ function rawData(source: string, name: string): string {
     content.push(line ? `  ${line}` : '');
   }
   
-  return `migrations:\n  ${name}:\n${content.map(line => `${line}\n`).join('')}`;
+  return `migrations:\n  ${domain}:\n${content.map(line => `${line}\n`).join('')}`;
 }
 
 const DEFINITIONS: Record<string, StatusDefinition> = {
@@ -40,7 +40,8 @@ const DEFINITIONS: Record<string, StatusDefinition> = {
   NOT_WRITTEN: { severity: 'warning', description: 'Source is valid but nothing was written because other sources failed validation (all-or-nothing).' },
   INVALID_SOURCE: { severity: 'critical', description: 'Source ConfigMap is invalid or its decoded data cannot be preserved by generation; no file was written.' },
   DUPLICATE_CONFIGMAP: { severity: 'critical', description: 'Another source file declares the same metadata.name; no file was written.' },
-  NO_SOURCE: { severity: 'critical', description: 'No flyway*.yaml/yml ConfigMap was found in commons/<env>/configmaps.' },
+  DUPLICATE_MIGRATION_DOMAIN: { severity: 'critical', description: 'Another source ConfigMap maps to the same migration domain; no file was written.' },
+  NO_SOURCE: { severity: 'critical', description: 'No Flyway source ConfigMap was found in commons/<env>/configmaps.' },
   SOURCE_DIR_MISSING: { severity: 'warning', description: 'commons/<env> or commons/<env>/configmaps does not exist or is empty; nothing to generate.' },
   REMOVED: { severity: 'info', description: 'Migration values file without a matching ConfigMap has been removed (--prune).' },
   UNMATCHED_TARGET: { severity: 'warning', description: 'Migration values file without a matching ConfigMap; kept because --prune was not set.' },
@@ -96,17 +97,32 @@ export async function main(): Promise<void> {
   const temporary = mkdtempSync(join(tmpdir(), 'flyway-migrations-'));
   let stagedMapping: string | undefined;
   try {
-    const sourceFiles = files(directories.configmaps, FLYWAY_SOURCE_FILE);
+    const sourceFiles = sourceConfigMapFiles(directories.configmaps);
     const valid: ReportRow[] = [];
     const syncMappings: SyncMapping[] = [];
+    const seenNames = new Map<string, string>();
+    const seenDomains = new Map<string, string>();
     for (const sourceFile of sourceFiles) {
       let name = '';
       try {
         const source = readSourceConfigMap(sourceFile);
         name = source.name;
+        const previousName = seenNames.get(name);
+        if (previousName) {
+          rows.push({ status: 'DUPLICATE_CONFIGMAP', configMap: name, sourceFile: label(sourceFile), detail: `Duplicate metadata.name '${name}' found in '${label(previousName)}' and '${label(sourceFile)}'.` });
+          continue;
+        }
+        seenNames.set(name, sourceFile);
+        const domain = migrationDomainForSourceConfigMap(name);
+        const previousDomain = seenDomains.get(domain);
+        if (previousDomain) {
+          rows.push({ status: 'DUPLICATE_MIGRATION_DOMAIN', configMap: name, sourceFile: label(sourceFile), detail: `Migration domain '${domain}' is already generated from '${label(previousDomain)}'.` });
+          continue;
+        }
+        seenDomains.set(domain, sourceFile);
         const keyCount = Object.keys(source.data).length;
 
-        const outputFile = join(temporary, `${name}.yaml`);
+        const outputFile = join(temporary, `${domain}.yaml`);
         let fd: number;
         try {
           fd = openSync(outputFile, 'wx');
@@ -118,27 +134,27 @@ export async function main(): Promise<void> {
           throw err;
         }
         try {
-          writeSync(fd, rawData(readFileSync(sourceFile, 'utf8'), name));
+          writeSync(fd, rawData(readFileSync(sourceFile, 'utf8'), domain));
         } finally {
           closeSync(fd);
         }
-        const generatedData = yamlDocument(outputFile).getIn(['migrations', name], true);
+        const generatedData = yamlDocument(outputFile).getIn(['migrations', domain], true);
         if (!mapping(generatedData) || keys(generatedData).length !== keyCount ||
             Object.entries(source.data).some(([key, value]) => scalarText(field(generatedData, key)) !== value)) {
           fail(`${sourceFile}: generated migration values do not preserve source data; unsupported YAML layout.`);
         }
-        const targetFile = label(join(directories.migrations, `${name}.yaml`));
+        const targetFile = label(join(directories.migrations, `${domain}.yaml`));
         valid.push({ status: 'NOT_WRITTEN', configMap: name, keys: keyCount, sourceFile: label(sourceFile), targetFile, detail: '' });
         syncMappings.push({
           legacy: { file: label(sourceFile), configMap: name },
-          refactor: { file: targetFile, domain: name },
+          refactor: { file: targetFile, domain },
           versionedMigrations: Object.keys(source.data),
         });
       } catch (err) {
         rows.push({ status: 'INVALID_SOURCE', configMap: name, sourceFile: label(sourceFile), detail: err instanceof Error ? err.message : String(err) });
       }
     }
-    if (sourceFiles.length === 0) rows.push({ status: 'NO_SOURCE', detail: `No flyway*.yaml or flyway*.yml ConfigMaps found in ${label(directories.configmaps)}.` });
+    if (sourceFiles.length === 0) rows.push({ status: 'NO_SOURCE', detail: `No Flyway source ConfigMaps found in ${label(directories.configmaps)}.` });
 
     if (rows.length > 0) {
       const invalid = rows.length;
@@ -160,7 +176,8 @@ export async function main(): Promise<void> {
 
     mkdirSync(directories.migrations, { recursive: true });
     for (const row of valid) {
-      const generatedFile = join(temporary, `${row.configMap}.yaml`);
+      if (typeof row.configMap !== 'string') fail('Generated row is missing its source ConfigMap name.');
+      const generatedFile = join(temporary, `${migrationDomainForSourceConfigMap(row.configMap)}.yaml`);
       const destination = join(directories.migrations, basename(generatedFile));
       const content = readFileSync(generatedFile, 'utf8');
       const previous = existsSync(destination) ? readFileSync(destination, 'utf8') : undefined;
@@ -179,7 +196,7 @@ export async function main(): Promise<void> {
       rows.push({
         status: options.prune ? 'REMOVED' : 'UNMATCHED_TARGET',
         targetFile: label(existingFile),
-        detail: `No flyway ConfigMap in ${label(directories.configmaps)} generates ${basename(existingFile)}; ${options.prune ? 'removed' : 'kept (use --prune to remove)'}.`,
+        detail: `No Flyway ConfigMap in ${label(directories.configmaps)} generates ${basename(existingFile)}; ${options.prune ? 'removed' : 'kept (use --prune to remove)'}.`,
       });
     }
     if (mappingFile && stagedMapping) {
@@ -188,7 +205,7 @@ export async function main(): Promise<void> {
       console.log(`SYNC MAPPING - ${mappingFile} (${syncMappings.length} domain(s))`);
     }
     console.log(`DONE - Generated ${valid.length} Flyway migration file(s) for environment '${options.environment}'.`);
-    console.log(`Configmap dir contains # of 'flyway' files: ${sourceFiles.length}`);
+    console.log(`ConfigMap source directory contains ${sourceFiles.length} Flyway source file(s).`);
     console.log(`Migrations dir contains # of files: ${files(directories.migrations, /./).length}`);
     report();
   } finally {
