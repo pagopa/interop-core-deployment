@@ -17,3 +17,7 @@ migrations:
 
       GRANT SELECT, UPDATE, INSERT, DELETE ON TABLE "${NAMESPACE}_contact_data".contact TO "${NAMESPACE}_contact_data_cleaner_user", "${NAMESPACE}_tenant_process_user";
       GRANT SELECT ON TABLE "${NAMESPACE}_contact_data".contact TO "${NAMESPACE}_email_sender_user", readonly_user;
+
+    V2__Grant_Access_TenantEventsToV3Converter_ContactData.sql: |-
+      GRANT USAGE ON SCHEMA "${NAMESPACE}_contact_data" TO "${NAMESPACE}_tenant_events_to_v3_converter_user";
+      GRANT SELECT, UPDATE, INSERT, DELETE ON TABLE "${NAMESPACE}_contact_data".contact TO "${NAMESPACE}_tenant_events_to_v3_converter_user";
