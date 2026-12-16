@@ -42,7 +42,7 @@ externalSecrets:
 deployment:
   flywayInitContainer:
     create: true
-    migrationsConfigmap: "flyway-m2m-events"
+    migrationDomain: "flyway-m2m-events"
     env:
       FLYWAY_CREATE_SCHEMAS: "true"
       FLYWAY_PLACEHOLDER_REPLACEMENT: "true"
