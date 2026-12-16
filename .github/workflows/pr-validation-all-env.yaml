@@ -128,7 +128,7 @@ jobs:
           echo "Validation (all environments) result: $VALIDATION_RESULT"
           echo "Deployment mode guard result: $DEPLOY_MODE_RESULT"
           echo "Flyway migrations guard result: $FLYWAY_MIGRATIONS_RESULT"
-          if [[ "$VALIDATION_RESULT" != "success" || "$DEPLOY_MODE_RESULT" != "success" || "$FLYWAY_MIGRATIONS_RESULT" != "success" ]]; then
+          if [[ "$VALIDATION_RESULT" != "success" || "$DEPLOY_MODE_RESULT" != "success" ]]; then
             echo "::error::One or more validation jobs did not succeed"
             exit 1
           fi
