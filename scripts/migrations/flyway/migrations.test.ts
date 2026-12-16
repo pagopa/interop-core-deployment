@@ -222,6 +222,49 @@ test('phases write JSON/CSV reports with per-item status even when failing', con
   assert.deepEqual(plan.items.map((item: { status: string; workloadType: string; workloadName: string; configMap: string }) => [item.status, item.workloadType, item.workloadName, item.configMap]), [['WOULD_UPDATE', 'Deployment', 'svc', 'flyway-test']]);
 });
 
+test('generator writes the sync mapping of domains to legacy ConfigMaps only when the generation succeeds', context => {
+  const data = fixture();
+  context.after(() => rmSync(data.root, { recursive: true, force: true }));
+  writeFileSync(join(data.configmaps, 'flyway-readmodel-other-configmap.yaml'),
+    'kind: ConfigMap\nmetadata:\n  name: flyway-read-model-other\ndata:\n  V2__Add.sql: SELECT 2;\n  V1__Init.sql: SELECT 1;\n');
+  writeFileSync(join(data.configmaps, 'kafka-configmap.yaml'), 'kind: ConfigMap\nmetadata:\n  name: kafka\ndata:\n  BROKERS: b\n');
+  const reports = join(data.root, 'reports');
+  const mappingFile = join(reports, 'generate-sync-mapping-dev.json');
+
+  assert.equal(run(entrypoints.generate, data.root).status, 0);
+  assert.throws(() => readFileSync(mappingFile), /ENOENT/);
+
+  const result = run(entrypoints.generate, data.root, '--report-dir', reports);
+  assert.equal(result.status, 0, result.stderr);
+  const expected = {
+    schemaVersion: 1,
+    mappings: [
+      {
+        legacy: { file: 'commons/dev/configmaps/flyway-readmodel-other-configmap.yaml', configMap: 'flyway-read-model-other' },
+        refactor: { file: 'commons/dev/migrations/flyway-read-model-other.yaml', domain: 'flyway-read-model-other' },
+        versionedMigrations: ['V1__Init.sql', 'V2__Add.sql'],
+      },
+      {
+        legacy: { file: 'commons/dev/configmaps/flyway-test.yaml', configMap: 'flyway-test' },
+        refactor: { file: 'commons/dev/migrations/flyway-test.yaml', domain: 'flyway-test' },
+        versionedMigrations: ['V1__Init.sql'],
+      },
+    ],
+  };
+  assert.deepEqual(JSON.parse(readFileSync(mappingFile, 'utf8')), expected);
+  for (const mapping of expected.mappings) {
+    const domain = parseDocument(readFileSync(join(data.root, mapping.refactor.file), 'utf8')).getIn(['migrations', mapping.refactor.domain]);
+    assert.ok(isMap(domain));
+    assert.deepEqual(domain.items.map(item => String((item.key as { value: unknown }).value)).sort(), mapping.versionedMigrations);
+  }
+
+  const previous = readFileSync(mappingFile, 'utf8');
+  writeFileSync(join(data.configmaps, 'flyway-z-invalid.yaml'), 'kind: Secret\nmetadata:\n  name: invalid\ndata:\n  x: value\n');
+  assert.equal(run(entrypoints.generate, data.root, '--report-dir', reports).status, 1);
+  assert.equal(readFileSync(mappingFile, 'utf8'), previous);
+  assert.deepEqual(readdirSync(reports).sort(), ['generate-dev.csv', 'generate-dev.json', 'generate-sync-mapping-dev.json']);
+});
+
 test('shared readers validate source ConfigMaps and workload references', async context => {
   const { readSourceConfigMaps, SourceConfigMapError, readSourceConfigMap } = await import('./common.js');
   const { readFlywayReference, workloadValuesFiles } = await import('./workloads.js');
