@@ -55,7 +55,7 @@ const COLUMNS = ['configMap', 'keys', 'sourceFile', 'targetFile'];
  */
 export interface SyncMapping {
   legacy: { file: string; configMap: string };
-  migration: { file: string; domain: string };
+  refactor: { file: string; domain: string };
   /** SQL keys of the domain at generation time: legacy data keys and migrations.<domain> keys are identical. */
   versionedMigrations: string[];
 }
@@ -131,7 +131,7 @@ export async function main(): Promise<void> {
         valid.push({ status: 'NOT_WRITTEN', configMap: name, keys: keyCount, sourceFile: label(sourceFile), targetFile, detail: '' });
         syncMappings.push({
           legacy: { file: label(sourceFile), configMap: name },
-          migration: { file: targetFile, domain: name },
+          refactor: { file: targetFile, domain: name },
           versionedMigrations: Object.keys(source.data),
         });
       } catch (err) {

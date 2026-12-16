@@ -6,7 +6,7 @@
         "file": "commons/dev/configmaps/flyway-contact-data-configmap.yaml",
         "configMap": "flyway-contact-data"
       },
-      "migration": {
+      "refactor": {
         "file": "commons/dev/migrations/flyway-contact-data.yaml",
         "domain": "flyway-contact-data"
       },
@@ -19,7 +19,7 @@
         "file": "commons/dev/configmaps/flyway-digest-tracking-configmap.yaml",
         "configMap": "flyway-digest-tracking"
       },
-      "migration": {
+      "refactor": {
         "file": "commons/dev/migrations/flyway-digest-tracking.yaml",
         "domain": "flyway-digest-tracking"
       },
@@ -32,7 +32,7 @@
         "file": "commons/dev/configmaps/flyway-event-store-migrations-configmap.yaml",
         "configMap": "event-store-migrations"
       },
-      "migration": {
+      "refactor": {
         "file": "commons/dev/migrations/event-store-migrations.yaml",
         "domain": "event-store-migrations"
       },
@@ -45,7 +45,7 @@
         "file": "commons/dev/configmaps/flyway-in-app-notification-db-migrations-configmap.yaml",
         "configMap": "flyway-in-app-notification"
       },
-      "migration": {
+      "refactor": {
         "file": "commons/dev/migrations/flyway-in-app-notification.yaml",
         "domain": "flyway-in-app-notification"
       },
@@ -61,7 +61,7 @@
         "file": "commons/dev/configmaps/flyway-m2m-events-configmap.yaml",
         "configMap": "flyway-m2m-events"
       },
-      "migration": {
+      "refactor": {
         "file": "commons/dev/migrations/flyway-m2m-events.yaml",
         "domain": "flyway-m2m-events"
       },
@@ -76,7 +76,7 @@
         "file": "commons/dev/configmaps/flyway-readmodel-agreement-configmap.yaml",
         "configMap": "flyway-read-model-agreement"
       },
-      "migration": {
+      "refactor": {
         "file": "commons/dev/migrations/flyway-read-model-agreement.yaml",
         "domain": "flyway-read-model-agreement"
       },
@@ -105,7 +105,7 @@
         "file": "commons/dev/configmaps/flyway-readmodel-attribute-registry-configmap.yaml",
         "configMap": "flyway-read-model-attribute-registry"
       },
-      "migration": {
+      "refactor": {
         "file": "commons/dev/migrations/flyway-read-model-attribute-registry.yaml",
         "domain": "flyway-read-model-attribute-registry"
       },
@@ -135,7 +135,7 @@
         "file": "commons/dev/configmaps/flyway-readmodel-catalog-configmap.yaml",
         "configMap": "flyway-read-model-catalog"
       },
-      "migration": {
+      "refactor": {
         "file": "commons/dev/migrations/flyway-read-model-catalog.yaml",
         "domain": "flyway-read-model-catalog"
       },
@@ -183,7 +183,7 @@
         "file": "commons/dev/configmaps/flyway-readmodel-client-configmap.yaml",
         "configMap": "flyway-read-model-client"
       },
-      "migration": {
+      "refactor": {
         "file": "commons/dev/migrations/flyway-read-model-client.yaml",
         "domain": "flyway-read-model-client"
       },
@@ -200,7 +200,7 @@
         "file": "commons/dev/configmaps/flyway-readmodel-delegation-configmap.yaml",
         "configMap": "flyway-read-model-delegation"
       },
-      "migration": {
+      "refactor": {
         "file": "commons/dev/migrations/flyway-read-model-delegation.yaml",
         "domain": "flyway-read-model-delegation"
       },
@@ -224,7 +224,7 @@
         "file": "commons/dev/configmaps/flyway-readmodel-eservice-template-configmap.yaml",
         "configMap": "flyway-read-model-eservice-template"
       },
-      "migration": {
+      "refactor": {
         "file": "commons/dev/migrations/flyway-read-model-eservice-template.yaml",
         "domain": "flyway-read-model-eservice-template"
       },
@@ -254,7 +254,7 @@
         "file": "commons/dev/configmaps/flyway-readmodel-key-configmap.yaml",
         "configMap": "flyway-read-model-key"
       },
-      "migration": {
+      "refactor": {
         "file": "commons/dev/migrations/flyway-read-model-key.yaml",
         "domain": "flyway-read-model-key"
       },
@@ -269,7 +269,7 @@
         "file": "commons/dev/configmaps/flyway-readmodel-notification-config-configmap.yaml",
         "configMap": "flyway-read-model-notification-config"
       },
-      "migration": {
+      "refactor": {
         "file": "commons/dev/migrations/flyway-read-model-notification-config.yaml",
         "domain": "flyway-read-model-notification-config"
       },
@@ -286,7 +286,7 @@
         "file": "commons/dev/configmaps/flyway-readmodel-producer-key-configmap.yaml",
         "configMap": "flyway-read-model-producer-key"
       },
-      "migration": {
+      "refactor": {
         "file": "commons/dev/migrations/flyway-read-model-producer-key.yaml",
         "domain": "flyway-read-model-producer-key"
       },
@@ -301,7 +301,7 @@
         "file": "commons/dev/configmaps/flyway-readmodel-producer-keychain-configmap.yaml",
         "configMap": "flyway-read-model-producer-keychain"
       },
-      "migration": {
+      "refactor": {
         "file": "commons/dev/migrations/flyway-read-model-producer-keychain.yaml",
         "domain": "flyway-read-model-producer-keychain"
       },
@@ -317,7 +317,7 @@
         "file": "commons/dev/configmaps/flyway-readmodel-purpose-configmap.yaml",
         "configMap": "flyway-read-model-purpose"
       },
-      "migration": {
+      "refactor": {
         "file": "commons/dev/migrations/flyway-read-model-purpose.yaml",
         "domain": "flyway-read-model-purpose"
       },
@@ -357,7 +357,7 @@
         "file": "commons/dev/configmaps/flyway-readmodel-purpose-template.configmap.yaml",
         "configMap": "flyway-read-model-purpose-template"
       },
-      "migration": {
+      "refactor": {
         "file": "commons/dev/migrations/flyway-read-model-purpose-template.yaml",
         "domain": "flyway-read-model-purpose-template"
       },
@@ -379,7 +379,7 @@
         "file": "commons/dev/configmaps/flyway-readmodel-tenant-configmap.yaml",
         "configMap": "flyway-read-model-tenant"
       },
-      "migration": {
+      "refactor": {
         "file": "commons/dev/migrations/flyway-read-model-tenant.yaml",
         "domain": "flyway-read-model-tenant"
       },
@@ -424,7 +424,7 @@
         "file": "commons/dev/configmaps/flyway-scheduled-notification-db-migrations-configmap.yaml",
         "configMap": "flyway-scheduled-notification"
       },
-      "migration": {
+      "refactor": {
         "file": "commons/dev/migrations/flyway-scheduled-notification.yaml",
         "domain": "flyway-scheduled-notification"
       },
@@ -438,7 +438,7 @@
         "file": "commons/dev/configmaps/flyway-tenant-kind-history-configmap.yaml",
         "configMap": "flyway-tenant-kind-history"
       },
-      "migration": {
+      "refactor": {
         "file": "commons/dev/migrations/flyway-tenant-kind-history.yaml",
         "domain": "flyway-tenant-kind-history"
       },

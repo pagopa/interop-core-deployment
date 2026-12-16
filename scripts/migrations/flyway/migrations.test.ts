@@ -241,19 +241,19 @@ test('generator writes the sync mapping of domains to legacy ConfigMaps only whe
     mappings: [
       {
         legacy: { file: 'commons/dev/configmaps/flyway-readmodel-other-configmap.yaml', configMap: 'flyway-read-model-other' },
-        migration: { file: 'commons/dev/migrations/flyway-read-model-other.yaml', domain: 'flyway-read-model-other' },
+        refactor: { file: 'commons/dev/migrations/flyway-read-model-other.yaml', domain: 'flyway-read-model-other' },
         versionedMigrations: ['V1__Init.sql', 'V2__Add.sql'],
       },
       {
         legacy: { file: 'commons/dev/configmaps/flyway-test.yaml', configMap: 'flyway-test' },
-        migration: { file: 'commons/dev/migrations/flyway-test.yaml', domain: 'flyway-test' },
+        refactor: { file: 'commons/dev/migrations/flyway-test.yaml', domain: 'flyway-test' },
         versionedMigrations: ['V1__Init.sql'],
       },
     ],
   };
   assert.deepEqual(JSON.parse(readFileSync(mappingFile, 'utf8')), expected);
   for (const mapping of expected.mappings) {
-    const domain = parseDocument(readFileSync(join(data.root, mapping.migration.file), 'utf8')).getIn(['migrations', mapping.migration.domain]);
+    const domain = parseDocument(readFileSync(join(data.root, mapping.refactor.file), 'utf8')).getIn(['migrations', mapping.refactor.domain]);
     assert.ok(isMap(domain));
     assert.deepEqual(domain.items.map(item => String((item.key as { value: unknown }).value)).sort(), mapping.versionedMigrations);
   }
