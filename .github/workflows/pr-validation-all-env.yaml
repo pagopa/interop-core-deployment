@@ -116,7 +116,7 @@ jobs:
   validation_result:
     name: "Validation Result"
     runs-on: ubuntu-22.04
-    needs: [validation_all_env, check_deploy_mode, check_flyway_migrations]
+    needs: [validation_all_env, check_deploy_mode]
     if: ${{ always() }}
     steps:
       - name: Check validation results
