@@ -1,0 +1,148 @@
+commons:
+  contactDataDb:
+    dbHostRo: interop-platform-data-qa.cluster-ro-cwgb5whmdqov.eu-south-1.rds.amazonaws.com
+    dbHostRw: interop-platform-data-qa.cluster-cwgb5whmdqov.eu-south-1.rds.amazonaws.com
+    dbName: cdm_store
+    dbPort: "5432"
+    dbSchema: qa_contact_data
+    dbUseSsl: "true"
+  digestTrackingDb:
+    dbHostRo: interop-platform-data-qa.cluster-ro-cwgb5whmdqov.eu-south-1.rds.amazonaws.com
+    dbHostRw: interop-platform-data-qa.cluster-cwgb5whmdqov.eu-south-1.rds.amazonaws.com
+    dbName: digest_tracking
+    dbPort: "5432"
+    dbSchema: qa_digest_tracking
+    dbUseSsl: "true"
+  eventStore:
+    eventstoreDbHost: interop-platform-data-qa.cluster-cwgb5whmdqov.eu-south-1.rds.amazonaws.com
+    eventstoreDbName: persistence_management
+    eventstoreDbPort: "5432"
+  featureFlags:
+    featureFlagAdminClient: "true"
+    featureFlagAgreementApprovalPolicyUpdate: "true"
+    featureFlagAooUoAttributes: "true"
+    featureFlagAsyncExchange: "true"
+    featureFlagAttributeCertifiedDiscrete: "true"
+    featureFlagClientAssertionStrictClaimsValidation: "true"
+    featureFlagDelegationConstraintSkip: "false"
+    featureFlagDpopClientAssertionDebugger: "true"
+    featureFlagImprovedProducerVerificationClaims: "true"
+    featureFlagNewOperators: "true"
+    featureFlagPersonalDataPrevention: "true"
+    featureFlagProducerDashboard: "true"
+    featureFlagSql: "true"
+    featureFlagTenantEventsV3: "false"
+    featureFlagTenantKindInRiskAnalysis: "true"
+  inAppNotificationDb:
+    dbHost: interop-platform-data-qa.cluster-cwgb5whmdqov.eu-south-1.rds.amazonaws.com
+    dbName: in_app_notification
+    dbPort: "5432"
+    dbSchema: qa_notification
+    dbUseSsl: "true"
+  kafka:
+    agreementOutboundTopic: outbound.qa_agreement.events
+    agreementTopic: event-store.qa_agreement.events
+    apiTokenAuditingTopic: qa_authorization-server.generated-m2m-jwt
+    applicationAuditTopic: qa_application.audit
+    attributeTopic: event-store.qa_attribute_registry.events
+    authorizationTopic: event-store.qa_authorization.events
+    catalogOutboundTopic: outbound.qa_catalog.events
+    catalogTopic: event-store.qa_catalog.events
+    consumerTokenAuditingTopic: qa_authorization-server.generated-jwt
+    delegationOutboundTopic: outbound.qa_delegation.events
+    delegationTopic: event-store.qa_delegation.events
+    emailDispatchTopic: qa_email-dispatch.emails
+    eserviceTemplateOutboundTopic: outbound.qa_eservice_template.events
+    eserviceTemplateTopic: event-store.qa_eservice_template.events
+    kafkaBrokers: b-2.interopplatformevents.js15v7.c4.kafka.eu-south-1.amazonaws.com:9098,b-1.interopplatformevents.js15v7.c4.kafka.eu-south-1.amazonaws.com:9098,b-3.interopplatformevents.js15v7.c4.kafka.eu-south-1.amazonaws.com:9098
+    notificationConfigTopic: event-store.qa_notification_config.events
+    purposeOutboundTopic: outbound.qa_purpose.events
+    purposeTemplateTopic: event-store.qa_purpose_template.events
+    purposeTopic: event-store.qa_purpose.events
+    tenantOutboundTopic: outbound.qa_tenant.events
+    tenantTopic: event-store.qa_tenant.events
+  m2mEventsDb:
+    dbHostRo: interop-platform-data-qa.cluster-ro-cwgb5whmdqov.eu-south-1.rds.amazonaws.com
+    dbHostRw: interop-platform-data-qa.cluster-cwgb5whmdqov.eu-south-1.rds.amazonaws.com
+    dbName: m2m_events
+    dbPort: "5432"
+    dbSchema: qa_m2m_event
+    dbUseSsl: "true"
+  manualArchiving:
+    gracePeriodArchivingEserviceDays: "1"
+  readModel:
+    readmodelDbHost: interop-read-model-qa.cluster-cwgb5whmdqov.eu-south-1.docdb.amazonaws.com
+    readmodelDbName: read-model
+    readmodelDbPort: "27017"
+    readmodelReadPreference: secondaryPreferred
+    readmodelReplicaSet: rs0
+  readModelSql:
+    dbHostRo: interop-platform-data-qa.cluster-ro-cwgb5whmdqov.eu-south-1.rds.amazonaws.com
+    dbHostRw: interop-platform-data-qa.cluster-cwgb5whmdqov.eu-south-1.rds.amazonaws.com
+    dbName: read_model
+    dbPort: "5432"
+    dbSchemaAgreement: qa_agreement
+    dbSchemaAttribute: qa_attribute
+    dbSchemaCatalog: qa_catalog
+    dbSchemaClient: qa_client
+    dbSchemaClientJwkKey: qa_client_jwk_key
+    dbSchemaDelegation: qa_delegation
+    dbSchemaEserviceTemplate: qa_eservice_template
+    dbSchemaNotificationConfig: qa_notification_config
+    dbSchemaProducerJwkKey: qa_producer_jwk_key
+    dbSchemaProducerKeychain: qa_producer_keychain
+    dbSchemaPurpose: qa_purpose
+    dbSchemaPurposeTemplate: qa_purpose_template
+    dbSchemaTenant: qa_tenant
+    dbUseSsl: "true"
+  redis:
+    redisHost: redis.qa.svc.cluster.local
+    redisPort: "6379"
+  safeStorage:
+    baseUrl: http://vpce-0f17b997ad7e109cd-qh68uzeo.vpce-svc-075ebde4859d4c631.eu-south-1.vpce.amazonaws.com:8080
+    docStatus: SAVED
+    docType: INTEROP_LEGAL_FACTS
+    liveRequestsDynamoTableName: interop-safe-storage-signature-tracking-qa
+  scheduledNotificationDb:
+    dbHost: interop-platform-data-qa.cluster-cwgb5whmdqov.eu-south-1.rds.amazonaws.com
+    dbName: scheduled_notification
+    dbPort: "5432"
+    dbSchema: qa_scheduled_notification
+    dbUseSsl: "true"
+  selfcare:
+    selfcareBaseUrl: https://uat.selfcare.pagopa.it
+    selfcareContractsTopic: sc-contracts
+    selfcareKafkaBrokers: selc-u-eventhub-ns.servicebus.windows.net:9093
+    selfcareLoginUrl: https://uat.selfcare.pagopa.it/auth/login
+    selfcareUsersTopic: sc-users
+    selfcareV2Url: https://api.uat.selfcare.pagopa.it/external/v2
+  servicesUrls:
+    agreementProcessUrl: http://interop-be-agreement-process.qa.svc.cluster.local:8088
+    attributeRegistryProcessUrl: http://interop-be-attribute-registry-process.qa.svc.cluster.local:8088
+    authorizationManagementUrl: http://interop-be-authorization-management.qa.svc.cluster.local:8088/authorization-management/1.0
+    authorizationProcessUrl: http://interop-be-authorization-process.qa.svc.cluster.local:8088
+    catalogProcessUrl: http://interop-be-catalog-process.qa.svc.cluster.local:8088
+    delegationProcessUrl: http://interop-be-delegation-process.qa.svc.cluster.local:8088
+    eserviceTemplateProcessUrl: http://interop-be-eservice-template-process.qa.svc.cluster.local:8088
+    eventManagerUrl: http://interop-be-m2m-event-manager.qa.svc.cluster.local:8088
+    inAppNotificationManagerUrl: http://interop-be-in-app-notification-manager.qa.svc.cluster.local:8088
+    notificationConfigProcessUrl: http://interop-be-notification-config-process.qa.svc.cluster.local:8088
+    notifierUrl: http://interop-be-notifier.qa.svc.cluster.local:8088/notifier/1.0
+    piiValidatorUrl: http://interop-be-pii-validator.qa.svc.cluster.local:8088
+    purposeProcessUrl: http://interop-be-purpose-process.qa.svc.cluster.local:8088
+    purposeTemplateProcessUrl: http://interop-be-purpose-template-process.qa.svc.cluster.local:8088
+    tenantProcessUrl: http://interop-be-tenant-process.qa.svc.cluster.local:8088
+  sqs:
+    applicationAuditFallbackSqsUrl: https://sqs.eu-south-1.amazonaws.com/755649575658/interop-analytics-application-audit-fallback-qa
+  tenantKindHistoryDb:
+    dbHostRo: interop-platform-data-qa.cluster-ro-cwgb5whmdqov.eu-south-1.rds.amazonaws.com
+    dbHostRw: interop-platform-data-qa.cluster-cwgb5whmdqov.eu-south-1.rds.amazonaws.com
+    dbName: tenant_kind_history
+    dbPort: "5432"
+    dbSchema: qa_tenant_kind_history
+    dbUseSsl: "true"
+  tokenGenerationReadModel:
+    producerKeychainPlatformStatesTableName: interop-async-exchanges-producer-keychain-platform-states-qa
+    tokenReadmodelInteractionsTableName: interop-async-exchanges-interactions-qa
+    tokenReadmodelPlatformStatesTableName: interop-platform-states-qa
+    tokenReadmodelTokenStatesTableName: interop-token-generation-states-qa
