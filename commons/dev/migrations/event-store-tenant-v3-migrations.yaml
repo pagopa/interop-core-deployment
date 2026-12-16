@@ -1,0 +1,34 @@
+migrations:
+  event-store-tenant-v3-migrations:
+    V1__Init.sql: |-
+      CREATE SCHEMA IF NOT EXISTS "${NAMESPACE}_tenant_v3";
+
+      GRANT USAGE ON SCHEMA "${NAMESPACE}_tenant_v3" TO 
+        "${NAMESPACE}_tenant_events_to_v3_converter_user",
+        readonly_user;
+      
+      CREATE TABLE IF NOT EXISTS "${NAMESPACE}_tenant_v3".events (
+          sequence_num BIGSERIAL NOT NULL,
+
+          stream_id UUID NOT NULL,
+          version BIGINT NOT NULL,
+
+          correlation_id text,
+
+          type TEXT NOT NULL,
+          event_version INT NOT NULL,
+          data BYTEA NOT NULL,
+
+          log_date TIMESTAMPTZ NOT NULL DEFAULT now(),
+
+          PRIMARY KEY (sequence_num),
+          UNIQUE (stream_id, version)
+      );
+
+      GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE "${NAMESPACE}_tenant_v3".events TO 
+        "${NAMESPACE}_tenant_events_to_v3_converter_user";
+
+      GRANT SELECT ON TABLE "${NAMESPACE}_tenant_v3".events TO readonly_user;
+      
+      GRANT USAGE, SELECT ON SEQUENCE "${NAMESPACE}_tenant_v3".events_sequence_num_seq TO 
+        "${NAMESPACE}_tenant_events_to_v3_converter_user";
