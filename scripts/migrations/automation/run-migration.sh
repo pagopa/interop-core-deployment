@@ -12,7 +12,9 @@ Phases:
   cluster            Generate the cluster inventory
   compare            Compare existing repository and cluster inventories
   inventory          Generate repository/cluster inventories and compare them
-  generate           Generate commons/<env>/migrations (requires --apply; optional --prune)
+  generate           Generate commons/<env>/migrations (requires --apply; optional --prune);
+                     on success also writes <output-dir>/generate/generate-sync-mapping-<env>.json,
+                     the domain -> legacy ConfigMap mapping read by core-deployment-sync
   verify             Verify generated values with SHA-256 and CRC32
   plan               Show workload migration plan without changing files
   migrate            Replace migrationsConfigmap with migrationDomain (requires --apply)

@@ -1,7 +1,7 @@
-import { copyFileSync, existsSync, mkdtempSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync, openSync, writeSync, closeSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdtempSync, mkdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync, openSync, writeSync, closeSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { tmpdir } from 'node:os';
-import { basename, join, relative } from 'node:path';
+import { basename, dirname, join, relative } from 'node:path';
 import { fail, field, files, FLYWAY_SOURCE_FILE, keys, mapping, parseOptions, paths, readSourceConfigMap, scalarText, yamlDocument } from './common.js';
 import { extractReportDir, writePhaseReport, type ReportRow, type StatusDefinition } from './phase-report.js';
 
@@ -11,7 +11,8 @@ Usage: npm run generate -- --root <project_root> --environment <environment> [--
 Options: -r, --root   Absolute project root
          -e, --environment   Environment under commons/
          -p, --prune  Remove unmatched YAML files in migrations/
-         --report-dir <dir>  Write generate-<env>.{json,csv} reports into <dir>
+         --report-dir <dir>  Write generate-<env>.{json,csv} reports into <dir>, plus
+                             generate-sync-mapping-<env>.json when the generation succeeds
          -h, --help   Show this help
 Requires: Node.js >=22.2.0; npm ci in scripts/migrations/flyway.
 `;
@@ -46,6 +47,23 @@ const DEFINITIONS: Record<string, StatusDefinition> = {
 };
 const COLUMNS = ['configMap', 'keys', 'sourceFile', 'targetFile'];
 
+/**
+ * One entry of the sync mapping read by core-deployment-sync: it links a migration domain of an environment
+ * that has been refactored to the legacy Flyway ConfigMap it was generated from, so that the versioned
+ * migrations of the domain can be aligned on an environment that still uses the legacy ConfigMap.
+ * Paths are relative to the repository root.
+ */
+export interface SyncMapping {
+  legacy: { file: string; configMap: string };
+  migration: { file: string; domain: string };
+  /** SQL keys of the domain at generation time: legacy data keys and migrations.<domain> keys are identical. */
+  versionedMigrations: string[];
+}
+
+export function syncMappingFile(reportDir: string, environment: string): string {
+  return join(reportDir, `generate-sync-mapping-${environment}.json`);
+}
+
 export async function main(): Promise<void> {
   const { reportDir, args } = extractReportDir(process.argv.slice(2));
   const options = parseOptions(args, true);
@@ -76,9 +94,11 @@ export async function main(): Promise<void> {
   }
 
   const temporary = mkdtempSync(join(tmpdir(), 'flyway-migrations-'));
+  let stagedMapping: string | undefined;
   try {
     const sourceFiles = files(directories.configmaps, FLYWAY_SOURCE_FILE);
     const valid: ReportRow[] = [];
+    const syncMappings: SyncMapping[] = [];
     for (const sourceFile of sourceFiles) {
       let name = '';
       try {
@@ -107,7 +127,13 @@ export async function main(): Promise<void> {
             Object.entries(source.data).some(([key, value]) => scalarText(field(generatedData, key)) !== value)) {
           fail(`${sourceFile}: generated migration values do not preserve source data; unsupported YAML layout.`);
         }
-        valid.push({ status: 'NOT_WRITTEN', configMap: name, keys: keyCount, sourceFile: label(sourceFile), targetFile: label(join(directories.migrations, `${name}.yaml`)), detail: '' });
+        const targetFile = label(join(directories.migrations, `${name}.yaml`));
+        valid.push({ status: 'NOT_WRITTEN', configMap: name, keys: keyCount, sourceFile: label(sourceFile), targetFile, detail: '' });
+        syncMappings.push({
+          legacy: { file: label(sourceFile), configMap: name },
+          migration: { file: targetFile, domain: name },
+          versionedMigrations: Object.keys(source.data),
+        });
       } catch (err) {
         rows.push({ status: 'INVALID_SOURCE', configMap: name, sourceFile: label(sourceFile), detail: err instanceof Error ? err.message : String(err) });
       }
@@ -121,6 +147,15 @@ export async function main(): Promise<void> {
       report();
       process.exitCode = 1;
       return;
+    }
+
+    // The sync mapping is staged next to its destination before any target is written, and published only
+    // after every target has been written: a failed run never replaces the mapping of a previous run.
+    const mappingFile = reportDir ? syncMappingFile(reportDir, options.environment) : undefined;
+    if (mappingFile) {
+      mkdirSync(dirname(mappingFile), { recursive: true });
+      stagedMapping = join(dirname(mappingFile), `.${basename(mappingFile)}.${process.pid}.tmp`);
+      writeFileSync(stagedMapping, `${JSON.stringify({ schemaVersion: 1, mappings: syncMappings }, null, 2)}\n`, 'utf8');
     }
 
     mkdirSync(directories.migrations, { recursive: true });
@@ -147,12 +182,18 @@ export async function main(): Promise<void> {
         detail: `No flyway ConfigMap in ${label(directories.configmaps)} generates ${basename(existingFile)}; ${options.prune ? 'removed' : 'kept (use --prune to remove)'}.`,
       });
     }
+    if (mappingFile && stagedMapping) {
+      renameSync(stagedMapping, mappingFile);
+      stagedMapping = undefined;
+      console.log(`SYNC MAPPING - ${mappingFile} (${syncMappings.length} domain(s))`);
+    }
     console.log(`DONE - Generated ${valid.length} Flyway migration file(s) for environment '${options.environment}'.`);
     console.log(`Configmap dir contains # of 'flyway' files: ${sourceFiles.length}`);
     console.log(`Migrations dir contains # of files: ${files(directories.migrations, /./).length}`);
     report();
   } finally {
     rmSync(temporary, { recursive: true, force: true });
+    if (stagedMapping) rmSync(stagedMapping, { force: true });
   }
 }
 
