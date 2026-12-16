@@ -109,7 +109,8 @@ export function run(args: string[]): number {
   writeReports(report, reportDir, `cluster-migrations-${options.environment}`);
 
   const critical = report.anomalies.filter(item => item.severity === 'critical').length;
-  console.log(`${critical ? 'FAILED' : 'SUCCESS'} - ${report.configMaps.length} migration ConfigMaps, ${report.migrations.length} migration keys, ${report.consumers.length} workload references (${workloadItems.length} Deployments/CronJobs scanned), ${anomalySummary(report.anomalies)}.`);
+  const migrationConfigMaps = report.configMaps.filter(name => !IGNORED_MIGRATION_DOMAINS.has(name)).length;
+  console.log(`${critical ? 'FAILED' : 'SUCCESS'} - ${migrationConfigMaps} migration ConfigMaps, ${report.migrations.length} migration keys, ${report.consumers.length} workload references (${workloadItems.length} Deployments/CronJobs scanned), ${anomalySummary(report.anomalies)}.`);
   console.log(`Reports written to ${reportDir}.`);
   return critical ? 1 : 0;
 }

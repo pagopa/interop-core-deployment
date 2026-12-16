@@ -383,7 +383,10 @@ test('cluster CLI is read-only, scoped explicitly and rejects acquisition/parsin
     const root = temporaryRoot(child);
     const responses = {
       namespace: {},
-      configmaps: { items: [{ metadata: { name: 'flyway-test' }, data: { 'V1.sql': 'SELECT 1;' } }] },
+      configmaps: { items: [
+        { metadata: { name: 'flyway-test' }, data: { 'V1.sql': 'SELECT 1;' } },
+        { metadata: { name: 'common-db-migrations' }, data: { 'V1.sql': 'SELECT 2;' } },
+      ] },
       deployments: scenario === 'missing-items' ? {} : { items: [deployment('svc', 'flyway-test')] },
       cronjobs: { items: [] },
     };
@@ -398,6 +401,8 @@ test('cluster CLI is read-only, scoped explicitly and rejects acquisition/parsin
       assertInventoryReport(report, 'cluster CLI');
       assert.equal(report.namespace, 'fixture-ns');
       assert.equal(report.context, 'kind-fixture');
+      assert.deepEqual(report.configMaps, ['common-db-migrations', 'flyway-test']);
+      assert.match(result.stdout, /SUCCESS - 1 migration ConfigMaps,/);
       assert.equal(calls.length, 4);
     } else assert.ok(result.stderr.trim(), 'failure must be visible to the operator');
   });
