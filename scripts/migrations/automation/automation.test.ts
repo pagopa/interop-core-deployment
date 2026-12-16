@@ -541,11 +541,15 @@ test('orchestrator forwards options without splitting paths and authorizes expli
   assert.ok(commands[3].args.includes('custom-ns') && commands[3].args.includes('fixture-context'));
 });
 
-test('orchestrator permits prune when the shared PostgreSQL source is the only Flyway ConfigMap', context => {
-  const data = orchestratorFixture(context);
-  put(data.root, 'commons/dev/configmaps/v1-db-migrations-configmap.yaml', 'kind: ConfigMap\nmetadata:\n  name: common-db-migrations\ndata:\n  V1.sql: SELECT 1;\n');
-  assert.equal(data.run(['generate', '-e', 'dev', '--apply', '--prune']).status, 0);
-  assert.ok(data.commands()[0].args.includes('--prune'));
+test('orchestrator permits prune when the shared PostgreSQL source is the only Flyway ConfigMap', async context => {
+  for (const sourceName of ['v1-db-migrations-configmap.yaml', 'flyway-v1-db-migrations-configmap.yaml']) {
+    await context.test(sourceName, child => {
+      const data = orchestratorFixture(child);
+      put(data.root, `commons/dev/configmaps/${sourceName}`, 'kind: ConfigMap\nmetadata:\n  name: common-db-migrations\ndata:\n  V1.sql: SELECT 1;\n');
+      assert.equal(data.run(['generate', '-e', 'dev', '--apply', '--prune']).status, 0);
+      assert.ok(data.commands()[0].args.includes('--prune'));
+    });
+  }
 });
 
 test('orchestrator propagates simple failures but collects every verify/validate result', async context => {
@@ -621,7 +625,7 @@ test('local porting lifecycle preserves shared SQL for service and CronJob and d
   symlinkSync(directory, join(root, 'scripts/migrations/automation'), 'dir');
   symlinkSync(join(directory, '../flyway'), join(root, 'scripts/migrations/flyway'), 'dir');
   source(root);
-  put(root, 'commons/dev/configmaps/v1-db-migrations-configmap.yaml', `kind: ConfigMap
+  put(root, 'commons/dev/configmaps/flyway-v1-db-migrations-configmap.yaml', `kind: ConfigMap
 metadata:
   name: common-db-migrations
 data:

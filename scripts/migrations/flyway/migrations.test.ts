@@ -170,45 +170,49 @@ test('verifiers ignore non-YAML files and subdirectories like the Helm values lo
   for (const script of [entrypoints.sha256, entrypoints.crc32]) assert.equal(run(script, data.root).status, 0);
 });
 
-test('common PostgreSQL migration source generates and migrates to its explicit domain mapping', context => {
-  const data = fixture();
-  context.after(() => rmSync(data.root, { recursive: true, force: true }));
-  const commonSource = join(data.configmaps, 'v1-db-migrations-configmap.yaml');
-  writeFileSync(commonSource, `kind: ConfigMap
+test('common PostgreSQL migration source generates and migrates to its explicit domain mapping', async context => {
+  for (const sourceName of ['v1-db-migrations-configmap.yaml', 'flyway-v1-db-migrations-configmap.yaml']) {
+    await context.test(sourceName, child => {
+      const data = fixture();
+      child.after(() => rmSync(data.root, { recursive: true, force: true }));
+      const commonSource = join(data.configmaps, sourceName);
+      writeFileSync(commonSource, `kind: ConfigMap
 metadata:
   name: common-db-migrations
 data:
   V1__Init.sql: |-
     CREATE TABLE test (id int);
 `);
-  const reports = join(data.root, 'reports');
-  assert.equal(run(entrypoints.generate, data.root, '--report-dir', reports).status, 0);
-  const syncMapping = JSON.parse(readFileSync(join(reports, 'generate-sync-mapping-dev.json'), 'utf8'));
-  assert.deepEqual(syncMapping.mappings.find((item: { legacy: { configMap: string } }) => item.legacy.configMap === 'common-db-migrations'), {
-    legacy: { file: 'commons/dev/configmaps/v1-db-migrations-configmap.yaml', configMap: 'common-db-migrations' },
-    refactor: { file: 'commons/dev/migrations/v1-scala-common-db-migrations.yaml', domain: 'v1-scala-common-db-migrations' },
-    versionedMigrations: ['V1__Init.sql'],
-  });
-  const generatedFile = join(data.migrations, 'v1-scala-common-db-migrations.yaml');
-  const generated = parseDocument(readFileSync(generatedFile, 'utf8'));
-  assert.ok(isMap(generated.getIn(['migrations', 'v1-scala-common-db-migrations'])));
-  assert.equal(run(entrypoints.crc32, data.root).status, 0);
-  assert.equal(run(entrypoints.sha256, data.root).status, 0);
+      const reports = join(data.root, 'reports');
+      assert.equal(run(entrypoints.generate, data.root, '--report-dir', reports).status, 0);
+      const syncMapping = JSON.parse(readFileSync(join(reports, 'generate-sync-mapping-dev.json'), 'utf8'));
+      assert.deepEqual(syncMapping.mappings.find((item: { legacy: { configMap: string } }) => item.legacy.configMap === 'common-db-migrations'), {
+        legacy: { file: `commons/dev/configmaps/${sourceName}`, configMap: 'common-db-migrations' },
+        refactor: { file: 'commons/dev/migrations/v1-scala-common-db-migrations.yaml', domain: 'v1-scala-common-db-migrations' },
+        versionedMigrations: ['V1__Init.sql'],
+      });
+      const generatedFile = join(data.migrations, 'v1-scala-common-db-migrations.yaml');
+      const generated = parseDocument(readFileSync(generatedFile, 'utf8'));
+      assert.ok(isMap(generated.getIn(['migrations', 'v1-scala-common-db-migrations'])));
+      assert.equal(run(entrypoints.crc32, data.root).status, 0);
+      assert.equal(run(entrypoints.sha256, data.root).status, 0);
 
-  const directory = join(data.root, 'microservices', 'authorization-management', 'dev');
-  mkdirSync(directory, { recursive: true });
-  const file = join(directory, 'values.yaml');
-  writeFileSync(file, `name: authorization-management
+      const directory = join(data.root, 'microservices', 'authorization-management', 'dev');
+      mkdirSync(directory, { recursive: true });
+      const file = join(directory, 'values.yaml');
+      writeFileSync(file, `name: authorization-management
 deployment:
   flywayInitContainer:
     migrationsConfigmap: 'common-db-migrations' # preserve comment
 `);
-  assert.equal(run(entrypoints.migrate, data.root, '--dry-run').status, 0);
-  assert.equal(run(entrypoints.migrate, data.root).status, 0);
-  assert.match(readFileSync(file, 'utf8'), /migrationDomain: 'v1-scala-common-db-migrations' # preserve comment/);
-  assert.doesNotMatch(readFileSync(file, 'utf8'), /migrationsConfigmap/);
-  assert.equal(run(entrypoints.crc32, data.root).status, 0);
-  assert.equal(run(entrypoints.sha256, data.root).status, 0);
+      assert.equal(run(entrypoints.migrate, data.root, '--dry-run').status, 0);
+      assert.equal(run(entrypoints.migrate, data.root).status, 0);
+      assert.match(readFileSync(file, 'utf8'), /migrationDomain: 'v1-scala-common-db-migrations' # preserve comment/);
+      assert.doesNotMatch(readFileSync(file, 'utf8'), /migrationsConfigmap/);
+      assert.equal(run(entrypoints.crc32, data.root).status, 0);
+      assert.equal(run(entrypoints.sha256, data.root).status, 0);
+    });
+  }
 });
 
 test('CLI modules export main and do not execute when imported', async () => {
@@ -362,6 +366,19 @@ test('generator rejects distinct source names that map to the same migration dom
   assert.equal(result.status, 1);
   const report = JSON.parse(readFileSync(join(reports, 'generate-dev.json'), 'utf8'));
   assert.ok(report.items.some((item: { status: string }) => item.status === 'DUPLICATE_MIGRATION_DOMAIN'));
+  assert.deepEqual(readdirSync(data.migrations), []);
+});
+
+test('generator rejects the old and renamed common migration manifests coexisting', context => {
+  const data = fixture();
+  context.after(() => rmSync(data.root, { recursive: true, force: true }));
+  const source = 'kind: ConfigMap\nmetadata:\n  name: common-db-migrations\ndata:\n  V1.sql: SELECT 1;\n';
+  writeFileSync(join(data.configmaps, 'v1-db-migrations-configmap.yaml'), source);
+  writeFileSync(join(data.configmaps, 'flyway-v1-db-migrations-configmap.yaml'), source);
+  const reports = join(data.root, 'reports');
+  assert.equal(run(entrypoints.generate, data.root, '--report-dir', reports).status, 1);
+  const report = JSON.parse(readFileSync(join(reports, 'generate-dev.json'), 'utf8'));
+  assert.ok(report.items.some((item: { status: string }) => item.status === 'DUPLICATE_CONFIGMAP'));
   assert.deepEqual(readdirSync(data.migrations), []);
 });
 
