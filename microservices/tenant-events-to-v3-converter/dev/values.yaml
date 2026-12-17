@@ -71,6 +71,8 @@ deployment:
     CONTACT_DATA_DB_HOST: "{{.Values.commons.contactDataDb.dbHostRw}}"
     CONTACT_DATA_DB_NAME: "{{.Values.commons.contactDataDb.dbName}}"
     CONTACT_DATA_DB_PORT: "{{.Values.commons.contactDataDb.dbPort}}"
+    CONTACT_DATA_DB_USE_SSL: "{{.Values.commons.contactDataDb.dbUseSsl}}"
+    CONTACT_DATA_DB_SCHEMA: "{{.Values.commons.contactDataDb.dbSchema}}"
     KAFKA_BROKERS: "{{.Values.commons.kafka.kafkaBrokers}}"
     TENANT_TOPIC: "{{.Values.commons.kafka.tenantTopic}}"
   envFromFieldRef:
