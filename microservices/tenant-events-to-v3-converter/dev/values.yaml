@@ -36,18 +36,22 @@ externalSecrets:
         remoteRef:
           key: rds/interop-platform-data-dev/users/dev_tenant_events_to_v3_converter_user
           property: username
+          version: uuid/terraform-V7NjXAEKEpWnkkmQyUv78dLxyX
       - secretKey: EVENTSTORE_DB_PASSWORD
         remoteRef:
           key: rds/interop-platform-data-dev/users/dev_tenant_events_to_v3_converter_user
           property: password
+          version: uuid/terraform-V7NjXAEKEpWnkkmQyUv78dLxyX
       - secretKey: CONTACT_DATA_DB_USERNAME
         remoteRef:
           key: rds/interop-platform-data-dev/users/dev_tenant_events_to_v3_converter_user
           property: username
+          version: uuid/terraform-V7NjXAEKEpWnkkmQyUv78dLxyX
       - secretKey: CONTACT_DATA_DB_PASSWORD
         remoteRef:
           key: rds/interop-platform-data-dev/users/dev_tenant_events_to_v3_converter_user
           property: password
+          version: uuid/terraform-V7NjXAEKEpWnkkmQyUv78dLxyX
 
 deployment:
   flywayInitContainer:

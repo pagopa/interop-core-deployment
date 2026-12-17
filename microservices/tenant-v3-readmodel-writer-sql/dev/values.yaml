@@ -32,12 +32,12 @@ externalSecrets:
         remoteRef:
           key: rds/interop-platform-data-dev/users/dev_tenant_v3_rmw_user
           property: username
-          version: uuid/<UUID>
+          version: uuid/terraform-hZ1LsgD7ArRUqrXN9ilG8XPfuK
       - secretKey: READMODEL_SQL_DB_PASSWORD
         remoteRef:
           key: rds/interop-platform-data-dev/users/dev_tenant_v3_rmw_user
           property: password
-          version: uuid/<UUID>
+          version: uuid/terraform-hZ1LsgD7ArRUqrXN9ilG8XPfuK
 
 deployment:
   flywayInitContainer:
