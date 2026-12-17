@@ -1,5 +1,5 @@
 migrations:
-  event-store-tenant-v3-migrations:
+  flyway-event-store-tenant-v3-migrations:
     V1__Init.sql: |-
       CREATE SCHEMA IF NOT EXISTS "${NAMESPACE}_tenant_v3";
 

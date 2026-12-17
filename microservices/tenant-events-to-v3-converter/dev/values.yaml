@@ -56,7 +56,7 @@ externalSecrets:
 deployment:
   flywayInitContainer:
     create: true
-    migrationDomain: "event-store-tenant-v3-migrations"
+    migrationDomain: "flyway-event-store-tenant-v3-migrations"
     env:
       FLYWAY_CREATE_SCHEMAS: "true"
       FLYWAY_PLACEHOLDER_REPLACEMENT: "true"
