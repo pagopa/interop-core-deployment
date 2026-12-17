@@ -22,10 +22,10 @@ cronjob:
   automountServiceAccountToken: false
   resources:
     requests:
-      cpu: 1
+      cpu: "1"
       memory: 4Gi
     limits:
-      cpu: 1
+      cpu: "1"
       memory: 4Gi
   envFromConfigmaps:
     READMODEL_DB_HOST: "common-read-model.READMODEL_DB_HOST"
