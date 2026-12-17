@@ -2,8 +2,9 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { basename, dirname, extname, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { sourceConfigMapForMigrationDomain } from '../flyway/common.js';
 import { flywayConfigMapName } from '../flyway/workloads.js';
-import { assertInventoryReport, IGNORED_MIGRATION_DOMAINS, readReport, writeCsv, type ConsumerEntry, type InventoryReport, type Severity } from './inventory-common.js';
+import { assertInventoryReport, readReport, writeCsv, type ConsumerEntry, type InventoryReport, type Severity } from './inventory-common.js';
 
 interface Options { repository: string; cluster: string; output: string; environment?: string; namespace?: string; context?: string; }
 function options(args: string[]): Options {
@@ -51,12 +52,15 @@ const unique = (values: Array<string | undefined>) => [...new Set(values.filter(
  * - one chart-named ConfigMap per workload that uses migrationDomain (see flywayConfigMapName).
  * Every expected ConfigMap must contain exactly the migrations of its domain.
  */
-function expectedConfigMaps(repository: InventoryReport): Map<string, { domain: string; users: ConsumerEntry[] }> {
-  const expected = new Map<string, { domain: string; users: ConsumerEntry[] }>();
-  for (const domain of repository.configMaps) expected.set(domain, { domain, users: [] });
+function expectedConfigMaps(repository: InventoryReport): Map<string, { sourceConfigMap: string; users: ConsumerEntry[] }> {
+  const expected = new Map<string, { sourceConfigMap: string; users: ConsumerEntry[] }>();
+  for (const sourceConfigMap of repository.configMaps) expected.set(sourceConfigMap, { sourceConfigMap, users: [] });
   for (const item of repository.consumers) {
     if (item.referenceType === 'legacy') expected.get(item.configMap)?.users.push(item);
-    if (item.referenceType === 'target') expected.set(flywayConfigMapName(item.workloadName, item.configMap), { domain: item.configMap, users: [item] });
+    if (item.referenceType === 'target') {
+      const sourceConfigMap = item.sourceConfigMap ?? sourceConfigMapForMigrationDomain(item.configMap) ?? item.configMap;
+      expected.set(flywayConfigMapName(item.workloadName, item.configMap), { sourceConfigMap, users: [item] });
+    }
   }
   return expected;
 }
@@ -92,9 +96,8 @@ export function compare(repository: InventoryReport, cluster: InventoryReport): 
   const expected = expectedConfigMaps(repository);
   const expectedKeys = new Set<string>();
   const clusterMap = new Map(cluster.migrations.map(item => [`${item.configMap}/${item.key}`, item]));
-  for (const [configMap, { domain, users }] of expected) {
-    if (IGNORED_MIGRATION_DOMAINS.has(domain)) continue;
-    for (const item of domainMigrations.get(domain) ?? []) {
+  for (const [configMap, { sourceConfigMap, users }] of expected) {
+    for (const item of domainMigrations.get(sourceConfigMap) ?? []) {
       const key = `${configMap}/${item.key}`;
       expectedKeys.add(key);
       const actual = clusterMap.get(key);
@@ -103,7 +106,7 @@ export function compare(repository: InventoryReport, cluster: InventoryReport): 
     }
   }
   for (const [key, item] of clusterMap) {
-    if (expectedKeys.has(key) || IGNORED_MIGRATION_DOMAINS.has(item.configMap)) continue;
+    if (expectedKeys.has(key)) continue;
     add('MIG_EXTRA_IN_CLUSTER', key, item.configMap, usersOf(cluster, item.configMap), { clusterSha256: item.sha256 });
   }
 
@@ -118,7 +121,7 @@ export function compare(repository: InventoryReport, cluster: InventoryReport): 
   const reported = new Set<string>();
   for (const item of cluster.consumers) {
     const key = pair(item, item.configMap);
-    if (expectedPairs.has(key) || reported.has(key) || IGNORED_MIGRATION_DOMAINS.has(item.configMap)) continue;
+    if (expectedPairs.has(key) || reported.has(key)) continue;
     reported.add(key);
     add('CONSUMER_EXTRA_IN_CLUSTER', key, item.configMap, [item]);
   }

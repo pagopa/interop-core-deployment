@@ -1,7 +1,7 @@
 import { existsSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { isMap, isScalar, type Document, type Pair, type ParsedNode, type YAMLMap } from 'yaml';
-import { fail, scalarText, yamlDocument } from './common.js';
+import { fail, migrationDomainForSourceConfigMap, scalarText, yamlDocument } from './common.js';
 
 export const LEGACY_KEY = 'migrationsConfigmap';
 export const TARGET_KEY = 'migrationDomain';
@@ -77,8 +77,9 @@ export function readFlywayReference(workload: WorkloadValuesFile): FlywayReferen
   const target = targetPair ? scalarText(targetPair.value) : undefined;
   if (legacyPair && !legacy) fail(`${file}: '${LEGACY_KEY}' must be a non-empty string.`);
   if (targetPair && !target) fail(`${file}: '${TARGET_KEY}' must be a non-empty string.`);
-  if (legacy && target && legacy !== target) fail(`${file}: ${LEGACY_KEY} '${legacy}' conflicts with ${TARGET_KEY} '${target}'.`);
-  return { ...base, state: 'REFERENCE', legacyPair, targetPair, legacy, target, domain: target ?? legacy };
+  const legacyDomain = legacy ? migrationDomainForSourceConfigMap(legacy) : undefined;
+  if (legacy && target && legacyDomain !== target) fail(`${file}: ${LEGACY_KEY} '${legacy}' conflicts with ${TARGET_KEY} '${target}'.`);
+  return { ...base, state: 'REFERENCE', legacyPair, targetPair, legacy, target, domain: target ?? legacyDomain };
 }
 
 /**

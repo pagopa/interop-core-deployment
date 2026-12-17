@@ -29,7 +29,7 @@ Options:
                      every phase writes JSON/CSV reports into <output-dir>/<phase>/
   --apply             Authorize a mutating generate or migrate phase
   --prune             generate only: remove commons/<env>/migrations files without a source
-                      ConfigMap; refused when commons/<env>/configmaps has no flyway*.yaml
+                      ConfigMap; refused when commons/<env>/configmaps has no Flyway sources
   --help, -h          Show this help
 
 The script is run manually by the migration operator.
@@ -118,11 +118,19 @@ case "$PHASE" in
     prune_args=()
     if [[ "$PRUNE" == true ]]; then
       # Without any source ConfigMap every generated file would be "orphan": never prune in that state
-      # (e.g. after the legacy flyway*.yaml cleanup).
-      shopt -s nullglob nocaseglob
-      sources=("$ROOT/commons/$ENVIRONMENT/configmaps"/flyway*.yaml "$ROOT/commons/$ENVIRONMENT/configmaps"/flyway*.yml)
-      shopt -u nullglob nocaseglob
-      [[ ${#sources[@]} -gt 0 ]] || { echo "Refusing --prune: no flyway*.yaml ConfigMap in commons/$ENVIRONMENT/configmaps; it would delete every file in commons/$ENVIRONMENT/migrations." >&2; exit 2; }
+      # (e.g. after the legacy source ConfigMap cleanup).
+      source_dir="$ROOT/commons/$ENVIRONMENT/configmaps"
+      sources=()
+      for source in "$source_dir"/*; do
+        [[ -f "$source" ]] || continue
+        filename="$(basename "$source" | tr '[:upper:]' '[:lower:]')"
+        case "$filename" in
+          flyway*.yaml|flyway*.yml|v1-db-migrations-configmap.yaml|v1-db-migrations-configmap.yml)
+            sources+=("$source")
+            ;;
+        esac
+      done
+      [[ ${#sources[@]} -gt 0 ]] || { echo "Refusing --prune: no Flyway source ConfigMap in commons/$ENVIRONMENT/configmaps; it would delete every file in commons/$ENVIRONMENT/migrations." >&2; exit 2; }
       prune_args=(--prune)
     fi
     (cd "$FLYWAY" && npm run generate -- --root "$ROOT" --environment "$ENVIRONMENT" --report-dir "$OUTPUT_DIR/generate" ${prune_args[@]+"${prune_args[@]}"})

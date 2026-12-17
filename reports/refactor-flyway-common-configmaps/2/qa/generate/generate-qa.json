@@ -1,0 +1,246 @@
+{
+  "schemaVersion": 1,
+  "phase": "generate",
+  "environment": "qa",
+  "root": "/Users/michele.dellipaoli/Desktop/workspace/interop/interop-core-deployment",
+  "generatedAt": "2026-12-17T08:42:06.932Z",
+  "parameters": {
+    "prune": false
+  },
+  "success": true,
+  "summary": {
+    "total": 21,
+    "bySeverity": {
+      "critical": 0,
+      "warning": 0,
+      "info": 0,
+      "ok": 21
+    },
+    "byStatus": {
+      "CREATED": 1,
+      "UNCHANGED": 20
+    }
+  },
+  "statusDefinitions": {
+    "CREATED": {
+      "severity": "ok",
+      "description": "Migration values file did not exist and has been created from the ConfigMap."
+    },
+    "UNCHANGED": {
+      "severity": "ok",
+      "description": "Migration values file already matched the ConfigMap; rewritten with identical content."
+    }
+  },
+  "items": [
+    {
+      "status": "UNCHANGED",
+      "configMap": "flyway-contact-data",
+      "keys": 1,
+      "sourceFile": "commons/qa/configmaps/flyway-contact-data-configmap.yaml",
+      "targetFile": "commons/qa/migrations/flyway-contact-data.yaml",
+      "detail": "1 migration key(s) from commons/qa/configmaps/flyway-contact-data-configmap.yaml; commons/qa/migrations/flyway-contact-data.yaml already up to date.",
+      "severity": "ok",
+      "description": "Migration values file already matched the ConfigMap; rewritten with identical content."
+    },
+    {
+      "status": "UNCHANGED",
+      "configMap": "flyway-digest-tracking",
+      "keys": 1,
+      "sourceFile": "commons/qa/configmaps/flyway-digest-tracking-configmap.yaml",
+      "targetFile": "commons/qa/migrations/flyway-digest-tracking.yaml",
+      "detail": "1 migration key(s) from commons/qa/configmaps/flyway-digest-tracking-configmap.yaml; commons/qa/migrations/flyway-digest-tracking.yaml already up to date.",
+      "severity": "ok",
+      "description": "Migration values file already matched the ConfigMap; rewritten with identical content."
+    },
+    {
+      "status": "UNCHANGED",
+      "configMap": "event-store-migrations",
+      "keys": 1,
+      "sourceFile": "commons/qa/configmaps/flyway-event-store-migrations-configmap.yaml",
+      "targetFile": "commons/qa/migrations/event-store-migrations.yaml",
+      "detail": "1 migration key(s) from commons/qa/configmaps/flyway-event-store-migrations-configmap.yaml; commons/qa/migrations/event-store-migrations.yaml already up to date.",
+      "severity": "ok",
+      "description": "Migration values file already matched the ConfigMap; rewritten with identical content."
+    },
+    {
+      "status": "UNCHANGED",
+      "configMap": "flyway-in-app-notification",
+      "keys": 4,
+      "sourceFile": "commons/qa/configmaps/flyway-in-app-notification-db-migrations-configmap.yaml",
+      "targetFile": "commons/qa/migrations/flyway-in-app-notification.yaml",
+      "detail": "4 migration key(s) from commons/qa/configmaps/flyway-in-app-notification-db-migrations-configmap.yaml; commons/qa/migrations/flyway-in-app-notification.yaml already up to date.",
+      "severity": "ok",
+      "description": "Migration values file already matched the ConfigMap; rewritten with identical content."
+    },
+    {
+      "status": "UNCHANGED",
+      "configMap": "flyway-m2m-events",
+      "keys": 3,
+      "sourceFile": "commons/qa/configmaps/flyway-m2m-events-configmap.yaml",
+      "targetFile": "commons/qa/migrations/flyway-m2m-events.yaml",
+      "detail": "3 migration key(s) from commons/qa/configmaps/flyway-m2m-events-configmap.yaml; commons/qa/migrations/flyway-m2m-events.yaml already up to date.",
+      "severity": "ok",
+      "description": "Migration values file already matched the ConfigMap; rewritten with identical content."
+    },
+    {
+      "status": "UNCHANGED",
+      "configMap": "flyway-read-model-agreement",
+      "keys": 10,
+      "sourceFile": "commons/qa/configmaps/flyway-readmodel-agreement-configmap.yaml",
+      "targetFile": "commons/qa/migrations/flyway-read-model-agreement.yaml",
+      "detail": "10 migration key(s) from commons/qa/configmaps/flyway-readmodel-agreement-configmap.yaml; commons/qa/migrations/flyway-read-model-agreement.yaml already up to date.",
+      "severity": "ok",
+      "description": "Migration values file already matched the ConfigMap; rewritten with identical content."
+    },
+    {
+      "status": "UNCHANGED",
+      "configMap": "flyway-read-model-attribute-registry",
+      "keys": 11,
+      "sourceFile": "commons/qa/configmaps/flyway-readmodel-attribute-registry-configmap.yaml",
+      "targetFile": "commons/qa/migrations/flyway-read-model-attribute-registry.yaml",
+      "detail": "11 migration key(s) from commons/qa/configmaps/flyway-readmodel-attribute-registry-configmap.yaml; commons/qa/migrations/flyway-read-model-attribute-registry.yaml already up to date.",
+      "severity": "ok",
+      "description": "Migration values file already matched the ConfigMap; rewritten with identical content."
+    },
+    {
+      "status": "UNCHANGED",
+      "configMap": "flyway-read-model-catalog",
+      "keys": 28,
+      "sourceFile": "commons/qa/configmaps/flyway-readmodel-catalog-configmap.yaml",
+      "targetFile": "commons/qa/migrations/flyway-read-model-catalog.yaml",
+      "detail": "28 migration key(s) from commons/qa/configmaps/flyway-readmodel-catalog-configmap.yaml; commons/qa/migrations/flyway-read-model-catalog.yaml already up to date.",
+      "severity": "ok",
+      "description": "Migration values file already matched the ConfigMap; rewritten with identical content."
+    },
+    {
+      "status": "UNCHANGED",
+      "configMap": "flyway-read-model-client",
+      "keys": 4,
+      "sourceFile": "commons/qa/configmaps/flyway-readmodel-client-configmap.yaml",
+      "targetFile": "commons/qa/migrations/flyway-read-model-client.yaml",
+      "detail": "4 migration key(s) from commons/qa/configmaps/flyway-readmodel-client-configmap.yaml; commons/qa/migrations/flyway-read-model-client.yaml already up to date.",
+      "severity": "ok",
+      "description": "Migration values file already matched the ConfigMap; rewritten with identical content."
+    },
+    {
+      "status": "UNCHANGED",
+      "configMap": "flyway-read-model-delegation",
+      "keys": 9,
+      "sourceFile": "commons/qa/configmaps/flyway-readmodel-delegation-configmap.yaml",
+      "targetFile": "commons/qa/migrations/flyway-read-model-delegation.yaml",
+      "detail": "9 migration key(s) from commons/qa/configmaps/flyway-readmodel-delegation-configmap.yaml; commons/qa/migrations/flyway-read-model-delegation.yaml already up to date.",
+      "severity": "ok",
+      "description": "Migration values file already matched the ConfigMap; rewritten with identical content."
+    },
+    {
+      "status": "UNCHANGED",
+      "configMap": "flyway-read-model-eservice-template",
+      "keys": 13,
+      "sourceFile": "commons/qa/configmaps/flyway-readmodel-eservice-template-configmap.yaml",
+      "targetFile": "commons/qa/migrations/flyway-read-model-eservice-template.yaml",
+      "detail": "13 migration key(s) from commons/qa/configmaps/flyway-readmodel-eservice-template-configmap.yaml; commons/qa/migrations/flyway-read-model-eservice-template.yaml already up to date.",
+      "severity": "ok",
+      "description": "Migration values file already matched the ConfigMap; rewritten with identical content."
+    },
+    {
+      "status": "UNCHANGED",
+      "configMap": "flyway-read-model-key",
+      "keys": 3,
+      "sourceFile": "commons/qa/configmaps/flyway-readmodel-key-configmap.yaml",
+      "targetFile": "commons/qa/migrations/flyway-read-model-key.yaml",
+      "detail": "3 migration key(s) from commons/qa/configmaps/flyway-readmodel-key-configmap.yaml; commons/qa/migrations/flyway-read-model-key.yaml already up to date.",
+      "severity": "ok",
+      "description": "Migration values file already matched the ConfigMap; rewritten with identical content."
+    },
+    {
+      "status": "UNCHANGED",
+      "configMap": "flyway-read-model-notification-config",
+      "keys": 5,
+      "sourceFile": "commons/qa/configmaps/flyway-readmodel-notification-config-configmap.yaml",
+      "targetFile": "commons/qa/migrations/flyway-read-model-notification-config.yaml",
+      "detail": "5 migration key(s) from commons/qa/configmaps/flyway-readmodel-notification-config-configmap.yaml; commons/qa/migrations/flyway-read-model-notification-config.yaml already up to date.",
+      "severity": "ok",
+      "description": "Migration values file already matched the ConfigMap; rewritten with identical content."
+    },
+    {
+      "status": "UNCHANGED",
+      "configMap": "flyway-read-model-producer-key",
+      "keys": 3,
+      "sourceFile": "commons/qa/configmaps/flyway-readmodel-producer-key-configmap.yaml",
+      "targetFile": "commons/qa/migrations/flyway-read-model-producer-key.yaml",
+      "detail": "3 migration key(s) from commons/qa/configmaps/flyway-readmodel-producer-key-configmap.yaml; commons/qa/migrations/flyway-read-model-producer-key.yaml already up to date.",
+      "severity": "ok",
+      "description": "Migration values file already matched the ConfigMap; rewritten with identical content."
+    },
+    {
+      "status": "UNCHANGED",
+      "configMap": "flyway-read-model-producer-keychain",
+      "keys": 4,
+      "sourceFile": "commons/qa/configmaps/flyway-readmodel-producer-keychain-configmap.yaml",
+      "targetFile": "commons/qa/migrations/flyway-read-model-producer-keychain.yaml",
+      "detail": "4 migration key(s) from commons/qa/configmaps/flyway-readmodel-producer-keychain-configmap.yaml; commons/qa/migrations/flyway-read-model-producer-keychain.yaml already up to date.",
+      "severity": "ok",
+      "description": "Migration values file already matched the ConfigMap; rewritten with identical content."
+    },
+    {
+      "status": "UNCHANGED",
+      "configMap": "flyway-read-model-purpose",
+      "keys": 20,
+      "sourceFile": "commons/qa/configmaps/flyway-readmodel-purpose-configmap.yaml",
+      "targetFile": "commons/qa/migrations/flyway-read-model-purpose.yaml",
+      "detail": "20 migration key(s) from commons/qa/configmaps/flyway-readmodel-purpose-configmap.yaml; commons/qa/migrations/flyway-read-model-purpose.yaml already up to date.",
+      "severity": "ok",
+      "description": "Migration values file already matched the ConfigMap; rewritten with identical content."
+    },
+    {
+      "status": "UNCHANGED",
+      "configMap": "flyway-read-model-purpose-template",
+      "keys": 7,
+      "sourceFile": "commons/qa/configmaps/flyway-readmodel-purpose-template-configmap.yaml",
+      "targetFile": "commons/qa/migrations/flyway-read-model-purpose-template.yaml",
+      "detail": "7 migration key(s) from commons/qa/configmaps/flyway-readmodel-purpose-template-configmap.yaml; commons/qa/migrations/flyway-read-model-purpose-template.yaml already up to date.",
+      "severity": "ok",
+      "description": "Migration values file already matched the ConfigMap; rewritten with identical content."
+    },
+    {
+      "status": "UNCHANGED",
+      "configMap": "flyway-read-model-tenant",
+      "keys": 16,
+      "sourceFile": "commons/qa/configmaps/flyway-readmodel-tenant-configmap.yaml",
+      "targetFile": "commons/qa/migrations/flyway-read-model-tenant.yaml",
+      "detail": "16 migration key(s) from commons/qa/configmaps/flyway-readmodel-tenant-configmap.yaml; commons/qa/migrations/flyway-read-model-tenant.yaml already up to date.",
+      "severity": "ok",
+      "description": "Migration values file already matched the ConfigMap; rewritten with identical content."
+    },
+    {
+      "status": "UNCHANGED",
+      "configMap": "flyway-scheduled-notification",
+      "keys": 2,
+      "sourceFile": "commons/qa/configmaps/flyway-scheduled-notification-db-migrations-configmap.yaml",
+      "targetFile": "commons/qa/migrations/flyway-scheduled-notification.yaml",
+      "detail": "2 migration key(s) from commons/qa/configmaps/flyway-scheduled-notification-db-migrations-configmap.yaml; commons/qa/migrations/flyway-scheduled-notification.yaml already up to date.",
+      "severity": "ok",
+      "description": "Migration values file already matched the ConfigMap; rewritten with identical content."
+    },
+    {
+      "status": "UNCHANGED",
+      "configMap": "flyway-tenant-kind-history",
+      "keys": 1,
+      "sourceFile": "commons/qa/configmaps/flyway-tenant-kind-history-configmap.yaml",
+      "targetFile": "commons/qa/migrations/flyway-tenant-kind-history.yaml",
+      "detail": "1 migration key(s) from commons/qa/configmaps/flyway-tenant-kind-history-configmap.yaml; commons/qa/migrations/flyway-tenant-kind-history.yaml already up to date.",
+      "severity": "ok",
+      "description": "Migration values file already matched the ConfigMap; rewritten with identical content."
+    },
+    {
+      "status": "CREATED",
+      "configMap": "common-db-migrations",
+      "keys": 1,
+      "sourceFile": "commons/qa/configmaps/flyway-v1-db-migrations-configmap.yaml",
+      "targetFile": "commons/qa/migrations/v1-scala-common-db-migrations.yaml",
+      "detail": "1 migration key(s) from commons/qa/configmaps/flyway-v1-db-migrations-configmap.yaml; commons/qa/migrations/v1-scala-common-db-migrations.yaml created.",
+      "severity": "ok",
+      "description": "Migration values file did not exist and has been created from the ConfigMap."
+    }
+  ]
+}

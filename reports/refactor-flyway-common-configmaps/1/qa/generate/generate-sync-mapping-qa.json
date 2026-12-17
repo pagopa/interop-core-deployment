@@ -1,0 +1,391 @@
+{
+  "schemaVersion": 1,
+  "mappings": [
+    {
+      "legacy": {
+        "file": "commons/qa/configmaps/flyway-contact-data-configmap.yaml",
+        "configMap": "flyway-contact-data"
+      },
+      "refactor": {
+        "file": "commons/qa/migrations/flyway-contact-data.yaml",
+        "domain": "flyway-contact-data"
+      },
+      "versionedMigrations": [
+        "V1__Init.sql"
+      ]
+    },
+    {
+      "legacy": {
+        "file": "commons/qa/configmaps/flyway-digest-tracking-configmap.yaml",
+        "configMap": "flyway-digest-tracking"
+      },
+      "refactor": {
+        "file": "commons/qa/migrations/flyway-digest-tracking.yaml",
+        "domain": "flyway-digest-tracking"
+      },
+      "versionedMigrations": [
+        "V1__Init.sql"
+      ]
+    },
+    {
+      "legacy": {
+        "file": "commons/qa/configmaps/flyway-event-store-migrations-configmap.yaml",
+        "configMap": "event-store-migrations"
+      },
+      "refactor": {
+        "file": "commons/qa/migrations/event-store-migrations.yaml",
+        "domain": "event-store-migrations"
+      },
+      "versionedMigrations": [
+        "V1__Init.sql"
+      ]
+    },
+    {
+      "legacy": {
+        "file": "commons/qa/configmaps/flyway-in-app-notification-db-migrations-configmap.yaml",
+        "configMap": "flyway-in-app-notification"
+      },
+      "refactor": {
+        "file": "commons/qa/migrations/flyway-in-app-notification.yaml",
+        "domain": "flyway-in-app-notification"
+      },
+      "versionedMigrations": [
+        "V1.1__EntityId_Varchar.sql",
+        "V1.2__Add_Grant_Cleaner_User.sql",
+        "V1.3__Add_Select_Grant_Cleaner_User.sql",
+        "V1__Init.sql"
+      ]
+    },
+    {
+      "legacy": {
+        "file": "commons/qa/configmaps/flyway-m2m-events-configmap.yaml",
+        "configMap": "flyway-m2m-events"
+      },
+      "refactor": {
+        "file": "commons/qa/migrations/flyway-m2m-events.yaml",
+        "domain": "flyway-m2m-events"
+      },
+      "versionedMigrations": [
+        "V1.1__Grant_Delete_Access_M2M_Event_Cleaner.sql",
+        "V1.2__Add_Tables_Purpose_Template.sql",
+        "V1__Init.sql"
+      ]
+    },
+    {
+      "legacy": {
+        "file": "commons/qa/configmaps/flyway-readmodel-agreement-configmap.yaml",
+        "configMap": "flyway-read-model-agreement"
+      },
+      "refactor": {
+        "file": "commons/qa/migrations/flyway-read-model-agreement.yaml",
+        "domain": "flyway-read-model-agreement"
+      },
+      "versionedMigrations": [
+        "V1.1__Grant_Access_Jobs_Consumers_Agreement.sql",
+        "V1.2__Grant_Access_PurposeTemplateProcess_Agreement.sql",
+        "V1.3__Add_Archiviazione_Documentale_signed_contract_table.sql",
+        "V1.4__Grant_Access_DocumentsGenerator_Agreement.sql",
+        "V1.5__Grant_Access_NotificationDispatchers_Agreement.sql",
+        "V1.6__Grant_Access_EmailDigestDispatcher_Agreement.sql",
+        "V1.7__Grant_Access_AsyncTokenGenerationRMChecker_Agreement.sql",
+        "V1.8.1__Fix_Grant_Access_ScheduledNotificationDispatchers_Agreement.sql",
+        "V1.8__Grant_Access_ScheduledNotificationDispatchers_Agreement.sql",
+        "V1__Init_Agreement.sql"
+      ]
+    },
+    {
+      "legacy": {
+        "file": "commons/qa/configmaps/flyway-readmodel-attribute-registry-configmap.yaml",
+        "configMap": "flyway-read-model-attribute-registry"
+      },
+      "refactor": {
+        "file": "commons/qa/migrations/flyway-read-model-attribute-registry.yaml",
+        "domain": "flyway-read-model-attribute-registry"
+      },
+      "versionedMigrations": [
+        "V1.10__Add_Subunit_Propagation_Enabled_Attribute.sql",
+        "V1.1__Grant_Access_Jobs_Consumers_Attribute.sql",
+        "V1.2__Grant_Access_PurposeTemplateProcess_Attribute.sql",
+        "V1.3__Grant_Access_DocumentsGenerator_Attribute.sql",
+        "V1.4__Grant_Access_NotificationDispatchers_Attribute.sql",
+        "V1.5__Grant_Access_EmailDigestDispatcher_Attribute.sql",
+        "V1.6__Grant_Access_JobPrivateCertifiedAttributesImporter_Attribute.sql",
+        "V1.7__Grant_Access_ScheduledNotificationDispatchers_Attribute.sql",
+        "V1.8__Grant_Access_JobIstatCertifiedDiscreteAttributesImporter_Attribute.sql",
+        "V1.9__Grant_Read_Attribute_Schema_to_Purpose_Process_User_for_Producer_Dashboard.sql",
+        "V1__Init_Attribute.sql"
+      ]
+    },
+    {
+      "legacy": {
+        "file": "commons/qa/configmaps/flyway-readmodel-catalog-configmap.yaml",
+        "configMap": "flyway-read-model-catalog"
+      },
+      "refactor": {
+        "file": "commons/qa/migrations/flyway-read-model-catalog.yaml",
+        "domain": "flyway-read-model-catalog"
+      },
+      "versionedMigrations": [
+        "V1.10__Add_Column_AsyncExchange_EService.sql",
+        "V1.11__Alter_Eservice_Descriptor_Interface_Add_Kind.sql",
+        "V1.12__Create_Eservice_Descriptor_Async_Exchange_Properties.sql",
+        "V1.13__Grant_Access_Async_Exchange_Catalog.sql",
+        "V1.14__Add_Column_TenantKind_RiskAnalysis_Catalog.sql",
+        "V1.15__Grant_Access_RiskAnalysisProcessingJob_Catalog.sql",
+        "V1.16__Add_Manual_Archiving_Column_and_Table.sql",
+        "V1.17__Grant_Access_EserviceDescriptorsScheduledArchiver_Catalog.sql",
+        "V1.18__Grant_Access_ScheduledNotificationDispatchers_Catalog.sql",
+        "V1.19__Add_Columns_AttributiCertificatiDiscreti_Catalog.sql",
+        "V1.1__Grant_Access_Jobs_Consumers_Catalog.sql",
+        "V1.20.1__Drop_Columns_ServerUrlsDescriptions_Catalog.sql",
+        "V1.20.2__Add_Columns_ServerUrlsDescriptions_Catalog.sql",
+        "V1.20.3__Add_Columns_ServerUrlsDescriptions_Nullable_Catalog.sql",
+        "V1.20.4__Add_Columns_ServerUrlsDescriptions_Nullable_Catalog.sql",
+        "V1.20__Add_Columns_ServerUrlsDescriptions_Catalog.sql",
+        "V1.21__Add_Grace_Period_Column_Catalog.sql",
+        "V1.22__Create_Eservice_Descriptor_Archiving_Request_Table_Catalog.sql",
+        "V1.23__Add_Search_Vector_Keyword_Search_Catalog.sql",
+        "V1.2__Add_Column_PersonalData_EService.sql",
+        "V1.3__Grant_Access_PurposeTemplateProcess_Catalog.sql",
+        "V1.4__Grant_Access_M2M_Event_Dispatcher_Catalog.sql",
+        "V1.5__Grant_Access_DocumentsGenerator_Catalog.sql",
+        "V1.6__Grant_Access_NotificationDispatchers_Catalog.sql",
+        "V1.7__Grant_Access_EmailDigestDispatcher_Catalog.sql",
+        "V1.8__Add_Column_InstanceLabel_EService.sql",
+        "V1.9__Add_Column_daily_calls_per_consumer_Eservice_descriptor_attribute.sql",
+        "V1__Init_Catalog.sql"
+      ]
+    },
+    {
+      "legacy": {
+        "file": "commons/qa/configmaps/flyway-readmodel-client-configmap.yaml",
+        "configMap": "flyway-read-model-client"
+      },
+      "refactor": {
+        "file": "commons/qa/migrations/flyway-read-model-client.yaml",
+        "domain": "flyway-read-model-client"
+      },
+      "versionedMigrations": [
+        "V1.1__Grant_Access_Jobs_Consumers_Client.sql",
+        "V1.2__Grant_Access_Purpose_Process_User_Client.sql",
+        "V1.3__Grant_Access_AsyncTokenGenerationRMChecker_Client.sql",
+        "V1__Init_Client.sql"
+      ]
+    },
+    {
+      "legacy": {
+        "file": "commons/qa/configmaps/flyway-readmodel-delegation-configmap.yaml",
+        "configMap": "flyway-read-model-delegation"
+      },
+      "refactor": {
+        "file": "commons/qa/migrations/flyway-read-model-delegation.yaml",
+        "domain": "flyway-read-model-delegation"
+      },
+      "versionedMigrations": [
+        "V1.1__Grant_Access_Job_Datalake-Export_Schema_Delegation.sql",
+        "V1.2__Grant_Access_PurposeTemplateProcess_Delegation.sql",
+        "V1.3__Add_Archiviazione_Documentale_signed_contract_table.sql",
+        "V1.4__Grant_Access_M2M_Event_Dispatcher_Delegation.sql",
+        "V1.5__Grant_Access_DocumentsGenerator_Delegation.sql",
+        "V1.6__Grant_Access_NotificationDispatchers_Delegation.sql",
+        "V1.7__Grant_Access_EmailDigestDispatcher_Delegation.sql",
+        "V1.8__Grant_Access_ScheduledNotificationDispatchers_Delegation.sql",
+        "V1__Init_Delegation.sql"
+      ]
+    },
+    {
+      "legacy": {
+        "file": "commons/qa/configmaps/flyway-readmodel-eservice-template-configmap.yaml",
+        "configMap": "flyway-read-model-eservice-template"
+      },
+      "refactor": {
+        "file": "commons/qa/migrations/flyway-read-model-eservice-template.yaml",
+        "domain": "flyway-read-model-eservice-template"
+      },
+      "versionedMigrations": [
+        "V1.10__Grant_Access_RiskAnalysisProcessingJob_Template.sql",
+        "V1.11__Add_Columns_AttributiCertificatiDiscreti_EServiceTemplate.sql",
+        "V1.12__Add_Search_Vector_Keyword_Search_EServiceTemplate.sql",
+        "V1.1__Grant_Access_Jobs_Consumers_Template.sql",
+        "V1.2__Add_Column_TenantId_RiskAnalysis_Template.sql",
+        "V1.3__Grant_Access_Job_Datalake-Export_Schema_Template.sql",
+        "V1.4__Add_Column_PersonalData_EServiceTemplate.sql",
+        "V1.5__Grant_Access_EmailDigestDispatcher_EServiceTemplate.sql",
+        "V1.6__Add_Column_AsyncExchange_EServiceTemplate.sql",
+        "V1.7__Alter_Eservice_Template_Version_Interface_Add_Kind.sql",
+        "V1.8__Create_Eservice_Template_Version_Async_Exchange_Properties.sql",
+        "V1.9__Grant_Access_Async_Exchange_EServiceTemplate.sql",
+        "V1__Init_EserviceTemplate.sql"
+      ]
+    },
+    {
+      "legacy": {
+        "file": "commons/qa/configmaps/flyway-readmodel-key-configmap.yaml",
+        "configMap": "flyway-read-model-key"
+      },
+      "refactor": {
+        "file": "commons/qa/migrations/flyway-read-model-key.yaml",
+        "domain": "flyway-read-model-key"
+      },
+      "versionedMigrations": [
+        "V1.1__Grant_Access_Jobs_Consumers_ClientJWKKey.sql",
+        "V1.2__Grant_Access_AuthorizationProcessUser_ClientJWKKey.sql",
+        "V1__Init_ClientJWKKey.sql"
+      ]
+    },
+    {
+      "legacy": {
+        "file": "commons/qa/configmaps/flyway-readmodel-notification-config-configmap.yaml",
+        "configMap": "flyway-read-model-notification-config"
+      },
+      "refactor": {
+        "file": "commons/qa/migrations/flyway-read-model-notification-config.yaml",
+        "domain": "flyway-read-model-notification-config"
+      },
+      "versionedMigrations": [
+        "V1.1__Grant_Access_NotificationDispatchers_NotificationConfig.sql",
+        "V1.2__Update_Email_Notification_Preference.sql",
+        "V1.3__Grant_Access_EmailDigestDispatcher_NotificationConfig.sql",
+        "V1.4__Grant_Access_ScheduledNotificationDispatchers_NotificationConfig.sql",
+        "V1__Init_NotificationConfig.sql"
+      ]
+    },
+    {
+      "legacy": {
+        "file": "commons/qa/configmaps/flyway-readmodel-producer-key-configmap.yaml",
+        "configMap": "flyway-read-model-producer-key"
+      },
+      "refactor": {
+        "file": "commons/qa/migrations/flyway-read-model-producer-key.yaml",
+        "domain": "flyway-read-model-producer-key"
+      },
+      "versionedMigrations": [
+        "V1.1__Grant_Access_Jobs_Consumers_ProducerJWKKey.sql",
+        "V1.2__Grant_Access_AuthorizationProcessUser_ProducerJWKKey.sql",
+        "V1__Init_ProducerJWKKey.sql"
+      ]
+    },
+    {
+      "legacy": {
+        "file": "commons/qa/configmaps/flyway-readmodel-producer-keychain-configmap.yaml",
+        "configMap": "flyway-read-model-producer-keychain"
+      },
+      "refactor": {
+        "file": "commons/qa/migrations/flyway-read-model-producer-keychain.yaml",
+        "domain": "flyway-read-model-producer-keychain"
+      },
+      "versionedMigrations": [
+        "V1.1__Grant_Access_AsyncTokenGenerationRMChecker_ProducerKeychain.sql",
+        "V1.2__Grant_Access_NotificationDispatchers_ProducerKeychain.sql",
+        "V1.3__Grant_Access_ScheduledNotificationDispatchers_ProducerKeychain.sql",
+        "V1__Init_ProducerKeychain.sql"
+      ]
+    },
+    {
+      "legacy": {
+        "file": "commons/qa/configmaps/flyway-readmodel-purpose-configmap.yaml",
+        "configMap": "flyway-read-model-purpose"
+      },
+      "refactor": {
+        "file": "commons/qa/migrations/flyway-read-model-purpose.yaml",
+        "domain": "flyway-read-model-purpose"
+      },
+      "versionedMigrations": [
+        "V1.10__Grant_Access_EmailDigestDispatcher_Purpose.sql",
+        "V1.11__Grant_Access_AsyncTokenGenerationRMChecker_Purpose.sql",
+        "V1.12__Add_Column_TenantKind_RiskAnalysisForm_Purpose.sql",
+        "V1.13__Grant_Access_RiskAnalysisProcessingJob_Purpose.sql",
+        "V1.14__Grant_Access_ScheduledNotificationDispatchers_Purpose.sql",
+        "V1.15__Add_reviewer_workflow_Purpose.sql",
+        "V1.16__Grant_Access_risk_analysis_reviewer.sql",
+        "V1.17__Add_WaitingForApprovalReason_PurposeVersion.sql",
+        "V1.18__Update_reviewer_workflow.sql",
+        "V1.19__Grant_Read_Purpose_Schema_to_Catalog_Process_User_for_Producer_Dashboard.sql",
+        "V1.1__Grant_Access_Jobs_Consumers_Purpose.sql",
+        "V1.2__Update_NotNull_Column_RiskAnalysisAnswer_Purpose.sql",
+        "V1.3__Add_Column_PurposeTemplateId_Purpose.sql",
+        "V1.4__Create_Table_PurposeVersionStamp.sql",
+        "V1.5__Allow_AuthorizationProcess_To_Read_PurposeVersionStamp.sql",
+        "V1.6__Allow_Jobs_To_Read_PurposeVersionStamp.sql",
+        "V1.7__Allow_DelegationItemsArchiver_To_Read_PurposeVersionStamp.sql",
+        "V1.8__Add_Archiviazione_Documentale_signed_document_table.sql",
+        "V1.9__Grant_Access_NotificationDispatchers_Purpose.sql",
+        "V1__Init_Purpose.sql"
+      ]
+    },
+    {
+      "legacy": {
+        "file": "commons/qa/configmaps/flyway-readmodel-purpose-template-configmap.yaml",
+        "configMap": "flyway-read-model-purpose-template"
+      },
+      "refactor": {
+        "file": "commons/qa/migrations/flyway-read-model-purpose-template.yaml",
+        "domain": "flyway-read-model-purpose-template"
+      },
+      "versionedMigrations": [
+        "V1.1__Grant_Access_PurposeProcess_Purpose_Template.sql",
+        "V1.2__Add_Tables_DocumentArchiving_Purpose_Template.sql",
+        "V1.3__Add_Table_EServiceTemplateVersionPurposeTemplate.sql",
+        "V1.4__Grant_Catalog_Process_Read_Access.sql",
+        "V1.5__Grant_Catalog_Process_EService_Template_Link_Read_Access.sql",
+        "V1.6__Grant_Access_JobDatalakeExport_PurposeTemplate.sql",
+        "V1__Init_PurposeTemplate.sql"
+      ]
+    },
+    {
+      "legacy": {
+        "file": "commons/qa/configmaps/flyway-readmodel-tenant-configmap.yaml",
+        "configMap": "flyway-read-model-tenant"
+      },
+      "refactor": {
+        "file": "commons/qa/migrations/flyway-read-model-tenant.yaml",
+        "domain": "flyway-read-model-tenant"
+      },
+      "versionedMigrations": [
+        "V1.10__Add_SelfcareInstitutionType_Tenant.sql",
+        "V1.11__AddTables_AttributiCertificatiDiscreti_Tenant.sql",
+        "V1.12__Grant_Access_ScheduledNotificationDispatchers_Tenant.sql",
+        "V1.13__Add_Search_Vector_Keyword_Search_Tenant.sql",
+        "V1.14__Add_ContactId_Tenant.sql",
+        "V1.15__Add_Tenant_Hierarchy.sql",
+        "V1.1__Grant_Access_Jobs_Consumers_Tenant.sql",
+        "V1.2__Grant_Access_PurposeTemplateProcess_Tenant.sql",
+        "V1.3__Grant_Access_DocumentsGenerator_Tenant.sql",
+        "V1.4__Grant_Access_NotificationDispatchers_Tenant.sql",
+        "V1.5__Grant_Access_EmailSender_Tenant.sql",
+        "V1.6__Grant_Access_NotificationUserLifecycleConsumer_Tenant.sql",
+        "V1.7__Grant_Access_NotificationConfigProcessUser_Tenant.sql",
+        "V1.8__Grant_Access_EmailDigestDispatcher_Tenant.sql",
+        "V1.9__Grant_Access_JobPrivateCertifiedAttributesImporter_Tenant.sql",
+        "V1__Init_Tenant.sql"
+      ]
+    },
+    {
+      "legacy": {
+        "file": "commons/qa/configmaps/flyway-scheduled-notification-db-migrations-configmap.yaml",
+        "configMap": "flyway-scheduled-notification"
+      },
+      "refactor": {
+        "file": "commons/qa/migrations/flyway-scheduled-notification.yaml",
+        "domain": "flyway-scheduled-notification"
+      },
+      "versionedMigrations": [
+        "V1__Init.sql",
+        "V2__Add_skipped_at.sql"
+      ]
+    },
+    {
+      "legacy": {
+        "file": "commons/qa/configmaps/flyway-tenant-kind-history-configmap.yaml",
+        "configMap": "flyway-tenant-kind-history"
+      },
+      "refactor": {
+        "file": "commons/qa/migrations/flyway-tenant-kind-history.yaml",
+        "domain": "flyway-tenant-kind-history"
+      },
+      "versionedMigrations": [
+        "V1__Init_Tenant_Kind_History.sql"
+      ]
+    }
+  ]
+}

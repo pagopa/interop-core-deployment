@@ -54,6 +54,13 @@ data:
   V1__Init.sql: |-
     SELECT 1;
 `);
+  writeFileSync(join(configmaps, 'v1-db-migrations-configmap.yaml'), `kind: ConfigMap
+metadata:
+  name: common-db-migrations
+data:
+  V1__Init.sql: |-
+    CREATE TABLE event_journal (id BIGINT);
+`);
   writeFileSync(join(deprecatedWorkload, 'values.yaml'), `name: authorization-management
 deployment:
   flywayInitContainer:
@@ -67,11 +74,12 @@ deployment:
   ]), 0);
 
   const report = JSON.parse(readFileSync(join(output, 'repository', 'repository-migrations-dev.json'), 'utf8'));
-  assert.deepEqual(report.configMaps, ['flyway-test']);
-  assert.equal(report.migrations.length, 1);
-  assert.equal(report.migrations[0].key, 'V1__Init.sql');
+  assert.deepEqual(report.configMaps, ['common-db-migrations', 'flyway-test']);
+  assert.equal(report.migrations.length, 2);
+  assert.equal(report.migrations.find((item: { configMap: string }) => item.configMap === 'common-db-migrations').key, 'V1__Init.sql');
   assert.equal(report.migrations[0].sha256.length, 64);
-  assert.equal(report.consumers[0].referenceType, 'ignored');
+  assert.equal(report.consumers[0].referenceType, 'legacy');
+  assert.deepEqual(report.anomalies.map((item: { code: string }) => item.code), ['CM_UNREFERENCED']);
   assert.deepEqual(report.issues, []);
 });
 
@@ -92,13 +100,14 @@ test('cluster inventory resolves projected volumes and reports cluster-only anom
     [
       { metadata: { name: 'flyway-used' }, data: { 'V1__Init.sql': 'SELECT 1;' } },
       { metadata: { name: 'flyway-orphan' }, data: { 'V1__Init.sql': 'SELECT 2;' } },
+      { metadata: { name: 'common-db-migrations' }, data: { 'V1__Init.sql': 'CREATE TABLE test (id BIGINT);' } },
       { metadata: { name: 'generic-config' }, data: { KEY: 'value' } },
     ],
     [deployment('svc-a', 'flyway-used'), deployment('svc-b', 'flyway-missing'), deployment('svc-c', 'common-db-migrations')],
     'dev',
     'dev',
   );
-  assert.deepEqual(report.configMaps, ['flyway-orphan', 'flyway-used']);
+  assert.deepEqual(report.configMaps, ['common-db-migrations', 'flyway-orphan', 'flyway-used']);
   assert.ok(report.consumers.every(item => item.configMap !== 'generic-config'));
   const used = report.consumers.find(item => item.configMap === 'flyway-used');
   assert.equal(used?.referenceType, 'projected');
@@ -106,7 +115,7 @@ test('cluster inventory resolves projected volumes and reports cluster-only anom
   assert.equal(used?.containerName, 'migrate-db');
   assert.equal(used?.mountPath, '/flyway/sql');
   const codes = Object.fromEntries(report.anomalies.map(item => [item.configMap, item.code]));
-  assert.deepEqual(codes, { 'flyway-missing': 'CM_UNDEFINED', 'flyway-orphan': 'CM_UNREFERENCED', 'common-db-migrations': 'CM_IGNORED' });
+  assert.deepEqual(codes, { 'flyway-missing': 'CM_UNDEFINED', 'flyway-orphan': 'CM_UNREFERENCED' });
   assert.ok(report.anomalies.every(item => !/repository/i.test(item.description)));
 });
 
@@ -134,6 +143,27 @@ test('compare follows conditional chart naming for migrationDomain', () => {
     migrations: [key('flyway-x'), key('svc-a-flyway-x'), key('svc-b-flyway-x')],
     consumers: [mount('svc-a', 'svc-a-flyway-x'), mount('svc-b', 'svc-b-flyway-x')],
   });
+
+  test('compare maps the common database ConfigMap source to its custom migrationDomain', () => {
+    const repository = emptyInventory('repository');
+    repository.configMaps = ['common-db-migrations'];
+    repository.migrations = [{ configMap: 'common-db-migrations', key: 'V1__Init.sql', sha256: 'a'.repeat(64), bytes: 1 }];
+    repository.consumers = [{
+      workloadType: 'Deployment', workloadName: 'svc', configMap: 'v1-scala-common-db-migrations',
+      sourceConfigMap: 'common-db-migrations', referenceType: 'target',
+    }];
+    const cluster = emptyInventory('cluster');
+    const generated = 'svc-flyway-v1-scala-common-db-migrations';
+    cluster.configMaps = ['common-db-migrations', generated];
+    cluster.migrations = cluster.configMaps.map(configMap => ({
+      configMap, key: 'V1__Init.sql', sha256: 'a'.repeat(64), bytes: 1,
+    }));
+    cluster.consumers = [{
+      workloadType: 'Deployment', workloadName: 'svc', configMap: generated,
+      referenceType: 'projected', mountPath: '/flyway/sql',
+    }];
+    assert.deepEqual(compare(repository, cluster), []);
+  });
   assert.deepEqual(rolledOut, []);
   // Partial rollout: svc-b still runs the previous release mounting the legacy ConfigMap.
   const partial = compare(repository, {
@@ -157,12 +187,13 @@ test('chart naming covers prefixed and unprefixed domains for service and job', 
   }
 });
 
-test('validate rejects unknown legacy and target domains but preserves known exclusions', context => {
+test('validate rejects unknown domains, requires migration of the common database reference and accepts its mapped domain', context => {
   const root = mkdtempSync(join(tmpdir(), 'migration-validate-test-'));
   context.after(() => rmSync(root, { recursive: true, force: true }));
   const configmaps = join(root, 'commons/dev/configmaps');
   mkdirSync(configmaps, { recursive: true });
   writeFileSync(join(configmaps, 'flyway-source.yaml'), 'kind: ConfigMap\nmetadata:\n  name: flyway-known\ndata:\n  V1.sql: SELECT 1;\n');
+  writeFileSync(join(configmaps, 'v1-db-migrations-configmap.yaml'), 'kind: ConfigMap\nmetadata:\n  name: common-db-migrations\ndata:\n  V1.sql: CREATE TABLE test (id BIGINT);\n');
   const workload = join(root, 'jobs/job/dev');
   mkdirSync(workload, { recursive: true });
   const output = join(root, 'reports');
@@ -175,9 +206,13 @@ test('validate rejects unknown legacy and target domains but preserves known exc
     assert.equal(report.items[0].severity, 'critical');
   }
   writeFileSync(join(workload, 'values.yaml'), 'name: job\ncronjob:\n  flywayInitContainer:\n    migrationDomain: flyway-known\n');
-  assert.equal(validateMigration(['--root', root, '--environment', 'dev']), 0);
+  assert.equal(validateMigration(['--root', root, '--environment', 'dev', '--report-dir', output]), 0);
   writeFileSync(join(workload, 'values.yaml'), 'name: job\ncronjob:\n  flywayInitContainer:\n    migrationsConfigmap: common-db-migrations\n');
-  assert.equal(validateMigration(['--root', root, '--environment', 'dev']), 0);
+  assert.equal(validateMigration(['--root', root, '--environment', 'dev', '--report-dir', output]), 1);
+  const legacyReport = JSON.parse(readFileSync(join(output, 'validate-dev-workloads.json'), 'utf8'));
+  assert.equal(legacyReport.items[0].status, 'WORKLOAD_LEGACY_REMAINS');
+  writeFileSync(join(workload, 'values.yaml'), 'name: job\ncronjob:\n  flywayInitContainer:\n    migrationDomain: v1-scala-common-db-migrations\n');
+  assert.equal(validateMigration(['--root', root, '--environment', 'dev', '--report-dir', output]), 0);
 });
 
 function emptyInventory(source: InventoryReport['source']): InventoryReport {
@@ -383,8 +418,11 @@ test('cluster CLI is read-only, scoped explicitly and rejects acquisition/parsin
     const root = temporaryRoot(child);
     const responses = {
       namespace: {},
-      configmaps: { items: [{ metadata: { name: 'flyway-test' }, data: { 'V1.sql': 'SELECT 1;' } }] },
-      deployments: scenario === 'missing-items' ? {} : { items: [deployment('svc', 'flyway-test')] },
+      configmaps: { items: [
+        { metadata: { name: 'flyway-test' }, data: { 'V1.sql': 'SELECT 1;' } },
+        { metadata: { name: 'common-db-migrations' }, data: { 'V1.sql': 'SELECT 2;' } },
+      ] },
+      deployments: scenario === 'missing-items' ? {} : { items: [deployment('svc', 'flyway-test'), deployment('svc-common', 'common-db-migrations')] },
       cronjobs: { items: [] },
     };
     const env = installKubectl(root, responses, ['success', 'malformed', 'missing-items'].includes(scenario) ? '' : scenario, scenario === 'malformed' ? 'configmaps' : '');
@@ -398,6 +436,9 @@ test('cluster CLI is read-only, scoped explicitly and rejects acquisition/parsin
       assertInventoryReport(report, 'cluster CLI');
       assert.equal(report.namespace, 'fixture-ns');
       assert.equal(report.context, 'kind-fixture');
+      assert.deepEqual(report.configMaps, ['common-db-migrations', 'flyway-test']);
+      assert.match(result.stdout, /SUCCESS - 2 migration ConfigMaps,/);
+      assert.ok(!report.anomalies.some((item: { configMap: string }) => item.configMap === 'common-db-migrations'));
       assert.equal(calls.length, 4);
     } else assert.ok(result.stderr.trim(), 'failure must be visible to the operator');
   });
@@ -500,6 +541,17 @@ test('orchestrator forwards options without splitting paths and authorizes expli
   assert.ok(commands[3].args.includes('custom-ns') && commands[3].args.includes('fixture-context'));
 });
 
+test('orchestrator permits prune when the shared PostgreSQL source is the only Flyway ConfigMap', async context => {
+  for (const sourceName of ['v1-db-migrations-configmap.yaml', 'flyway-v1-db-migrations-configmap.yaml']) {
+    await context.test(sourceName, child => {
+      const data = orchestratorFixture(child);
+      put(data.root, `commons/dev/configmaps/${sourceName}`, 'kind: ConfigMap\nmetadata:\n  name: common-db-migrations\ndata:\n  V1.sql: SELECT 1;\n');
+      assert.equal(data.run(['generate', '-e', 'dev', '--apply', '--prune']).status, 0);
+      assert.ok(data.commands()[0].args.includes('--prune'));
+    });
+  }
+});
+
 test('orchestrator propagates simple failures but collects every verify/validate result', async context => {
   for (const [phase, failing, expected, count] of [
     ['generate', 'generate', 7, 1],
@@ -551,14 +603,13 @@ test('inventory aggregation compares only successful acquisitions and forwards r
   });
 });
 
-test('comparison supports both domain prefixes for Deployment and CronJob and ignores deprecated domain', () => {
+test('comparison supports both domain prefixes for Deployment and CronJob', () => {
   for (const domain of ['flyway-example', 'event-store-migrations']) {
     const repository = emptyInventory('repository');
     repository.configMaps = [domain];
     repository.migrations = [{ configMap: domain, key: 'V1.sql', sha256: 'a'.repeat(64), bytes: 1 }];
     repository.consumers = [
       ...['Deployment', 'CronJob'].map(workloadType => ({ workloadType, workloadName: workloadType.toLowerCase(), configMap: domain, referenceType: 'target' })),
-      { workloadType: 'Deployment', workloadName: 'deprecated', configMap: 'common-db-migrations', referenceType: 'ignored' },
     ];
     const cluster = emptyInventory('cluster');
     cluster.configMaps = [domain, ...repository.consumers.slice(0, 2).map(item => flywayConfigMapName(item.workloadName, domain))];
@@ -574,9 +625,16 @@ test('local porting lifecycle preserves shared SQL for service and CronJob and d
   symlinkSync(directory, join(root, 'scripts/migrations/automation'), 'dir');
   symlinkSync(join(directory, '../flyway'), join(root, 'scripts/migrations/flyway'), 'dir');
   source(root);
+  put(root, 'commons/dev/configmaps/flyway-v1-db-migrations-configmap.yaml', `kind: ConfigMap
+metadata:
+  name: common-db-migrations
+data:
+  V1__Init.sql: |-
+    CREATE TABLE scala_event_journal (id BIGINT);
+`);
   put(root, 'microservices/svc/dev/values.yaml', 'name: actual-svc\ndeployment:\n  flywayInitContainer:\n    migrationsConfigmap: flyway-test\n');
   put(root, 'jobs/job/dev/values.yaml', 'name: actual-job\ncronjob:\n  flywayInitContainer:\n    migrationsConfigmap: flyway-test\n');
-  put(root, 'microservices/ignored/dev/values.yaml', 'deployment:\n  flywayInitContainer:\n    migrationsConfigmap: common-db-migrations\n');
+  put(root, 'microservices/authorization-management/dev/values.yaml', 'name: actual-authorization-management\ndeployment:\n  flywayInitContainer:\n    migrationsConfigmap: common-db-migrations\n');
   const qa = put(root, 'jobs/job/qa/values.yaml', '# outside target\ninvalid: [');
   const output = join(root, 'reports with spaces');
   const env = { ...process.env, PATH: `${dirname(process.execPath)}:${process.env.PATH}` };
@@ -594,9 +652,18 @@ test('local porting lifecycle preserves shared SQL for service and CronJob and d
     assert.equal(result.status, 0, result.stderr + result.stdout);
   }
   const repository: InventoryReport = JSON.parse(readFileSync(join(output, 'repository/repository-migrations-dev.json'), 'utf8'));
-  assert.deepEqual(repository.consumers.map(item => item.referenceType).sort(), ['ignored', 'target', 'target']);
+  assert.deepEqual(repository.consumers.map(item => item.referenceType).sort(), ['target', 'target', 'target']);
+  assert.ok(repository.consumers.some(item => item.configMap === 'v1-scala-common-db-migrations' && item.sourceConfigMap === 'common-db-migrations'));
   const sql = 'SELECT 1;';
-  const maps = ['flyway-test', 'actual-svc-flyway-test', 'actual-job-flyway-test'].map(name => ({ metadata: { name }, data: { 'V1__Init.sql': sql } }));
+  const commonSql = 'CREATE TABLE scala_event_journal (id BIGINT);';
+  const commonWorkloadMap = 'actual-authorization-management-flyway-v1-scala-common-db-migrations';
+  const maps = [
+    { metadata: { name: 'flyway-test' }, data: { 'V1__Init.sql': sql } },
+    { metadata: { name: 'actual-svc-flyway-test' }, data: { 'V1__Init.sql': sql } },
+    { metadata: { name: 'actual-job-flyway-test' }, data: { 'V1__Init.sql': sql } },
+    { metadata: { name: 'common-db-migrations' }, data: { 'V1__Init.sql': commonSql } },
+    { metadata: { name: commonWorkloadMap }, data: { 'V1__Init.sql': commonSql } },
+  ];
   const job = (configMap: string) => ({
     kind: 'CronJob', metadata: { name: 'actual-job' },
     spec: { jobTemplate: { spec: { template: { spec: {
@@ -606,7 +673,11 @@ test('local porting lifecycle preserves shared SQL for service and CronJob and d
   });
   const partial = { ...buildClusterReport(maps, [deployment('actual-svc', 'actual-svc-flyway-test'), job('flyway-test')], 'dev', 'dev'), context: 'kind-fixture' };
   assert.ok(compare(repository, partial).some(item => item.code === 'CONSUMER_MISSING_IN_CLUSTER'));
-  const complete = { ...buildClusterReport(maps, [deployment('actual-svc', 'actual-svc-flyway-test'), job('actual-job-flyway-test')], 'dev', 'dev'), context: 'kind-fixture' };
+  const complete = { ...buildClusterReport(maps, [
+    deployment('actual-svc', 'actual-svc-flyway-test'),
+    deployment('actual-authorization-management', commonWorkloadMap),
+    job('actual-job-flyway-test'),
+  ], 'dev', 'dev'), context: 'kind-fixture' };
   assert.deepEqual(compare(repository, complete), []);
   writeReports(complete, join(output, 'cluster'), 'cluster-migrations-dev');
   const result = phase('compare', '--context', 'kind-fixture');
