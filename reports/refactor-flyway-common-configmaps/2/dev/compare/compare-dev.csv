@@ -1,0 +1,2 @@
+code,severity,item,description,repositorySha256,clusterSha256,affectedWorkloads,affectedConfigMaps,sourceFiles
+MIG_EXTRA_IN_CLUSTER,warning,common-flyway-jwt-schema/V1__jwt_Schema.sql,Migration key exists in the cluster ConfigMap but not in the repository. Flyway may already have applied it: verify before removing.,,113ac10e63b696f2f1df141d8528c08c69647ae37e8410225965a23a58a9eaad,,common-flyway-jwt-schema,
