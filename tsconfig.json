@@ -1,6 +1,6 @@
 {
   "compilerOptions": {
-    "target": "ES2020",
+    "target": "ES2022",
     "module": "ES2022",
     "rootDir": ".",
     "outDir": "dist",
@@ -9,8 +9,16 @@
     "forceConsistentCasingInFileNames": true,
     "skipLibCheck": true,
     "moduleResolution": "bundler",
-    "types": ["node"]
+    "types": [
+      "node"
+    ]
   },
-  "include": ["scripts/**/*.ts"],
-  "exclude": ["scripts/__tests__/**", "scripts/refactor-common-configmaps/**", "vitest.config.ts"]
+  "include": [
+    "scripts/**/*.ts"
+  ],
+  "exclude": [
+    "scripts/__tests__/**",
+    "scripts/refactor-common-configmaps/**",
+    "vitest.config.ts"
+  ]
 }
