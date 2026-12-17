@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import { pathToFileURL } from 'node:url';
 import { extractReportDir, writePhaseReport, type ReportRow, type StatusDefinition } from '../flyway/phase-report.js';
+import { sourceConfigMapForMigrationDomain } from '../flyway/common.js';
 import { flywayConfigMapName } from '../flyway/workloads.js';
 import { parseInventoryOptions, repositoryConsumers, sourceConfigMaps } from './inventory-common.js';
 
@@ -9,8 +10,7 @@ import { parseInventoryOptions, repositoryConsumers, sourceConfigMaps } from './
 const DEFINITIONS: Record<string, StatusDefinition> = {
   WORKLOAD_MIGRATED: { severity: 'ok', description: 'Workload uses migrationDomain pointing to a known Flyway migration domain.' },
   WORKLOAD_LEGACY_REMAINS: { severity: 'critical', description: 'Workload still uses legacy migrationsConfigmap; run the migrate phase.' },
-  WORKLOAD_IGNORED: { severity: 'info', description: 'Known exception (deprecated Scala MongoDB domain); excluded from validation.' },
-  WORKLOAD_UNKNOWN_DOMAIN: { severity: 'critical', description: 'Workload references a domain absent from the validated source ConfigMaps in commons/<env>/configmaps (metadata.name); known exclusions are handled separately.' },
+  WORKLOAD_UNKNOWN_DOMAIN: { severity: 'critical', description: 'Workload references a domain absent from the validated source ConfigMaps in commons/<env>/configmaps (metadata.name or explicit domain mapping).' },
   WORKLOAD_INVALID: { severity: 'critical', description: 'Workload values file is malformed or its flywayInitContainer reference is invalid.' },
 };
 const COLUMNS = ['workloadType', 'workloadName', 'configMap', 'referenceType', 'clusterConfigMap', 'valuesFile'];
@@ -31,8 +31,10 @@ export function run(rawArgs: string[]): number {
     const referenceType = consumer.referenceType === 'legacy' ? 'migrationsConfigmap' : consumer.referenceType === 'target' ? 'migrationDomain' : consumer.referenceType;
     const clusterConfigMap = consumer.referenceType === 'target' ? flywayConfigMapName(consumer.workloadName, consumer.configMap) : consumer.configMap;
     const base = { workloadType: consumer.workloadType, workloadName: consumer.workloadName, configMap: consumer.configMap, referenceType, clusterConfigMap, valuesFile: consumer.file };
-    if (consumer.referenceType === 'ignored') rows.push({ status: 'WORKLOAD_IGNORED', ...base, detail: `flywayInitContainer: ${consumer.configMap} (known exception).` });
-    else if (!known.has(consumer.configMap)) {
+    const sourceConfigMap = consumer.referenceType === 'target'
+      ? consumer.sourceConfigMap ?? sourceConfigMapForMigrationDomain(consumer.configMap)
+      : consumer.configMap;
+    if (!sourceConfigMap || !known.has(sourceConfigMap)) {
       const message = `flywayInitContainer.${referenceType}: ${consumer.configMap} has no flyway ConfigMap in commons/${options.environment}/configmaps (${consumer.file}).`;
       errors.push(message);
       rows.push({ status: 'WORKLOAD_UNKNOWN_DOMAIN', ...base, detail: message });

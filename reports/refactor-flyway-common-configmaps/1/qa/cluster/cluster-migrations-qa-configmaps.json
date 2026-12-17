@@ -1,0 +1,919 @@
+{
+  "schemaVersion": 1,
+  "reportType": "configmaps",
+  "source": "cluster",
+  "environment": "qa",
+  "namespace": "qa",
+  "generatedAt": "2026-12-16T15:30:57.647Z",
+  "configMaps": [
+    "common-db-migrations",
+    "event-store-migrations",
+    "flyway-contact-data",
+    "flyway-digest-tracking",
+    "flyway-in-app-notification",
+    "flyway-m2m-events",
+    "flyway-read-model-agreement",
+    "flyway-read-model-attribute-registry",
+    "flyway-read-model-catalog",
+    "flyway-read-model-client",
+    "flyway-read-model-delegation",
+    "flyway-read-model-eservice-template",
+    "flyway-read-model-key",
+    "flyway-read-model-notification-config",
+    "flyway-read-model-producer-key",
+    "flyway-read-model-producer-keychain",
+    "flyway-read-model-purpose",
+    "flyway-read-model-purpose-template",
+    "flyway-read-model-tenant",
+    "flyway-scheduled-notification",
+    "flyway-tenant-kind-history"
+  ],
+  "migrations": [
+    {
+      "configMap": "common-db-migrations",
+      "key": "V1__Init.sql",
+      "sha256": "1ebf570f6168785a543098eb09ccabefa755adb496d6f79c590734f231dc022d",
+      "bytes": 2084
+    },
+    {
+      "configMap": "event-store-migrations",
+      "key": "V1__Init.sql",
+      "sha256": "321a8bc4e886ecad0926bbd60f47e1d345e87335d6bfd7051e0be66c1a9c509f",
+      "bytes": 380
+    },
+    {
+      "configMap": "flyway-contact-data",
+      "key": "V1__Init.sql",
+      "sha256": "63deedff61d4fd32f5a203c435233f57da81e45dec76e22abf7854858c870e55",
+      "bytes": 684
+    },
+    {
+      "configMap": "flyway-digest-tracking",
+      "key": "V1__Init.sql",
+      "sha256": "6806d53cdd44e09dbfc147c14084c12edcccddd6b6ee975da3a7f773cfcb84d5",
+      "bytes": 777
+    },
+    {
+      "configMap": "flyway-in-app-notification",
+      "key": "V1__Init.sql",
+      "sha256": "3f35c41dd6640dd8781b5a7336328597d4a895e4e14eacefe23b5d36d7ba05b8",
+      "bytes": 1038
+    },
+    {
+      "configMap": "flyway-in-app-notification",
+      "key": "V1.1__EntityId_Varchar.sql",
+      "sha256": "05dc8caab04bd54283af5b8d43e7a753f27dc4dedf947b7c1af8a558c42fa6a4",
+      "bytes": 113
+    },
+    {
+      "configMap": "flyway-in-app-notification",
+      "key": "V1.2__Add_Grant_Cleaner_User.sql",
+      "sha256": "ceadc50d44d1cb28b89a11e16e580d5eb537dfbb130e04f0131fb14436a81827",
+      "bytes": 221
+    },
+    {
+      "configMap": "flyway-in-app-notification",
+      "key": "V1.3__Add_Select_Grant_Cleaner_User.sql",
+      "sha256": "e77154b0e2f948f23c11ec1b4df78e1ec7c611251b908d39f6759210b9f49948",
+      "bytes": 116
+    },
+    {
+      "configMap": "flyway-m2m-events",
+      "key": "V1__Init.sql",
+      "sha256": "5ee33e8136c059a7054a575ebad3219ad2b215cefd523c99d40f63b4965d0a00",
+      "bytes": 7827
+    },
+    {
+      "configMap": "flyway-m2m-events",
+      "key": "V1.1__Grant_Delete_Access_M2M_Event_Cleaner.sql",
+      "sha256": "4a65deae470b15b3356ebe08c55fa70514e046c7b8ba8b3014d450a3488f5894",
+      "bytes": 200
+    },
+    {
+      "configMap": "flyway-m2m-events",
+      "key": "V1.2__Add_Tables_Purpose_Template.sql",
+      "sha256": "68f9020a4b3a81f6ab51a07fa9bfe327cb82edc8b79fb6b2ef8106f3d5afce90",
+      "bytes": 767
+    },
+    {
+      "configMap": "flyway-read-model-agreement",
+      "key": "V1__Init_Agreement.sql",
+      "sha256": "fa85f2c1984ee96d743012b42cdc1292e0dbd39ef0c8592b67e090a60d0cbfe5",
+      "bytes": 5520
+    },
+    {
+      "configMap": "flyway-read-model-agreement",
+      "key": "V1.1__Grant_Access_Jobs_Consumers_Agreement.sql",
+      "sha256": "bb99f9613177d62efee82f58117e5c53ead6edc799dc6d29e397b22437c1fde0",
+      "bytes": 1064
+    },
+    {
+      "configMap": "flyway-read-model-agreement",
+      "key": "V1.2__Grant_Access_PurposeTemplateProcess_Agreement.sql",
+      "sha256": "3bef0ca0899f5727eacdec7421c083718f3a7bd8b4ffc5b2d317c350f89f00ad",
+      "bytes": 210
+    },
+    {
+      "configMap": "flyway-read-model-agreement",
+      "key": "V1.3__Add_Archiviazione_Documentale_signed_contract_table.sql",
+      "sha256": "530dfa5764edf63d0c2b27359ba7ce01c1b38df2829e631190e9af6d3882043b",
+      "bytes": 2281
+    },
+    {
+      "configMap": "flyway-read-model-agreement",
+      "key": "V1.4__Grant_Access_DocumentsGenerator_Agreement.sql",
+      "sha256": "78c6d510a39ac84ef59389bbd4c7aa9edf60499334d9a926c94dfb8bca5151dc",
+      "bytes": 196
+    },
+    {
+      "configMap": "flyway-read-model-agreement",
+      "key": "V1.5__Grant_Access_NotificationDispatchers_Agreement.sql",
+      "sha256": "1bed078475b26fae40973e6b000cc1e4876b760daa2ba1cb411cb5c22d3347ad",
+      "bytes": 328
+    },
+    {
+      "configMap": "flyway-read-model-agreement",
+      "key": "V1.6__Grant_Access_EmailDigestDispatcher_Agreement.sql",
+      "sha256": "59fb9c0dbfac8200e47f74570853b4e3bcf7564c8e1c03e62bc1cd39b9c94047",
+      "bytes": 204
+    },
+    {
+      "configMap": "flyway-read-model-agreement",
+      "key": "V1.7__Grant_Access_AsyncTokenGenerationRMChecker_Agreement.sql",
+      "sha256": "c9dea2abd28712b7964ef9f7ea2c3103d4b00a40535671228ce1a06630df1baa",
+      "bytes": 238
+    },
+    {
+      "configMap": "flyway-read-model-agreement",
+      "key": "V1.8__Grant_Access_ScheduledNotificationDispatchers_Agreement.sql",
+      "sha256": "d9de6c22247b6188c34f3eb92d2cd4de37ecc857a7174f185a20863aa1bcb67c",
+      "bytes": 320
+    },
+    {
+      "configMap": "flyway-read-model-agreement",
+      "key": "V1.8.1__Fix_Grant_Access_ScheduledNotificationDispatchers_Agreement.sql",
+      "sha256": "5d4b32560f32d1aec8292e3c32b0462179814fbd2b3aa62317fc24837b95e3ba",
+      "bytes": 360
+    },
+    {
+      "configMap": "flyway-read-model-attribute-registry",
+      "key": "V1__Init_Attribute.sql",
+      "sha256": "f89b9e6ea815b2c1d18051394059722fbd6f38ea60bd9555c7215374010d2c22",
+      "bytes": 1622
+    },
+    {
+      "configMap": "flyway-read-model-attribute-registry",
+      "key": "V1.1__Grant_Access_Jobs_Consumers_Attribute.sql",
+      "sha256": "19c8bafc2ea775312570151792cf7b593739d87ec2a620f9a4aeb043f6ef3321",
+      "bytes": 882
+    },
+    {
+      "configMap": "flyway-read-model-attribute-registry",
+      "key": "V1.10__Add_Subunit_Propagation_Enabled_Attribute.sql",
+      "sha256": "05daa36b6a56ba7b25339dcec4df621587ee2896edd1dff44e4b6f59c4de939e",
+      "bytes": 110
+    },
+    {
+      "configMap": "flyway-read-model-attribute-registry",
+      "key": "V1.2__Grant_Access_PurposeTemplateProcess_Attribute.sql",
+      "sha256": "90fbe6f27895533415c4a8346a4b35730600b8e773f140d30f4e274f1272f44a",
+      "bytes": 206
+    },
+    {
+      "configMap": "flyway-read-model-attribute-registry",
+      "key": "V1.3__Grant_Access_DocumentsGenerator_Attribute.sql",
+      "sha256": "09f61b2fa999cb03ffdd059b0661d6d03d09fc68693719707a71c34f86ba6d67",
+      "bytes": 196
+    },
+    {
+      "configMap": "flyway-read-model-attribute-registry",
+      "key": "V1.4__Grant_Access_NotificationDispatchers_Attribute.sql",
+      "sha256": "cc60b3c4b13544c5973aeef845afc44bf4b6eb4c9518240f1931deef37be26e8",
+      "bytes": 328
+    },
+    {
+      "configMap": "flyway-read-model-attribute-registry",
+      "key": "V1.5__Grant_Access_EmailDigestDispatcher_Attribute.sql",
+      "sha256": "50f8def887281fdcd55c016ec8c992208a2b5fe14834c61806a48360b04624f7",
+      "bytes": 204
+    },
+    {
+      "configMap": "flyway-read-model-attribute-registry",
+      "key": "V1.6__Grant_Access_JobPrivateCertifiedAttributesImporter_Attribute.sql",
+      "sha256": "5c2636bd0e23f9e5bb67755805edfc3dd47d7dceb3c97df680532055df29b6a2",
+      "bytes": 232
+    },
+    {
+      "configMap": "flyway-read-model-attribute-registry",
+      "key": "V1.7__Grant_Access_ScheduledNotificationDispatchers_Attribute.sql",
+      "sha256": "ea957083980a670a5cbb8489b7562a68044abef1224cc7232b0dafc772f0d4c1",
+      "bytes": 360
+    },
+    {
+      "configMap": "flyway-read-model-attribute-registry",
+      "key": "V1.8__Grant_Access_JobIstatCertifiedDiscreteAttributesImporter_Attribute.sql",
+      "sha256": "5161935153d49dd79aafaf85b6ec95ddd13261cb8fc62a7df069b964feac0eb7",
+      "bytes": 228
+    },
+    {
+      "configMap": "flyway-read-model-attribute-registry",
+      "key": "V1.9__Grant_Read_Attribute_Schema_to_Purpose_Process_User_for_Producer_Dashboard.sql",
+      "sha256": "d0677d3b42e239e7af7f446dee435c58779a4d469b3b87d6103271bfb38ed040",
+      "bytes": 188
+    },
+    {
+      "configMap": "flyway-read-model-catalog",
+      "key": "V1__Init_Catalog.sql",
+      "sha256": "138069f033c3378b2f80497f88d6b7cb9a11a9a642edd48206d73f6fd30c68bc",
+      "bytes": 10493
+    },
+    {
+      "configMap": "flyway-read-model-catalog",
+      "key": "V1.1__Grant_Access_Jobs_Consumers_Catalog.sql",
+      "sha256": "3c4b6b908336fb7b0f5ffdf7b7f517323572b042daa96e38a05354c9fd9e7f68",
+      "bytes": 1460
+    },
+    {
+      "configMap": "flyway-read-model-catalog",
+      "key": "V1.10__Add_Column_AsyncExchange_EService.sql",
+      "sha256": "b4fcda46590cb3f84b1387f1074a98e6f0c8cf793b192cb0446879e9171a1100",
+      "bytes": 92
+    },
+    {
+      "configMap": "flyway-read-model-catalog",
+      "key": "V1.11__Alter_Eservice_Descriptor_Interface_Add_Kind.sql",
+      "sha256": "e7e955284f7abedd76f4a25f8ab89a5d6cecbf4e41ab75c8be7db6f671bfe82e",
+      "bytes": 616
+    },
+    {
+      "configMap": "flyway-read-model-catalog",
+      "key": "V1.12__Create_Eservice_Descriptor_Async_Exchange_Properties.sql",
+      "sha256": "9fa3292b9734e6aca079d7f3a1c02b6bf943dbbcf3d8904bfe32ec12e49d27da",
+      "bytes": 1075
+    },
+    {
+      "configMap": "flyway-read-model-catalog",
+      "key": "V1.13__Grant_Access_Async_Exchange_Catalog.sql",
+      "sha256": "2f43b07bfa32a5a2480281345bff860096a7debba6f88dc4440b6f672ceb54e9",
+      "bytes": 992
+    },
+    {
+      "configMap": "flyway-read-model-catalog",
+      "key": "V1.14__Add_Column_TenantKind_RiskAnalysis_Catalog.sql",
+      "sha256": "efe9fa362a866a34dc0c8c4396edd8d9d1e328d758358ad0e7c526c998290d4e",
+      "bytes": 103
+    },
+    {
+      "configMap": "flyway-read-model-catalog",
+      "key": "V1.15__Grant_Access_RiskAnalysisProcessingJob_Catalog.sql",
+      "sha256": "a3ca1035e25c825ac81cf827a1c68f336f014aed18d70ca898e5a843c6b4ab58",
+      "bytes": 202
+    },
+    {
+      "configMap": "flyway-read-model-catalog",
+      "key": "V1.16__Add_Manual_Archiving_Column_and_Table.sql",
+      "sha256": "1864564b1493bdfd579f8435240227ebe37bf35a170923c40496f06531ebce88",
+      "bytes": 2126
+    },
+    {
+      "configMap": "flyway-read-model-catalog",
+      "key": "V1.17__Grant_Access_EserviceDescriptorsScheduledArchiver_Catalog.sql",
+      "sha256": "c85420a545d780f480ba4544918e3fecab4d2740cdc67a2d0ad3ee4c099a12ca",
+      "bytes": 232
+    },
+    {
+      "configMap": "flyway-read-model-catalog",
+      "key": "V1.18__Grant_Access_ScheduledNotificationDispatchers_Catalog.sql",
+      "sha256": "5f44d8f96552364a77c5a27e0a26b7165af3a752421add1710baa39763334ef7",
+      "bytes": 356
+    },
+    {
+      "configMap": "flyway-read-model-catalog",
+      "key": "V1.19__Add_Columns_AttributiCertificatiDiscreti_Catalog.sql",
+      "sha256": "e7df8f246e152227ad8dde46700479e7768ba99af88b5fdf365fe38d88c0cebe",
+      "bytes": 257
+    },
+    {
+      "configMap": "flyway-read-model-catalog",
+      "key": "V1.2__Add_Column_PersonalData_EService.sql",
+      "sha256": "2ef96da215b325bac392ffad3df3cb4331e061f605bd236fb7404a8be1bc9fc1",
+      "bytes": 101
+    },
+    {
+      "configMap": "flyway-read-model-catalog",
+      "key": "V1.20__Add_Columns_ServerUrlsDescriptions_Catalog.sql",
+      "sha256": "59803c730faa6326f742101bb8a9e130269c997ea2352f67a7284d1ec030a52f",
+      "bytes": 249
+    },
+    {
+      "configMap": "flyway-read-model-catalog",
+      "key": "V1.20.1__Drop_Columns_ServerUrlsDescriptions_Catalog.sql",
+      "sha256": "d5f4f507870839f4f749ef1ba4b3e47d4283c89841b8b4531f6b5a1a1efbd850",
+      "bytes": 102
+    },
+    {
+      "configMap": "flyway-read-model-catalog",
+      "key": "V1.20.2__Add_Columns_ServerUrlsDescriptions_Catalog.sql",
+      "sha256": "59803c730faa6326f742101bb8a9e130269c997ea2352f67a7284d1ec030a52f",
+      "bytes": 249
+    },
+    {
+      "configMap": "flyway-read-model-catalog",
+      "key": "V1.20.3__Add_Columns_ServerUrlsDescriptions_Nullable_Catalog.sql",
+      "sha256": "d5f4f507870839f4f749ef1ba4b3e47d4283c89841b8b4531f6b5a1a1efbd850",
+      "bytes": 102
+    },
+    {
+      "configMap": "flyway-read-model-catalog",
+      "key": "V1.20.4__Add_Columns_ServerUrlsDescriptions_Nullable_Catalog.sql",
+      "sha256": "dcea194e5480088abf58eca4c5905f8d496b6db23cf32a854b9fd2c73f61e6f7",
+      "bytes": 119
+    },
+    {
+      "configMap": "flyway-read-model-catalog",
+      "key": "V1.21__Add_Grace_Period_Column_Catalog.sql",
+      "sha256": "9d6e9573d5c5712e7c97327b0336b4e56ebe5867e4a9a16da9100b6ee82793ca",
+      "bytes": 355
+    },
+    {
+      "configMap": "flyway-read-model-catalog",
+      "key": "V1.22__Create_Eservice_Descriptor_Archiving_Request_Table_Catalog.sql",
+      "sha256": "b0002f86d3b30f4cf61e818be1da33c1ed8266eff8d57911e5950dc827359791",
+      "bytes": 2450
+    },
+    {
+      "configMap": "flyway-read-model-catalog",
+      "key": "V1.23__Add_Search_Vector_Keyword_Search_Catalog.sql",
+      "sha256": "a61d41a75c44467b3a58b9dc5faa424c17824d4fb36467899c06391bca048fbe",
+      "bytes": 1740
+    },
+    {
+      "configMap": "flyway-read-model-catalog",
+      "key": "V1.3__Grant_Access_PurposeTemplateProcess_Catalog.sql",
+      "sha256": "0b0165105c8ea8c18a0ad7757be322bfc6ffd3506c95522783454118bc989dee",
+      "bytes": 202
+    },
+    {
+      "configMap": "flyway-read-model-catalog",
+      "key": "V1.4__Grant_Access_M2M_Event_Dispatcher_Catalog.sql",
+      "sha256": "a46a17057c2aac1dc965a00832a05e9cd7722a922c89e8641bc6d42622ae7f26",
+      "bytes": 198
+    },
+    {
+      "configMap": "flyway-read-model-catalog",
+      "key": "V1.5__Grant_Access_DocumentsGenerator_Catalog.sql",
+      "sha256": "b197dd33303c291d78791ebbd54e4a978af24876454b44f0c50dcd128083cdba",
+      "bytes": 192
+    },
+    {
+      "configMap": "flyway-read-model-catalog",
+      "key": "V1.6__Grant_Access_NotificationDispatchers_Catalog.sql",
+      "sha256": "8277db78947d88f3b19433de8c5257d17ea62712b64be1f4a682f6ba655370ae",
+      "bytes": 324
+    },
+    {
+      "configMap": "flyway-read-model-catalog",
+      "key": "V1.7__Grant_Access_EmailDigestDispatcher_Catalog.sql",
+      "sha256": "38072640922ccbf45a88fdf4f20ed7a3c28f89d144e7fb9ed6d13d1e4c1e68c6",
+      "bytes": 200
+    },
+    {
+      "configMap": "flyway-read-model-catalog",
+      "key": "V1.8__Add_Column_InstanceLabel_EService.sql",
+      "sha256": "fae7a40062270f6770399a477c1cd9a86f2590030fb9218b2900ae6889f5b376",
+      "bytes": 92
+    },
+    {
+      "configMap": "flyway-read-model-catalog",
+      "key": "V1.9__Add_Column_daily_calls_per_consumer_Eservice_descriptor_attribute.sql",
+      "sha256": "218b6f71a4b61d8f17b9226151c7d94767132da45aea29405a476275f5baa737",
+      "bytes": 123
+    },
+    {
+      "configMap": "flyway-read-model-client",
+      "key": "V1__Init_Client.sql",
+      "sha256": "e4e145534d08a1fe861ab1ca51cf6a63606d8b22d062db4abdd7faf2692b3ad6",
+      "bytes": 3112
+    },
+    {
+      "configMap": "flyway-read-model-client",
+      "key": "V1.1__Grant_Access_Jobs_Consumers_Client.sql",
+      "sha256": "74ddd2a221770bbbe6407389e71495f0cb90b185d2895f6f4a078a1954fb630a",
+      "bytes": 432
+    },
+    {
+      "configMap": "flyway-read-model-client",
+      "key": "V1.2__Grant_Access_Purpose_Process_User_Client.sql",
+      "sha256": "549871b3c869bf39db01d70136ad122cd14569fd941bcc63852e6702403a2b98",
+      "bytes": 182
+    },
+    {
+      "configMap": "flyway-read-model-client",
+      "key": "V1.3__Grant_Access_AsyncTokenGenerationRMChecker_Client.sql",
+      "sha256": "54befacb4c1a2996844b3cc27dfc6137604efec0947f3e959c704952c1182d3d",
+      "bytes": 232
+    },
+    {
+      "configMap": "flyway-read-model-delegation",
+      "key": "V1__Init_Delegation.sql",
+      "sha256": "5779519703ac7fde6e41a481e7041d977fac54d948b3a417ee1d6ea297b20fe3",
+      "bytes": 3836
+    },
+    {
+      "configMap": "flyway-read-model-delegation",
+      "key": "V1.1__Grant_Access_Job_Datalake-Export_Schema_Delegation.sql",
+      "sha256": "08f086ee47ba06b06d8513bea8559fad1bd1bf9b5e4fbb8699773ec6c5cd469f",
+      "bytes": 204
+    },
+    {
+      "configMap": "flyway-read-model-delegation",
+      "key": "V1.2__Grant_Access_PurposeTemplateProcess_Delegation.sql",
+      "sha256": "0140af3949c8b4ed76cbfc92e60fa6d5dfeaf3c392b69f9461fb2c5f55030052",
+      "bytes": 208
+    },
+    {
+      "configMap": "flyway-read-model-delegation",
+      "key": "V1.3__Add_Archiviazione_Documentale_signed_contract_table.sql",
+      "sha256": "fd3c96bd1036ad9eb5cf65d6cd9302a4eb01de290ac166dadcef49cdd76013ea",
+      "bytes": 2008
+    },
+    {
+      "configMap": "flyway-read-model-delegation",
+      "key": "V1.4__Grant_Access_M2M_Event_Dispatcher_Delegation.sql",
+      "sha256": "4924e35a36b1ced5fc09ec677b0d61fd0df63cace2e64bc24a9cc7ec183e96a7",
+      "bytes": 204
+    },
+    {
+      "configMap": "flyway-read-model-delegation",
+      "key": "V1.5__Grant_Access_DocumentsGenerator_Delegation.sql",
+      "sha256": "35231841b7f35ab9dfb6cadf67c8cb64ff2059349a8a7c7a1fd929f5aa314777",
+      "bytes": 202
+    },
+    {
+      "configMap": "flyway-read-model-delegation",
+      "key": "V1.6__Grant_Access_NotificationDispatchers_Delegation.sql",
+      "sha256": "b6ec7ab7ad09e0edf94e4f81817220af6656e956d57eca3484578cc1633b1377",
+      "bytes": 330
+    },
+    {
+      "configMap": "flyway-read-model-delegation",
+      "key": "V1.7__Grant_Access_EmailDigestDispatcher_Delegation.sql",
+      "sha256": "224d64afe90e904306099009cd49b242acb1bc0e1450c57f9d29dd214a19c08a",
+      "bytes": 206
+    },
+    {
+      "configMap": "flyway-read-model-delegation",
+      "key": "V1.8__Grant_Access_ScheduledNotificationDispatchers_Delegation.sql",
+      "sha256": "fb1c794cfd97412d735b32d1323f9d9db2ff9fcb4bc229825e4d37c0819019b7",
+      "bytes": 362
+    },
+    {
+      "configMap": "flyway-read-model-eservice-template",
+      "key": "V1__Init_EserviceTemplate.sql",
+      "sha256": "e1bb3fc6b0135e547738144324451a992b07d5b4c146a0f9800b288c40ab29d5",
+      "bytes": 8236
+    },
+    {
+      "configMap": "flyway-read-model-eservice-template",
+      "key": "V1.1__Grant_Access_Jobs_Consumers_Template.sql",
+      "sha256": "38f200f3f43ab771794437564b7b2243da2372ec8d76d779d899ac78421124a4",
+      "bytes": 244
+    },
+    {
+      "configMap": "flyway-read-model-eservice-template",
+      "key": "V1.10__Grant_Access_RiskAnalysisProcessingJob_Template.sql",
+      "sha256": "8ed16094496c1f9524bd5cbfb8023fc49b98000def91e4a0409321bab8d1b057",
+      "bytes": 222
+    },
+    {
+      "configMap": "flyway-read-model-eservice-template",
+      "key": "V1.11__Add_Columns_AttributiCertificatiDiscreti_EServiceTemplate.sql",
+      "sha256": "e7b0b63b3c6c1541c2d8907020075c63436434cedd2794df579b0ff5359c5fe7",
+      "bytes": 288
+    },
+    {
+      "configMap": "flyway-read-model-eservice-template",
+      "key": "V1.12__Add_Search_Vector_Keyword_Search_EServiceTemplate.sql",
+      "sha256": "a70e88add5c896a9ff020a9fdf8b7a5db04a668f6d32093ba75df522954502e3",
+      "bytes": 1843
+    },
+    {
+      "configMap": "flyway-read-model-eservice-template",
+      "key": "V1.2__Add_Column_TenantId_RiskAnalysis_Template.sql",
+      "sha256": "1fa465eef565874a02494ef215cfe0a3f5160a04b8607ae9e4a2cd8b2402ad44",
+      "bytes": 141
+    },
+    {
+      "configMap": "flyway-read-model-eservice-template",
+      "key": "V1.3__Grant_Access_Job_Datalake-Export_Schema_Template.sql",
+      "sha256": "9a9a000b56137e3add232e1bfdf2d1527cdfc17d174f9aee83972019b1e9600c",
+      "bytes": 218
+    },
+    {
+      "configMap": "flyway-read-model-eservice-template",
+      "key": "V1.4__Add_Column_PersonalData_EServiceTemplate.sql",
+      "sha256": "e6535bb5f40ea9d75ef95fdfddab7fe2cec0c3a84b479c70ebb347457b750387",
+      "bytes": 120
+    },
+    {
+      "configMap": "flyway-read-model-eservice-template",
+      "key": "V1.5__Grant_Access_EmailDigestDispatcher_EServiceTemplate.sql",
+      "sha256": "48c9231558d50f3e82ec5d555cade49a7dc1687cccd49f061b94aaa734cacfcb",
+      "bytes": 220
+    },
+    {
+      "configMap": "flyway-read-model-eservice-template",
+      "key": "V1.6__Add_Column_AsyncExchange_EServiceTemplate.sql",
+      "sha256": "dbe50c78c3c569c0b45e5b5eb64bff1e027c9c580588c12b7e926648a2a36e15",
+      "bytes": 111
+    },
+    {
+      "configMap": "flyway-read-model-eservice-template",
+      "key": "V1.7__Alter_Eservice_Template_Version_Interface_Add_Kind.sql",
+      "sha256": "3bf0349d5ca1cf4f7941d3c666c8c9f6354ba0bf2f1fb7a396501f386096da42",
+      "bytes": 699
+    },
+    {
+      "configMap": "flyway-read-model-eservice-template",
+      "key": "V1.8__Create_Eservice_Template_Version_Async_Exchange_Properties.sql",
+      "sha256": "18ffb2f46da61633a44009b434e506423adbd00ea4392fd63310ab3016cbe196",
+      "bytes": 1225
+    },
+    {
+      "configMap": "flyway-read-model-eservice-template",
+      "key": "V1.9__Grant_Access_Async_Exchange_EServiceTemplate.sql",
+      "sha256": "05aa6b866f8ee147d468e1ec76f4a3eb6b6be067b01c4a1b68ab03f873423e9e",
+      "bytes": 543
+    },
+    {
+      "configMap": "flyway-read-model-key",
+      "key": "V1__Init_ClientJWKKey.sql",
+      "sha256": "1e50013a3f4c62d0d08e7392423b91b8049bfcd69b5b662f901606f8f0f48183",
+      "bytes": 821
+    },
+    {
+      "configMap": "flyway-read-model-key",
+      "key": "V1.1__Grant_Access_Jobs_Consumers_ClientJWKKey.sql",
+      "sha256": "7d1bdde468368392f326a5d2086b285ef3f599c9cbb6f289fbbebbd224542e57",
+      "bytes": 190
+    },
+    {
+      "configMap": "flyway-read-model-key",
+      "key": "V1.2__Grant_Access_AuthorizationProcessUser_ClientJWKKey.sql",
+      "sha256": "955ccdf78e1b40f3ea5874112c22a9ce41daddaaed0a20a9a5e71c2253c3f451",
+      "bytes": 210
+    },
+    {
+      "configMap": "flyway-read-model-notification-config",
+      "key": "V1__Init_NotificationConfig.sql",
+      "sha256": "ab1055c954f32151be9a69ac8b0f0bff20345b3081a42ee697d304c3f1d57044",
+      "bytes": 2829
+    },
+    {
+      "configMap": "flyway-read-model-notification-config",
+      "key": "V1.1__Grant_Access_NotificationDispatchers_NotificationConfig.sql",
+      "sha256": "ab39d3a23194258eb7cb24ce66f1925b3c1603160136c80747b3df72a63083ee",
+      "bytes": 351
+    },
+    {
+      "configMap": "flyway-read-model-notification-config",
+      "key": "V1.2__Update_Email_Notification_Preference.sql",
+      "sha256": "090038b6612e8975d56f9ea4996e944203ad38b332b81879336651a9d317f0ca",
+      "bytes": 527
+    },
+    {
+      "configMap": "flyway-read-model-notification-config",
+      "key": "V1.3__Grant_Access_EmailDigestDispatcher_NotificationConfig.sql",
+      "sha256": "6e03bf6837e7b044e87ab56156fcbc5081538e91fb275c7a565479a37b621c5f",
+      "bytes": 224
+    },
+    {
+      "configMap": "flyway-read-model-notification-config",
+      "key": "V1.4__Grant_Access_ScheduledNotificationDispatchers_NotificationConfig.sql",
+      "sha256": "b1241539bd45f9d232126a40a1d8ae2227e54bcba42500fd3607face0a684180",
+      "bytes": 380
+    },
+    {
+      "configMap": "flyway-read-model-producer-key",
+      "key": "V1__Init_ProducerJWKKey.sql",
+      "sha256": "09bf991d10c8641418f9a1b2e27f178335464abf9518f40fc3f19a86ae12e31b",
+      "bytes": 881
+    },
+    {
+      "configMap": "flyway-read-model-producer-key",
+      "key": "V1.1__Grant_Access_Jobs_Consumers_ProducerJWKKey.sql",
+      "sha256": "5154759114b90b34496df14518056c7ce01b6540481d44f00c1ea87aa8abe8c4",
+      "bytes": 194
+    },
+    {
+      "configMap": "flyway-read-model-producer-key",
+      "key": "V1.2__Grant_Access_AuthorizationProcessUser_ProducerJWKKey.sql",
+      "sha256": "0d99c989b362e1b6afb09cff23cc7cdba15e6be7651e0501cf00710120be4d66",
+      "bytes": 214
+    },
+    {
+      "configMap": "flyway-read-model-producer-keychain",
+      "key": "V1__Init_ProducerKeychain.sql",
+      "sha256": "c361f5d164be036eb283a384586f4b8c19ca65036cd50c734dedd5f44c6716f3",
+      "bytes": 3746
+    },
+    {
+      "configMap": "flyway-read-model-producer-keychain",
+      "key": "V1.1__Grant_Access_AsyncTokenGenerationRMChecker_ProducerKeychain.sql",
+      "sha256": "2dbac4a20778e38d06d115447047f154c4c36a45a31143d9ff070e1df5374de5",
+      "bytes": 254
+    },
+    {
+      "configMap": "flyway-read-model-producer-keychain",
+      "key": "V1.2__Grant_Access_NotificationDispatchers_ProducerKeychain.sql",
+      "sha256": "f08e029b5995794110b33c6605dd49949515a08dd11601ab403bf074a6c3cad7",
+      "bytes": 344
+    },
+    {
+      "configMap": "flyway-read-model-producer-keychain",
+      "key": "V1.3__Grant_Access_ScheduledNotificationDispatchers_ProducerKeychain.sql",
+      "sha256": "2157e20a6fea0a0b323ca26aaa805ac0cd998cea1adf6e3ac0dd592c4c2b8ae6",
+      "bytes": 376
+    },
+    {
+      "configMap": "flyway-read-model-purpose-template",
+      "key": "V1__Init_PurposeTemplate.sql",
+      "sha256": "8168d9d628fcaf4463a7a8e116f4c93983b9a9477945fe30d838f6e116a53e32",
+      "bytes": 4519
+    },
+    {
+      "configMap": "flyway-read-model-purpose-template",
+      "key": "V1.1__Grant_Access_PurposeProcess_Purpose_Template.sql",
+      "sha256": "2ed6be71845243f6c4236692c4c35af8e2ef32ea37363bc2536dd60a70b81c61",
+      "bytes": 202
+    },
+    {
+      "configMap": "flyway-read-model-purpose-template",
+      "key": "V1.2__Add_Tables_DocumentArchiving_Purpose_Template.sql",
+      "sha256": "167e689e6399d5cee0c9b39c63f52f5c4f00b43982ae7df56c8514d6ddff1347",
+      "bytes": 2976
+    },
+    {
+      "configMap": "flyway-read-model-purpose-template",
+      "key": "V1.3__Add_Table_EServiceTemplateVersionPurposeTemplate.sql",
+      "sha256": "761dcac12ede3af4c9718887db7622486d7d20632c07c570761485569c72529e",
+      "bytes": 1326
+    },
+    {
+      "configMap": "flyway-read-model-purpose-template",
+      "key": "V1.4__Grant_Catalog_Process_Read_Access.sql",
+      "sha256": "dad34352db99d0e1136f826b8dc4f05aa53d5322846b60e7d8f4f7de36f7287a",
+      "bytes": 335
+    },
+    {
+      "configMap": "flyway-read-model-purpose-template",
+      "key": "V1.5__Grant_Catalog_Process_EService_Template_Link_Read_Access.sql",
+      "sha256": "2e9f269dad5b3f2d138d6f8db1d1d28af05a74477b834e22cffd8b9ed7d583e7",
+      "bytes": 136
+    },
+    {
+      "configMap": "flyway-read-model-purpose-template",
+      "key": "V1.6__Grant_Access_JobDatalakeExport_PurposeTemplate.sql",
+      "sha256": "18b9e9a1d6a24712dd8ac42c91b7309a268a8891bda8d27deb82943350caf3f7",
+      "bytes": 212
+    },
+    {
+      "configMap": "flyway-read-model-purpose",
+      "key": "V1__Init_Purpose.sql",
+      "sha256": "6f45b65c9dd95b4fddfcafaa0e0d54df17c29eab2112b19d71e5ead8d7184245",
+      "bytes": 4951
+    },
+    {
+      "configMap": "flyway-read-model-purpose",
+      "key": "V1.1__Grant_Access_Jobs_Consumers_Purpose.sql",
+      "sha256": "9fe81a0464ed99f3a1d81aff40e47cac5b03d7318a60611bfb44ee4bd8079300",
+      "bytes": 804
+    },
+    {
+      "configMap": "flyway-read-model-purpose",
+      "key": "V1.10__Grant_Access_EmailDigestDispatcher_Purpose.sql",
+      "sha256": "b455b1e670a2c07872ee85933aed7a9f488359a3e5b065d5a929b42d7e004404",
+      "bytes": 200
+    },
+    {
+      "configMap": "flyway-read-model-purpose",
+      "key": "V1.11__Grant_Access_AsyncTokenGenerationRMChecker_Purpose.sql",
+      "sha256": "a89dde57c4c70350ec85bf28e568a59e94b8e1a40483559bfc6d9a210ad41d98",
+      "bytes": 234
+    },
+    {
+      "configMap": "flyway-read-model-purpose",
+      "key": "V1.12__Add_Column_TenantKind_RiskAnalysisForm_Purpose.sql",
+      "sha256": "d0eb9fa697474378c806d678d8114feb6bc3260e07bdbd383bd689142a8df992",
+      "bytes": 107
+    },
+    {
+      "configMap": "flyway-read-model-purpose",
+      "key": "V1.13__Grant_Access_RiskAnalysisProcessingJob_Purpose.sql",
+      "sha256": "20f7557c8773f91a7ca7b72a399a7efb82c33330c3b3724cabeb88063a6c8581",
+      "bytes": 202
+    },
+    {
+      "configMap": "flyway-read-model-purpose",
+      "key": "V1.14__Grant_Access_ScheduledNotificationDispatchers_Purpose.sql",
+      "sha256": "a0cb912c5c71b1cef95c700d5e8c752378985982bafda39ed27a076db2f63d22",
+      "bytes": 356
+    },
+    {
+      "configMap": "flyway-read-model-purpose",
+      "key": "V1.15__Add_reviewer_workflow_Purpose.sql",
+      "sha256": "8d1d8259b7c585a6b937b9aef791b8e50f90ff1b57dc2dce949fa5352562eaee",
+      "bytes": 1423
+    },
+    {
+      "configMap": "flyway-read-model-purpose",
+      "key": "V1.16__Grant_Access_risk_analysis_reviewer.sql",
+      "sha256": "ae7ff5273c525df2739a77893c312952791823b186a446485c43116bb49946ec",
+      "bytes": 974
+    },
+    {
+      "configMap": "flyway-read-model-purpose",
+      "key": "V1.17__Add_WaitingForApprovalReason_PurposeVersion.sql",
+      "sha256": "3cb8e9858879755772499d17974e00a46b756743ab4afd86d9e5b72d5d78ad6d",
+      "bytes": 112
+    },
+    {
+      "configMap": "flyway-read-model-purpose",
+      "key": "V1.18__Update_reviewer_workflow.sql",
+      "sha256": "d56713fa14fe9d3d65e6ede87163bdcfec495b4cd42ed118c60389e22fb55e98",
+      "bytes": 581
+    },
+    {
+      "configMap": "flyway-read-model-purpose",
+      "key": "V1.19__Grant_Read_Purpose_Schema_to_Catalog_Process_User_for_Producer_Dashboard.sql",
+      "sha256": "bc24d1e9176955c4196de7f348f90d035a3be030ea566ab0d0fe6e4cb6739812",
+      "bytes": 184
+    },
+    {
+      "configMap": "flyway-read-model-purpose",
+      "key": "V1.2__Update_NotNull_Column_RiskAnalysisAnswer_Purpose.sql",
+      "sha256": "1ca8ed722c130deb920e37d7044311c091bc31d6a19bec941b2181f1ab8bb948",
+      "bytes": 305
+    },
+    {
+      "configMap": "flyway-read-model-purpose",
+      "key": "V1.3__Add_Column_PurposeTemplateId_Purpose.sql",
+      "sha256": "fd23ca5789b8cef8f49e55fbaccba84a4bb4e74129f332ee3effeb2a03e2002a",
+      "bytes": 93
+    },
+    {
+      "configMap": "flyway-read-model-purpose",
+      "key": "V1.4__Create_Table_PurposeVersionStamp.sql",
+      "sha256": "a67901038d92d9c6341877d26160e4290cc6d2f0b629aa26dc1f751332fe5bf5",
+      "bytes": 907
+    },
+    {
+      "configMap": "flyway-read-model-purpose",
+      "key": "V1.5__Allow_AuthorizationProcess_To_Read_PurposeVersionStamp.sql",
+      "sha256": "271ac779ea2648d4b1a70b269804e5086b488146a431a916b9af4473864c3a13",
+      "bytes": 112
+    },
+    {
+      "configMap": "flyway-read-model-purpose",
+      "key": "V1.6__Allow_Jobs_To_Read_PurposeVersionStamp.sql",
+      "sha256": "d234f1ed0a2798c6b4df15f60726324f29cafbf95c6fd1dfd5f3b5f2c698bd0c",
+      "bytes": 341
+    },
+    {
+      "configMap": "flyway-read-model-purpose",
+      "key": "V1.7__Allow_DelegationItemsArchiver_To_Read_PurposeVersionStamp.sql",
+      "sha256": "38f1c7fb0b31c635f3852bdb7a35fe83e68152f31d2383a042ba286282d8d447",
+      "bytes": 116
+    },
+    {
+      "configMap": "flyway-read-model-purpose",
+      "key": "V1.8__Add_Archiviazione_Documentale_signed_document_table.sql",
+      "sha256": "6ba248cabe28e7516a537b43ad4d820375e65914631558de1506b51b252b2389",
+      "bytes": 1648
+    },
+    {
+      "configMap": "flyway-read-model-purpose",
+      "key": "V1.9__Grant_Access_NotificationDispatchers_Purpose.sql",
+      "sha256": "66d62daea5648535db6d4d46750502a834f81feeb68a92860b6302b7c2613edb",
+      "bytes": 324
+    },
+    {
+      "configMap": "flyway-read-model-tenant",
+      "key": "V1__Init_Tenant.sql",
+      "sha256": "ecdf0f834f63574d8bdb42b01a5d7eeac0b45745468647820ed4b0eec621c88c",
+      "bytes": 9487
+    },
+    {
+      "configMap": "flyway-read-model-tenant",
+      "key": "V1.1__Grant_Access_Jobs_Consumers_Tenant.sql",
+      "sha256": "3f50fcb0b8ff9881e3548ac1e48228bb4a63d69570ac1bde86cec57b799f64bb",
+      "bytes": 2048
+    },
+    {
+      "configMap": "flyway-read-model-tenant",
+      "key": "V1.10__Add_SelfcareInstitutionType_Tenant.sql",
+      "sha256": "e141bab19bf958f1cdb6f8e71a7ad492fda0dd5073b7078dc939c81abd9b4267",
+      "bytes": 88
+    },
+    {
+      "configMap": "flyway-read-model-tenant",
+      "key": "V1.11__AddTables_AttributiCertificatiDiscreti_Tenant.sql",
+      "sha256": "c7409fa8583baf099a9012fdc48bb431aa749c0bd10062e4cdff9adbd9750684",
+      "bytes": 3464
+    },
+    {
+      "configMap": "flyway-read-model-tenant",
+      "key": "V1.12__Grant_Access_ScheduledNotificationDispatchers_Tenant.sql",
+      "sha256": "f9e13bbb28f31b72665ebc109147d74bc7b3f5ae09e5f1781027adce11d224dd",
+      "bytes": 354
+    },
+    {
+      "configMap": "flyway-read-model-tenant",
+      "key": "V1.13__Add_Search_Vector_Keyword_Search_Tenant.sql",
+      "sha256": "75e2a4dc716a0d543018673da61e5de1cb3a7150ed20990c8b04e2703bb6b0bb",
+      "bytes": 1471
+    },
+    {
+      "configMap": "flyway-read-model-tenant",
+      "key": "V1.14__Add_ContactId_Tenant.sql",
+      "sha256": "3a18de6b41e3c992770e7d402c4f7797e5a1cc6d0b6c43613c7af6cc32e2aae6",
+      "bytes": 84
+    },
+    {
+      "configMap": "flyway-read-model-tenant",
+      "key": "V1.15__Add_Tenant_Hierarchy.sql",
+      "sha256": "ec2748d91822e39237ed8000faa30fdf9c9985245eb1264091f88b0901597db5",
+      "bytes": 138
+    },
+    {
+      "configMap": "flyway-read-model-tenant",
+      "key": "V1.2__Grant_Access_PurposeTemplateProcess_Tenant.sql",
+      "sha256": "d4eb9e82849cc125827128adac7bab230d45584f2f33a7a3b00992e24de3a898",
+      "bytes": 200
+    },
+    {
+      "configMap": "flyway-read-model-tenant",
+      "key": "V1.3__Grant_Access_DocumentsGenerator_Tenant.sql",
+      "sha256": "14adbd9670122ea4ecce7d01968c76714aa5b7f93032bb55875df7763f5cd60c",
+      "bytes": 190
+    },
+    {
+      "configMap": "flyway-read-model-tenant",
+      "key": "V1.4__Grant_Access_NotificationDispatchers_Tenant.sql",
+      "sha256": "78a2bf56c034d76e981a05dab3e3aef05ea39c5da0d4a158ea7f30ea7575ecc7",
+      "bytes": 322
+    },
+    {
+      "configMap": "flyway-read-model-tenant",
+      "key": "V1.5__Grant_Access_EmailSender_Tenant.sql",
+      "sha256": "681f545a35b5e5efc5ceb3657526fa9b39061b5e94811991c1acefdaab20d438",
+      "bytes": 176
+    },
+    {
+      "configMap": "flyway-read-model-tenant",
+      "key": "V1.6__Grant_Access_NotificationUserLifecycleConsumer_Tenant.sql",
+      "sha256": "9b0746fcb9aede9284e9a2547764df071c8b35e5f392c871747418c603f3889e",
+      "bytes": 224
+    },
+    {
+      "configMap": "flyway-read-model-tenant",
+      "key": "V1.7__Grant_Access_NotificationConfigProcessUser_Tenant.sql",
+      "sha256": "6506b40a82e6b8bb1f5a90cdcf457af46f80931a0b7352fd9c8cc1036b0b2b5b",
+      "bytes": 206
+    },
+    {
+      "configMap": "flyway-read-model-tenant",
+      "key": "V1.8__Grant_Access_EmailDigestDispatcher_Tenant.sql",
+      "sha256": "38c0fb511fc64a17e4cc2c77a8338297901aa3aff07ff965251f98c458efc655",
+      "bytes": 394
+    },
+    {
+      "configMap": "flyway-read-model-tenant",
+      "key": "V1.9__Grant_Access_JobPrivateCertifiedAttributesImporter_Tenant.sql",
+      "sha256": "93ca459ce7f9c3b7ab8de03a7759b4257ba178dde26da4720c6f29fccf3cb698",
+      "bytes": 226
+    },
+    {
+      "configMap": "flyway-scheduled-notification",
+      "key": "V1__Init.sql",
+      "sha256": "f9e78af33b785f1635678e9da39cfe409a710030443e56578289a3d662655349",
+      "bytes": 1769
+    },
+    {
+      "configMap": "flyway-scheduled-notification",
+      "key": "V2__Add_skipped_at.sql",
+      "sha256": "f41d96d8af2cd58789f65001b362d5f0427b865572ee9f1cc64e8c5a0c7baa0e",
+      "bytes": 412
+    },
+    {
+      "configMap": "flyway-tenant-kind-history",
+      "key": "V1__Init_Tenant_Kind_History.sql",
+      "sha256": "1a690b51f886468571274b25eb8eaa30333ee823bcb49d1fb32f066a8c1455c1",
+      "bytes": 1024
+    }
+  ],
+  "consumers": [],
+  "anomalies": [],
+  "issues": [],
+  "context": "interop-qa-context"
+}
