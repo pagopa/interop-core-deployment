@@ -167,7 +167,7 @@ images:
     tenant-readmodel-writer:
       tag: "develop"
     tenant-v3-readmodel-writer-sql:
-      tag: "develop"
+      tag: "2.26.0-RC2"
     tenant-readmodel-writer-sql:
       tag: "develop"
     tenant-events-to-v3-converter:
