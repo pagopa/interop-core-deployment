@@ -33,5 +33,5 @@ externalSecrets:
 
 deployment:
   replicas: 0
-  envFromConfigmaps:
-    TENANT_PROCESS_URL: "common-services-urls.TENANT_PROCESS_URL"
+  env:
+    TENANT_PROCESS_URL: "{{.Values.commons.servicesUrls.tenantProcessUrl}}"
