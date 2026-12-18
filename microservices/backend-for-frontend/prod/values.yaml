@@ -76,6 +76,21 @@ configmap:
   FRONTEND_BASE_URL: "https://selfcare.pagopa.it"
   DELEGATIONS_ALLOWED_ATTRIBUTE_ID: "18a1bf44-0afe-4ad8-859e-cca7adb7b1a9"
 
+externalSecrets:
+  app:
+    create: true
+    data:
+      - secretKey: SAML_PUBLIC_KEY
+        remoteRef:
+          key: app/backend/support-saml
+          property: SUPPORT_SAML_PUBLIC_KEY
+          version: uuid/c407acac-6c22-4d8e-9167-25acfed7f985
+      - secretKey: SELFCARE_V2_API_KEY
+        remoteRef:
+          key: app/backend/selfcare-v2
+          property: SELFCARE_V2_API_KEY
+          version: uuid/f7b6513e-5d77-45e6-b16f-eb0d748892cc
+
 deployment:
   replicas: 2
   env:
@@ -115,9 +130,6 @@ deployment:
     FEATURE_FLAG_CLIENT_ASSERTION_STRICT_CLAIMS_VALIDATION: "common-feature-flags.FEATURE_FLAG_CLIENT_ASSERTION_STRICT_CLAIMS_VALIDATION"
     FEATURE_FLAG_DPOP_CLIENT_ASSERTION_DEBUGGER: "common-feature-flags.FEATURE_FLAG_DPOP_CLIENT_ASSERTION_DEBUGGER"
     FEATURE_FLAG_ATTRIBUTE_CERTIFIED_DISCRETE: "common-feature-flags.FEATURE_FLAG_ATTRIBUTE_CERTIFIED_DISCRETE"
-  envFromSecrets:
-    SAML_PUBLIC_KEY: "support-saml.SUPPORT_SAML_PUBLIC_KEY"
-    SELFCARE_V2_API_KEY: "selfcare-v2.SELFCARE_V2_API_KEY"
   livenessProbe:
     httpGet:
       path: "/backend-for-frontend/1.0/status"

@@ -1,4 +1,5 @@
 namespace: "prod"
+deployMode: "KUBECTL_APPLY"
 
 cronjob:
   image:
@@ -22,3 +23,12 @@ local:
     INTERNAL_KEY_IDENTIFIER: "f514a529-971d-479d-88b8-dc0c48fd7b7f"
   awsAccountId: "697818730278"
   env: "prod"
+externalSecrets:
+  app:
+    secretStoreRef:
+      name: app-secret-store
+      kind: SecretStore
+  flywayInitContainer:
+    secretStoreRef:
+      name: app-secret-store
+      kind: SecretStore
