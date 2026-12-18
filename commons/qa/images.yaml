@@ -150,7 +150,11 @@ images:
       tag: "2.26.0-RC1"
     tenant-readmodel-writer:
       tag: "2.26.0-RC1"
+    tenant-v3-readmodel-writer-sql:
+      tag: "2.26.0-RC1"
     tenant-readmodel-writer-sql:
+      tag: "2.26.0-RC1"
+    tenant-events-to-v3-converter:
       tag: "2.26.0-RC1"
     tenant-kind-history-consumer:
       tag: "2.26.0-RC1"
