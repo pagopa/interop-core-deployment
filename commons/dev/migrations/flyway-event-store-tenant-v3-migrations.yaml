@@ -43,5 +43,5 @@ migrations:
       GRANT USAGE ON SCHEMA "${NAMESPACE}_tenant" TO
         "${NAMESPACE}_tenant_events_to_v3_converter_user";
       
-      GRANT SELECT ON TABLE "${NAMESPACE}_tenant_v3".events TO
+      GRANT SELECT ON TABLE "${NAMESPACE}_tenant".events TO
         "${NAMESPACE}_tenant_events_to_v3_converter_user";
