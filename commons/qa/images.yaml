@@ -150,9 +150,9 @@ images:
       tag: "2.26.0-RC2"
     tenant-readmodel-writer:
       tag: "2.26.0-RC2"
-    tenant-v3-readmodel-writer-sql:
-      tag: "2.26.0-RC2"  
     tenant-readmodel-writer-sql:
+      tag: "2.26.0-RC2"
+    tenant-v3-readmodel-writer-sql:
       tag: "2.26.0-RC2"
     tenant-events-to-v3-converter:
       tag: "2.26.0-RC2"
