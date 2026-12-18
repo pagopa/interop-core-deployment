@@ -20,7 +20,7 @@ commons:
   featureFlags:
     featureFlagAdminClient: "true"
     featureFlagAgreementApprovalPolicyUpdate: "true"
-    featureFlagAooUoAttributes: "false"
+    featureFlagAooUoAttributes: "true"
     featureFlagAsyncExchange: "true"
     featureFlagAttributeCertifiedDiscrete: "true"
     featureFlagClientAssertionStrictClaimsValidation: "true"
@@ -29,7 +29,7 @@ commons:
     featureFlagImprovedProducerVerificationClaims: "true"
     featureFlagNewOperators: "true"
     featureFlagPersonalDataPrevention: "true"
-    featureFlagProducerDashboard: "false"
+    featureFlagProducerDashboard: "true"
     featureFlagSql: "true"
     featureFlagTenantEventsV3: "false"
     featureFlagTenantKindInRiskAnalysis: "true"
