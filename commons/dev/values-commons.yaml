@@ -20,7 +20,7 @@ commons:
   featureFlags:
     featureFlagAdminClient: "true"
     featureFlagAgreementApprovalPolicyUpdate: "true"
-    featureFlagAooUoAttributes: "true"
+    featureFlagAooUoAttributes: "false"
     featureFlagAsyncExchange: "true"
     featureFlagAttributeCertifiedDiscrete: "true"
     featureFlagClientAssertionStrictClaimsValidation: "true"
