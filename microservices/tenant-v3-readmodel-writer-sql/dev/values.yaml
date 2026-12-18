@@ -2,7 +2,7 @@ name: "interop-be-tenant-v3-readmodel-writer-sql"
 techStack: nodejs
 
 serviceAccount:
-  roleArn: "arn:aws:iam::{{.Values.local.awsAccountId}}:role/interop-be-tenant-readmodel-writer-{{.Values.namespace}}-es1"
+  roleArn: "arn:aws:iam::{{.Values.local.awsAccountId}}:role/interop-be-tenant-v3-readmodel-writer-{{.Values.namespace}}-es1"
 
 service:
   create: false
