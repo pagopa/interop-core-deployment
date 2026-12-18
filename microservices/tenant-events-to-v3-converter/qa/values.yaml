@@ -62,6 +62,8 @@ deployment:
       POSTGRES_HOST: "{{.Values.commons.eventStore.eventstoreDbHost}}"
       POSTGRES_PORT: "{{.Values.commons.eventStore.eventstoreDbPort}}"
       POSTGRES_DB: "{{.Values.commons.eventStore.eventstoreDbName}}"
+  image:
+    repositoryName: interop-be-tenant-events-v3-converter
   env:
     LOG_LEVEL: "info"
     EVENTSTORE_DB_HOST: "{{.Values.commons.eventStore.eventstoreDbHost}}"
