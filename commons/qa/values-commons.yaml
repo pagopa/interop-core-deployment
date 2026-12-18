@@ -29,7 +29,7 @@ commons:
     featureFlagImprovedProducerVerificationClaims: "true"
     featureFlagNewOperators: "true"
     featureFlagPersonalDataPrevention: "true"
-    featureFlagProducerDashboard: "true"
+    featureFlagProducerDashboard: "false"
     featureFlagSql: "true"
     featureFlagTenantEventsV3: "false"
     featureFlagTenantKindInRiskAnalysis: "true"
