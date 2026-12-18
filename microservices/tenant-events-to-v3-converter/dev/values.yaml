@@ -1,0 +1,84 @@
+name: "interop-be-tenant-events-to-v3-converter"
+techStack: "nodejs"
+
+serviceAccount:
+  roleArn: "arn:aws:iam::{{.Values.local.awsAccountId}}:role/interop-be-tenant-events-to-v3-converter-{{.Values.namespace}}-es1"
+
+service:
+  create: false
+
+configmap:
+  EVENTSTORE_DB_SCHEMA: "{{.Values.namespace}}_tenant"
+  TARGET_EVENTSTORE_DB_SCHEMA: "{{.Values.namespace}}_tenant_v3"
+  KAFKA_GROUP_ID: "{{.Values.namespace}}-tenant-events-to-v3-converter"
+  TOPIC_STARTING_OFFSET: "earliest"
+  DRY_RUN: "false"
+  STATS_LOG_INTERVAL: "1000"
+
+externalSecrets:
+  flywayInitContainer:
+    create: true
+    data:
+      - secretKey: FLYWAY_USER
+        remoteRef:
+          key: app/backend/event-store
+          property: POSTGRES_USR
+          version: uuid/6e4e8f69-be18-4c6e-832a-248bfb462151
+      - secretKey: FLYWAY_PASSWORD
+        remoteRef:
+          key: app/backend/event-store
+          property: POSTGRES_PSW
+          version: uuid/6e4e8f69-be18-4c6e-832a-248bfb462151
+  app:
+    create: true
+    data:
+      - secretKey: EVENTSTORE_DB_USERNAME
+        remoteRef:
+          key: rds/interop-platform-data-dev/users/dev_tenant_events_to_v3_converter_user
+          property: username
+          version: uuid/terraform-V7NjXAEKEpWnkkmQyUv78dLxyX
+      - secretKey: EVENTSTORE_DB_PASSWORD
+        remoteRef:
+          key: rds/interop-platform-data-dev/users/dev_tenant_events_to_v3_converter_user
+          property: password
+          version: uuid/terraform-V7NjXAEKEpWnkkmQyUv78dLxyX
+      - secretKey: CONTACT_DATA_DB_USERNAME
+        remoteRef:
+          key: rds/interop-platform-data-dev/users/dev_tenant_events_to_v3_converter_user
+          property: username
+          version: uuid/terraform-V7NjXAEKEpWnkkmQyUv78dLxyX
+      - secretKey: CONTACT_DATA_DB_PASSWORD
+        remoteRef:
+          key: rds/interop-platform-data-dev/users/dev_tenant_events_to_v3_converter_user
+          property: password
+          version: uuid/terraform-V7NjXAEKEpWnkkmQyUv78dLxyX
+
+deployment:
+  flywayInitContainer:
+    create: true
+    migrationDomain: "flyway-event-store-tenant-v3-migrations"
+    env:
+      FLYWAY_CREATE_SCHEMAS: "true"
+      FLYWAY_PLACEHOLDER_REPLACEMENT: "true"
+      FLYWAY_PLACEHOLDERS_NAMESPACE: "{{.Values.namespace}}"
+      FLYWAY_URL: "jdbc:postgresql://{{.Values.commons.eventStore.eventstoreDbHost}}:{{.Values.commons.eventStore.eventstoreDbPort}}/{{.Values.commons.eventStore.eventstoreDbName}}"
+      FLYWAY_SCHEMAS: "{{.Values.namespace}}_tenant_v3"
+      POSTGRES_HOST: "{{.Values.commons.eventStore.eventstoreDbHost}}"
+      POSTGRES_PORT: "{{.Values.commons.eventStore.eventstoreDbPort}}"
+      POSTGRES_DB: "{{.Values.commons.eventStore.eventstoreDbName}}"
+  env:
+    LOG_LEVEL: "info"
+    EVENTSTORE_DB_HOST: "{{.Values.commons.eventStore.eventstoreDbHost}}"
+    EVENTSTORE_DB_NAME: "{{.Values.commons.eventStore.eventstoreDbName}}"
+    EVENTSTORE_DB_PORT: "{{.Values.commons.eventStore.eventstoreDbPort}}"
+    EVENTSTORE_DB_USE_SSL: "true"
+    CONTACT_DATA_DB_HOST: "{{.Values.commons.contactDataDb.dbHostRw}}"
+    CONTACT_DATA_DB_NAME: "{{.Values.commons.contactDataDb.dbName}}"
+    CONTACT_DATA_DB_PORT: "{{.Values.commons.contactDataDb.dbPort}}"
+    CONTACT_DATA_DB_USE_SSL: "{{.Values.commons.contactDataDb.dbUseSsl}}"
+    CONTACT_DATA_DB_SCHEMA: "{{.Values.commons.contactDataDb.dbSchema}}"
+    KAFKA_BROKERS: "{{.Values.commons.kafka.kafkaBrokers}}"
+    TENANT_TOPIC: "{{.Values.commons.kafka.tenantTopic}}"
+  envFromFieldRef:
+    AWS_ROLE_SESSION_NAME: "metadata.name"
+    KAFKA_CLIENT_ID: "metadata.name"
