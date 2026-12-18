@@ -166,7 +166,11 @@ images:
       tag: "develop"
     tenant-readmodel-writer:
       tag: "develop"
+    tenant-v3-readmodel-writer-sql:
+      tag: "develop"
     tenant-readmodel-writer-sql:
+      tag: "develop"
+    tenant-events-to-v3-converter:
       tag: "develop"
     tenant-kind-history-consumer:
       tag: "develop"
