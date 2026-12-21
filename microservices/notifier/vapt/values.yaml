@@ -88,7 +88,7 @@ externalSecrets:
 deployment:
   flywayInitContainer:
     create: true
-    migrationsConfigmap: "common-db-migrations"
+    migrationDomain: "v1-scala-common-db-migrations"
     env:
       FLYWAY_URL: "jdbc:postgresql://{{.Values.commons.eventStore.eventstoreDbHost}}:{{.Values.commons.eventStore.eventstoreDbPort}}/$(POSTGRES_DB)"
       FLYWAY_CREATE_SCHEMAS: "true"
