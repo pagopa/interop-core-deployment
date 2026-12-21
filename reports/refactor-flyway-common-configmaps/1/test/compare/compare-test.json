@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-21T15:23:13.888Z",
+  "repository": "/Users/michele.dellipaoli/Desktop/workspace/interop/interop-core-deployment/reports/refactor-flyway-common-configmaps/1/test/repository/repository-migrations-test.json",
+  "cluster": "/Users/michele.dellipaoli/Desktop/workspace/interop/interop-core-deployment/reports/refactor-flyway-common-configmaps/1/test/cluster/cluster-migrations-test.json",
+  "summary": {
+    "total": 0,
+    "bySeverity": {
+      "critical": 0,
+      "warning": 0,
+      "info": 0
+    },
+    "byCode": {},
+    "affectedConfigMaps": 0,
+    "affectedWorkloads": 0
+  },
+  "differences": [],
+  "success": true
+}

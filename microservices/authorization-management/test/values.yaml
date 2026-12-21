@@ -74,7 +74,7 @@ deployment:
     runAsUser: 1001
   flywayInitContainer:
     create: true
-    migrationsConfigmap: "common-db-migrations"
+    migrationDomain: "v1-scala-common-db-migrations"
     env:
       FLYWAY_CREATE_SCHEMAS: "true"
       FLYWAY_PLACEHOLDER_REPLACEMENT: "true"
