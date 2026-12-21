@@ -1,0 +1,136 @@
+commons:
+  digestTrackingDb:
+    dbHostRo: interop-platform-data-vapt.cluster-ro-c1simiia6fq8.eu-south-1.rds.amazonaws.com
+    dbHostRw: interop-platform-data-vapt.cluster-c1simiia6fq8.eu-south-1.rds.amazonaws.com
+    dbName: digest_tracking
+    dbPort: "5432"
+    dbSchema: vapt_digest_tracking
+    dbUseSsl: "true"
+  eventStore:
+    eventstoreDbHost: interop-platform-data-vapt.cluster-c1simiia6fq8.eu-south-1.rds.amazonaws.com
+    eventstoreDbName: persistence_management
+    eventstoreDbPort: "5432"
+  featureFlags:
+    featureFlagAdminClient: "true"
+    featureFlagAgreementApprovalPolicyUpdate: "true"
+    featureFlagAsyncExchange: "true"
+    featureFlagAttributeCertifiedDiscrete: "true"
+    featureFlagClientAssertionStrictClaimsValidation: "true"
+    featureFlagDelegationConstraintSkip: "false"
+    featureFlagDpopClientAssertionDebugger: "true"
+    featureFlagImprovedProducerVerificationClaims: "true"
+    featureFlagNewOperators: "true"
+    featureFlagSql: "true"
+    featureFlagTenantKindInRiskAnalysis: "true"
+  inAppNotificationDb:
+    dbHost: interop-platform-data-vapt.cluster-c1simiia6fq8.eu-south-1.rds.amazonaws.com
+    dbName: in_app_notification
+    dbPort: "5432"
+    dbSchema: vapt_notification
+    dbUseSsl: "true"
+  kafka:
+    agreementOutboundTopic: outbound.vapt_agreement.events
+    agreementTopic: event-store.vapt_agreement.events
+    apiTokenAuditingTopic: vapt_authorization-server.generated-m2m-jwt
+    applicationAuditTopic: vapt_application.audit
+    attributeTopic: event-store.vapt_attribute_registry.events
+    authorizationTopic: event-store.vapt_authorization.events
+    catalogOutboundTopic: outbound.vapt_catalog.events
+    catalogTopic: event-store.vapt_catalog.events
+    consumerTokenAuditingTopic: vapt_authorization-server.generated-jwt
+    delegationOutboundTopic: outbound.vapt_delegation.events
+    delegationTopic: event-store.vapt_delegation.events
+    emailDispatchTopic: vapt_email-dispatch.emails
+    eserviceTemplateOutboundTopic: outbound.vapt_eservice_template.events
+    eserviceTemplateTopic: event-store.vapt_eservice_template.events
+    kafkaBrokers: b-2.interopplatformevents.mlfzz3.c3.kafka.eu-south-1.amazonaws.com:9098,b-3.interopplatformevents.mlfzz3.c3.kafka.eu-south-1.amazonaws.com:9098,b-1.interopplatformevents.mlfzz3.c3.kafka.eu-south-1.amazonaws.com:9098
+    notificationConfigTopic: event-store.vapt_notification_config.events
+    purposeOutboundTopic: outbound.vapt_purpose.events
+    purposeTemplateTopic: event-store.vapt_purpose_template.events
+    purposeTopic: event-store.vapt_purpose.events
+    tenantOutboundTopic: outbound.vapt_tenant.events
+    tenantTopic: event-store.vapt_tenant.events
+  m2mEventsDb:
+    dbHostRo: interop-platform-data-vapt.cluster-ro-c1simiia6fq8.eu-south-1.rds.amazonaws.com
+    dbHostRw: interop-platform-data-vapt.cluster-c1simiia6fq8.eu-south-1.rds.amazonaws.com
+    dbName: m2m_events
+    dbPort: "5432"
+    dbSchema: vapt_m2m_event
+    dbUseSsl: "true"
+  manualArchiving:
+    gracePeriodArchivingEserviceDays: "90"
+  readModel:
+    readmodelDbHost: interop-read-model-vapt.cluster-c1simiia6fq8.eu-south-1.docdb.amazonaws.com
+    readmodelDbName: read-model
+    readmodelDbPort: "27017"
+    readmodelReadPreference: secondaryPreferred
+    readmodelReplicaSet: rs0
+  readModelSql:
+    dbHostRo: interop-platform-data-vapt.cluster-ro-c1simiia6fq8.eu-south-1.rds.amazonaws.com
+    dbHostRw: interop-platform-data-vapt.cluster-c1simiia6fq8.eu-south-1.rds.amazonaws.com
+    dbName: read_model
+    dbPort: "5432"
+    dbSchemaAgreement: vapt_agreement
+    dbSchemaAttribute: vapt_attribute
+    dbSchemaCatalog: vapt_catalog
+    dbSchemaClient: vapt_client
+    dbSchemaClientJwkKey: vapt_client_jwk_key
+    dbSchemaDelegation: vapt_delegation
+    dbSchemaEserviceTemplate: vapt_eservice_template
+    dbSchemaNotificationConfig: vapt_notification_config
+    dbSchemaProducerJwkKey: vapt_producer_jwk_key
+    dbSchemaProducerKeychain: vapt_producer_keychain
+    dbSchemaPurpose: vapt_purpose
+    dbSchemaPurposeTemplate: vapt_purpose_template
+    dbSchemaTenant: vapt_tenant
+    dbUseSsl: "true"
+  redis:
+    redisHost: redis.vapt.svc.cluster.local
+    redisPort: "6379"
+  safeStorage:
+    baseUrl: http://vpce-072d92b383ea78c85-3epmfakv.vpce-svc-075ebde4859d4c631.eu-south-1.vpce.amazonaws.com:8080
+    docStatus: SAVED
+    docType: INTEROP_LEGAL_FACTS
+    liveRequestsDynamoTableName: interop-safe-storage-signature-tracking-vapt
+  scheduledNotificationDb:
+    dbHost: interop-platform-data-vapt.cluster-c1simiia6fq8.eu-south-1.rds.amazonaws.com
+    dbName: scheduled_notification
+    dbPort: "5432"
+    dbSchema: vapt_scheduled_notification
+    dbUseSsl: "true"
+  selfcare:
+    selfcareBaseUrl: https://uat.selfcare.pagopa.it
+    selfcareContractsTopic: sc-contracts
+    selfcareKafkaBrokers: selc-u-eventhub-ns.servicebus.windows.net:9093
+    selfcareLoginUrl: https://uat.selfcare.pagopa.it/auth/login
+    selfcareUsersTopic: sc-users
+    selfcareV2Url: https://api.uat.selfcare.pagopa.it/external/v2
+  servicesUrls:
+    agreementProcessUrl: http://interop-be-agreement-process.vapt.svc.cluster.local:8088
+    attributeRegistryProcessUrl: http://interop-be-attribute-registry-process.vapt.svc.cluster.local:8088
+    authorizationManagementUrl: http://interop-be-authorization-management.vapt.svc.cluster.local:8088/authorization-management/1.0
+    authorizationProcessUrl: http://interop-be-authorization-process.vapt.svc.cluster.local:8088
+    catalogProcessUrl: http://interop-be-catalog-process.vapt.svc.cluster.local:8088
+    delegationProcessUrl: http://interop-be-delegation-process.vapt.svc.cluster.local:8088
+    eserviceTemplateProcessUrl: http://interop-be-eservice-template-process.vapt.svc.cluster.local:8088
+    eventManagerUrl: http://interop-be-m2m-event-manager.vapt.svc.cluster.local:8088
+    inAppNotificationManagerUrl: http://interop-be-in-app-notification-manager.vapt.svc.cluster.local:8088
+    notificationConfigProcessUrl: http://interop-be-notification-config-process.vapt.svc.cluster.local:8088
+    notifierUrl: http://interop-be-notifier.vapt.svc.cluster.local:8088/notifier/1.0
+    purposeProcessUrl: http://interop-be-purpose-process.vapt.svc.cluster.local:8088
+    purposeTemplateProcessUrl: http://interop-be-purpose-template-process.vapt.svc.cluster.local:8088
+    tenantProcessUrl: http://interop-be-tenant-process.vapt.svc.cluster.local:8088
+  sqs:
+    applicationAuditFallbackSqsUrl: https://sqs.eu-south-1.amazonaws.com/565393043798/interop-analytics-application-audit-fallback-vapt
+  tenantKindHistoryDb:
+    dbHostRo: interop-platform-data-vapt.cluster-ro-c1simiia6fq8.eu-south-1.rds.amazonaws.com
+    dbHostRw: interop-platform-data-vapt.cluster-c1simiia6fq8.eu-south-1.rds.amazonaws.com
+    dbName: tenant_kind_history
+    dbPort: "5432"
+    dbSchema: vapt_tenant_kind_history
+    dbUseSsl: "true"
+  tokenGenerationReadModel:
+    producerKeychainPlatformStatesTableName: interop-async-exchanges-producer-keychain-platform-states-dev
+    tokenReadmodelInteractionsTableName: interop-async-exchanges-interactions-dev
+    tokenReadmodelPlatformStatesTableName: interop-platform-states-vapt
+    tokenReadmodelTokenStatesTableName: interop-token-generation-states-vapt
