@@ -50,7 +50,6 @@ externalSecrets:
           property: password
 
 deployment:
-  replicas: 0
   flywayInitContainer:
     create: true
     migrationDomain: "flyway-event-store-tenant-v3-migrations"
