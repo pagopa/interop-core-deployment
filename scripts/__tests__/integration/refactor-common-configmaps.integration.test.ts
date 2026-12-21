@@ -95,7 +95,8 @@ describe("common ConfigMap migration policy", () => {
     JOB_SHARED: "common-runtime.SHARED"
 `);
     succeed("task1-verify");
-    succeed("task2-classify");
+    const result = run("task2-classify");
+    expect(result.status, result.stderr + result.stdout).toBe(0);
     const classification = report("task-2-classify-common-configmaps-dev.json");
     const shared = classification.filter((row) => row.key === "SHARED");
     expect(shared).toHaveLength(3);
@@ -114,6 +115,25 @@ describe("common ConfigMap migration policy", () => {
     expect(classification.find((row) => row.key === "UNUSED")).toMatchObject({
       referenceCount: 0, distinctWorkloadCount: 0, keyReferenceCount: 0, classification: "OBSOLETE",
     });
+
+    const summary = report("task-2-classify-summary-dev.json");
+    const metric = (name: string) => summary.find((row) => row.metric === name)?.value;
+    expect(metric("rows")).toBe(7);
+    expect(metric("configMapKeys")).toBe(4);
+    expect(metric("references")).toBe(5);
+    expect(metric("classification.COMMON_VALUE")).toBe(1);
+    expect(metric("classification.WORKLOAD_VALUE")).toBe(1);
+    expect(metric("classification.OBSOLETE")).toBe(2);
+    expect(read(`${reports}/task-2-classify-summary-dev.csv`)).toContain("classification.COMMON_VALUE,1,Distinct ConfigMap keys");
+    expect(result.stdout).toContain("Classification report rows generated (grouped references): 7");
+    expect(result.stdout).toContain("COMMON_VALUE keys: 1");
+
+    const mappingResult = run("task3-build-mapping");
+    expect(mappingResult.status, mappingResult.stderr + mappingResult.stdout).toBe(0);
+    expect(mappingResult.stdout).toContain("Mapping rows generated (distinct ConfigMap keys): 4");
+    expect(mappingResult.stdout).toContain("Common values to generate: 4");
+    succeed("task5-build-common-values");
+    expect(Object.keys(YAML.parse(read(valuesFile)).commons.runtime)).toHaveLength(4);
 
     succeed("task0-compare-environments");
     const compared = report("task-0-compare-cross-environment-classification.json");
@@ -201,6 +221,37 @@ describe("common ConfigMap migration policy", () => {
 
     succeed("task7-migrate-workloads", "--apply");
     succeed("task6-validate-common-values");
+  });
+
+  it("counts identical key names in different ConfigMaps separately", () => {
+    write("commons/dev/configmaps/other.yaml", YAML.stringify({
+      apiVersion: "v1",
+      kind: "ConfigMap",
+      metadata: { name: "common-other" },
+      data: { SHARED: "other" },
+    }));
+    write("microservices/api/dev/values.yaml", `deployment:
+  envFromConfigmaps:
+    FIRST: "common-runtime.SHARED"
+    SECOND: "common-other.SHARED"
+`);
+    succeed("task1-verify");
+    succeed("task2-classify");
+    const summary = report("task-2-classify-summary-dev.json");
+    expect(summary.find((row) => row.metric === "classification.WORKLOAD_VALUE")?.value).toBe(2);
+    succeed("task3-build-mapping");
+    expect(report("task-3-mapping-common-values-dev.json").filter((row) => row.sourceKey === "SHARED"))
+      .toHaveLength(2);
+  });
+
+  it("distinguishes retained ConfigMap entries from common values in mapping totals", () => {
+    map([["SHARED", "COMMON_VALUE", 2], ["RETAINED", "KEEP_AS_CONFIGMAP", 1]]);
+    const result = run("task3-build-mapping");
+    expect(result.status, result.stderr + result.stdout).toBe(0);
+    expect(result.stdout).toContain("Mapping rows generated (distinct ConfigMap keys): 2");
+    expect(result.stdout).toContain("Common values to generate: 1");
+    succeed("task5-build-common-values");
+    expect(Object.keys(YAML.parse(read(valuesFile)).commons.runtime)).toHaveLength(1);
   });
 
   it("builds values without COMMON_VALUE rows and rejects missing or changed single/zero-consumer values", () => {

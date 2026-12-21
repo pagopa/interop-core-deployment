@@ -301,18 +301,18 @@ function summaryMetrics(summary: {
 
   const classificationDescription = (classification: string): string => {
     if (classification === "COMMON_VALUE") {
-      return "Rows for keys used by multiple consumers; migrated to common values";
+      return "Distinct ConfigMap keys used by multiple consumers; migrated to common values";
     }
     if (classification === "WORKLOAD_VALUE") {
-      return "Rows for keys used by only one consumer; classification retained for history, migrated to common values";
+      return "Distinct ConfigMap keys used by only one consumer; classification retained for history, migrated to common values";
     }
     if (classification === "KEEP_AS_CONFIGMAP") {
-      return "Rows for keys that should stay as ConfigMap entries because automatic classification was not safe or the reference needs explicit manual handling";
+      return "Distinct ConfigMap keys retained as ConfigMap entries for explicit manual handling";
     }
     if (classification === "OBSOLETE") {
-      return "Rows for keys with no detected consumers; classification retained for history, migrated to common values without adding consumers";
+      return "Distinct ConfigMap keys with no detected consumers; classification retained for history, migrated to common values without adding consumers";
     }
-    return `Rows classified as ${classification}`;
+    return `Distinct ConfigMap keys classified as ${classification}`;
   };
 
   add("environment", summary.environment, "Environment name used for this run");
@@ -476,6 +476,13 @@ function main(): void {
   fs.writeFileSync(args.outputCsv, `${toCsv(groupedRows)}\n`, "utf8");
   writeJsonReport(args.outputJson, toJsonRecords(groupedRows));
 
+  const keysByClassification = new Map<Classification, Set<string>>();
+  for (const row of groupedRows) {
+    const keys = keysByClassification.get(row.classification) ?? new Set<string>();
+    keys.add(keyId(row.configMap, row.key));
+    keysByClassification.set(row.classification, keys);
+  }
+
   const summary = {
     environment: args.env,
     inventoryJson: path.relative(args.root, args.inventoryJson),
@@ -488,10 +495,9 @@ function main(): void {
     conflictingClassificationKeys: new Set(groupedRows
       .filter((row) => row.classificationConflict)
       .map((row) => keyId(row.configMap, row.key))).size,
-    classificationCounts: groupedRows.reduce<Record<string, number>>((acc, row) => {
-      acc[row.classification] = (acc[row.classification] ?? 0) + 1;
-      return acc;
-    }, {}),
+    classificationCounts: Object.fromEntries(
+      [...keysByClassification].map(([classification, keys]) => [classification, keys.size]),
+    ),
     statusCounts: groupedRows.reduce<Record<string, number>>((acc, row) => {
       acc[row.status] = (acc[row.status] ?? 0) + 1;
       return acc;
@@ -507,10 +513,10 @@ function main(): void {
   console.log(`ConfigMap keys scanned: ${cmKeys.length}`);
   console.log(`Migration ConfigMaps excluded: ${excludedMigrationConfigMaps.size}`);
   console.log(`Workload references: ${summary.references}`);
-  console.log(`Rows generated: ${groupedRows.length}`);
+  console.log(`Classification report rows generated (grouped references): ${groupedRows.length}`);
 
   for (const classification of CLASSIFICATIONS) {
-    console.log(`${classification}: ${summary.classificationCounts[classification] ?? 0}`);
+    console.log(`${classification} keys: ${summary.classificationCounts[classification] ?? 0}`);
   }
 }
 
