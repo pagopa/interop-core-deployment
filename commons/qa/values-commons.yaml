@@ -61,6 +61,7 @@ commons:
     purposeTopic: event-store.qa_purpose.events
     tenantOutboundTopic: outbound.qa_tenant.events
     tenantTopic: event-store.qa_tenant.events
+    tenantV3Topic: event-store.qa_tenant_v3.events
   m2mEventsDb:
     dbHostRo: interop-platform-data-qa.cluster-ro-cwgb5whmdqov.eu-south-1.rds.amazonaws.com
     dbHostRw: interop-platform-data-qa.cluster-cwgb5whmdqov.eu-south-1.rds.amazonaws.com
@@ -94,6 +95,7 @@ commons:
     dbSchemaPurpose: qa_purpose
     dbSchemaPurposeTemplate: qa_purpose_template
     dbSchemaTenant: qa_tenant
+    dbSchemaTenantV3: qa_tenant_v3
     dbUseSsl: "true"
   redis:
     redisHost: redis.qa.svc.cluster.local

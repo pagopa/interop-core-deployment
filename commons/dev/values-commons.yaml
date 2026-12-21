@@ -60,6 +60,7 @@ commons:
     purposeTopic: event-store.dev_purpose.events
     tenantOutboundTopic: outbound.dev_tenant.events
     tenantTopic: event-store.dev_tenant.events
+    tenantV3Topic: event-store.dev_tenant_v3.events
   m2mEventsDb:
     dbHostRo: interop-platform-data-dev.cluster-ro-cevisn7oellx.eu-south-1.rds.amazonaws.com
     dbHostRw: interop-platform-data-dev.cluster-cevisn7oellx.eu-south-1.rds.amazonaws.com
@@ -91,6 +92,7 @@ commons:
     dbSchemaPurpose: dev_purpose
     dbSchemaPurposeTemplate: dev_purpose_template
     dbSchemaTenant: dev_tenant
+    dbSchemaTenantV3: dev_tenant_v3
     dbUseSsl: "true"
   redis:
     redisHost: redis.dev.svc.cluster.local
