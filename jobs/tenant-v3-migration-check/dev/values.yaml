@@ -36,7 +36,7 @@ externalSecrets:
           version: uuid/terraform-cElmYkJOvlwU8styXOuDhWrGfi
 
 cronjob:
-  suspend: true
+  suspend: false
   schedule: "0 4 * * *"
   failedJobsHistoryLimit: 1
   successfulJobsHistoryLimit: 1
