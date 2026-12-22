@@ -170,3 +170,7 @@ migrations:
 
       GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA "${NAMESPACE}_tenant_v3" TO "${NAMESPACE}_tenant_v3_rmw_user";
       GRANT SELECT ON ALL TABLES IN SCHEMA "${NAMESPACE}_tenant_v3" TO readonly_user;
+
+    V1.1__Grant_Access_TenantV3MigrationChecker_TenantV3.sql: |-
+      GRANT USAGE ON SCHEMA "${NAMESPACE}_tenant_v3" TO "${NAMESPACE}_tenant_v3_migration_checker_user";
+      GRANT SELECT ON ALL TABLES IN SCHEMA "${NAMESPACE}_tenant_v3" TO "${NAMESPACE}_tenant_v3_migration_checker_user";

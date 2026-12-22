@@ -372,3 +372,7 @@ migrations:
       ALTER TABLE "${NAMESPACE}_tenant".tenant
         ADD COLUMN IF NOT EXISTS parent_tenant_id UUID,
         ADD COLUMN IF NOT EXISTS root_tenant_id UUID;
+
+    V1.12__Grant_Access_TenantV3MigrationChecker_Tenant.sql: |-
+      GRANT USAGE ON SCHEMA "${NAMESPACE}_tenant" TO "${NAMESPACE}_tenant_v3_migration_checker_user";
+      GRANT SELECT ON ALL TABLES IN SCHEMA "${NAMESPACE}_tenant" TO "${NAMESPACE}_tenant_v3_migration_checker_user";
