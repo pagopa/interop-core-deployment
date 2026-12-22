@@ -35,7 +35,7 @@ spec:
           # repoURL: git@github.com:pagopa/interop-core-deployment.git
           path: "."
           directory:
-            exclude: "{package.json,package-lock.json,tsconfig.json}"
+            include: "*.yaml"
           targetRevision: HEAD
           ref: values
         - repoURL: https://pagopa.github.io/interop-eks-microservice-chart
