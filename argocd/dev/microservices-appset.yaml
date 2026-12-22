@@ -12,12 +12,14 @@ spec:
     - matrix:
         generators:
           - git:
-              repoURL: git@github.com:pagopa/interop-core-deployment.git
+              repoURL: https://github.com/pagopa/interop-core-deployment.git
+              # repoURL: git@github.com:pagopa/interop-core-deployment.git
               revision: HEAD
               files:
                 - path: commons/dev/images.yaml
           - git:
-              repoURL: git@github.com:pagopa/interop-core-deployment.git
+              repoURL: https://github.com/pagopa/interop-core-deployment.git
+              # repoURL: git@github.com:pagopa/interop-core-deployment.git
               revision: HEAD
               pathParamPrefix: ms
               directories:
@@ -29,7 +31,8 @@ spec:
     spec:
       project: "interop-core-dev"
       sources:
-        - repoURL: git@github.com:pagopa/interop-core-deployment.git
+        - repoURL: https://github.com/pagopa/interop-core-deployment.git
+          # repoURL: git@github.com:pagopa/interop-core-deployment.git
           path: "."
           targetRevision: HEAD
           ref: values
