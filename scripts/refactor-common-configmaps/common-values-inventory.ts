@@ -5,10 +5,12 @@ import { scalarText, yamlDocument } from "./yaml-source.js";
 
 type CommonValuesStatus = "OK" | "MISSING" | "UNVERIFIED";
 
+export type CommonValuesAction = { action: string; embedded: boolean };
+
 const COMMON_VALUES_MARKER = /\.Values\.commons(?=[.\s|),\]}]|$)/;
 const DIRECT_COMMON_VALUES_ACTION = /^\{\{-?\s*\.Values\.commons((?:\.[A-Za-z0-9_]+)+)\s*-?\}\}$/;
 
-export function collectCommonValuesActions(node: unknown, currentPath: string, actions: string[]): void {
+export function collectCommonValuesActions(node: unknown, currentPath: string, actions: CommonValuesAction[]): void {
   if (isSeq(node)) {
     node.items.forEach((item, index) => collectCommonValuesActions(item, `${currentPath}[${index}]`, actions));
     return;
@@ -30,17 +32,19 @@ export function collectCommonValuesActions(node: unknown, currentPath: string, a
       continue;
     }
     for (const value of values) {
-      for (const match of (scalarText(value) ?? "").matchAll(/\{\{[\s\S]*?(?:\}\}|$)/g)) {
+      const text = scalarText(value) ?? "";
+      for (const match of text.matchAll(/\{\{[\s\S]*?(?:\}\}|$)/g)) {
         if (COMMON_VALUES_MARKER.test(match[0])) {
-          actions.push(match[0]);
+          actions.push({ action: match[0], embedded: text.trim() !== match[0] });
         }
       }
     }
   }
 }
 
-export function commonValuesMetrics(root: string, env: string, actions: string[]): SummaryMetric[] {
+export function commonValuesMetrics(root: string, env: string, actions: CommonValuesAction[]): SummaryMetric[] {
   const counts: Record<CommonValuesStatus, number> = { OK: 0, MISSING: 0, UNVERIFIED: 0 };
+  let embedded = 0;
   let contents: unknown;
   let available = false;
   if (actions.length > 0) {
@@ -52,7 +56,7 @@ export function commonValuesMetrics(root: string, env: string, actions: string[]
     }
   }
 
-  for (const action of actions) {
+  for (const { action, embedded: isEmbedded } of actions) {
     const match = DIRECT_COMMON_VALUES_ACTION.exec(action);
     if (!available || !match) {
       counts.UNVERIFIED += 1;
@@ -69,11 +73,18 @@ export function commonValuesMetrics(root: string, env: string, actions: string[]
       counts.MISSING += 1;
     } else {
       const value = scalarText(node);
-      counts[value === undefined || value.includes("{{") || value.includes("}}") ? "UNVERIFIED" : "OK"] += 1;
+      if (value === undefined || value.includes("{{") || value.includes("}}")) {
+        counts.UNVERIFIED += 1;
+      } else {
+        counts.OK += 1;
+        if (isEmbedded) embedded += 1;
+      }
     }
   }
   return [
     { metric: "commonValues.status.OK", value: counts.OK, description: "Direct common values template actions resolved to literal strings; not a Helm render or equivalence check" },
+    { metric: "commonValues.status.OK.direct", value: counts.OK - embedded, description: "Resolved template actions that are the entire variable value, ignoring surrounding whitespace" },
+    { metric: "commonValues.status.OK.embedded", value: embedded, description: "Resolved template actions embedded in a variable value; multiple actions are counted separately" },
     { metric: "commonValues.status.MISSING", value: counts.MISSING, description: "Direct common values template actions whose paths are absent from values-commons.yaml" },
     { metric: "commonValues.status.UNVERIFIED", value: counts.UNVERIFIED, description: "Common values template actions that could not be statically resolved" },
   ];

@@ -1,7 +1,7 @@
 import * as fs from "fs";
 import * as path from "path";
 import { isMap, isScalar, isSeq } from "yaml";
-import { collectCommonValuesActions, commonValuesMetrics } from "./common-values-inventory.js";
+import { collectCommonValuesActions, commonValuesMetrics, type CommonValuesAction } from "./common-values-inventory.js";
 import { csvEscape, summaryMetricsToCsv, type SummaryMetric } from "./csv.js";
 import { writeJsonReport } from "./json-report.js";
 import { readApplicationConfigMaps } from "./migration-assets.js";
@@ -409,7 +409,7 @@ function main(): void {
   ];
 
   const rows: Array<InventoryRow & { usedByEnv: string[] }> = [];
-  const commonValuesActions: string[] = [];
+  const commonValuesActions: CommonValuesAction[] = [];
 
   for (const wf of workloads) {
     const refs: CollectedReference[] = [];

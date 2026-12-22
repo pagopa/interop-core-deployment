@@ -41,6 +41,7 @@ Classification summary totals count distinct ConfigMap/key pairs, not grouped re
 Mapping rows count all keys; only COMMON_VALUE destinations become values-commons.yaml keys.
 Inventory summary commonValues.status.* counts Helm template actions in workload env and frontend values;
 direct paths are checked against values-commons.yaml, while complex or unavailable values are unverified.
+commonValues.status.OK is the sum of OK.direct (whole variable value) and OK.embedded (part of a value).
 These informational counts do not change legacy status.OK or the inventory validation outcome.
 Keep the reports of prepare: the baseline must describe the configuration before the migration.
 EOF

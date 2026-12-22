@@ -90,8 +90,9 @@ deployment:
     LEGACY: "common-runtime.SHARED"
     LOCAL: "{{.Values.name}}.LOCAL"
   env:
-    SHARED: "{{.Values.commons.runtime.shared}}"
+    SHARED: " {{.Values.commons.runtime.shared}} "
     URL: "jdbc:{{ .Values.commons.runtime.shared }}:{{.Values.commons.runtime.missing}}"
+    JOIN: "{{.Values.commons.runtime.shared}}:{{.Values.commons.runtime.empty}}"
     EMPTY: "{{- .Values.commons.runtime.empty -}}"
     COMPLEX: '{{ default "x" .Values.commons.runtime.shared }}'
     NUMBER: "{{.Values.commons.runtime.number}}"
@@ -119,10 +120,13 @@ frontend:
     expect(metric("status.OK")).toBe(1);
     expect(metric("status.TEMPLATE_REFERENCE")).toBe(2);
     expect(metric("references")).toBe(3);
-    expect(metric("commonValues.status.OK")).toBe(6);
+    expect(metric("commonValues.status.OK")).toBe(8);
+    expect(metric("commonValues.status.OK.direct")).toBe(5);
+    expect(metric("commonValues.status.OK.embedded")).toBe(3);
     expect(metric("commonValues.status.MISSING")).toBe(1);
     expect(metric("commonValues.status.UNVERIFIED")).toBe(4);
-    expect(read(`${reports}/task-1-inventory-summary-dev.csv`)).toContain("commonValues.status.OK,6,");
+    expect(read(`${reports}/task-1-inventory-summary-dev.csv`)).toContain("commonValues.status.OK.direct,5,");
+    expect(read(`${reports}/task-1-inventory-summary-dev.csv`)).toContain("commonValues.status.OK.embedded,3,");
     expect(report("task-1-inventory-dev.json")).toHaveLength(3);
     succeed("task2-classify");
     expect(report("task-2-classify-common-configmaps-dev.json").find((row) => row.key === "SHARED"))
@@ -141,6 +145,8 @@ frontend:
       expect(result.stderr).toContain("Cannot read common values:");
       const summary = report("task-1-inventory-summary-dev.json");
       expect(summary.find((row) => row.metric === "commonValues.status.OK")?.value).toBe(0);
+      expect(summary.find((row) => row.metric === "commonValues.status.OK.direct")?.value).toBe(0);
+      expect(summary.find((row) => row.metric === "commonValues.status.OK.embedded")?.value).toBe(0);
       expect(summary.find((row) => row.metric === "commonValues.status.MISSING")?.value).toBe(0);
       expect(summary.find((row) => row.metric === "commonValues.status.UNVERIFIED")?.value).toBe(1);
     }
