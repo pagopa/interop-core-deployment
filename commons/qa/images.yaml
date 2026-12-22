@@ -81,7 +81,7 @@ images:
     events-signer:
       tag: "2.26.0-RC2"
     frontend:
-      tag: "2.10.0-RC2"
+      tag: "2.10.0-RC3"
     key-readmodel-writer:
       tag: "2.26.0-RC2"
     key-readmodel-writer-sql:
