@@ -34,6 +34,8 @@ spec:
         - repoURL: https://github.com/pagopa/interop-core-deployment.git
           # repoURL: git@github.com:pagopa/interop-core-deployment.git
           path: "."
+          directory:
+            exclude: "{package.json,package-lock.json,tsconfig.json}"
           targetRevision: HEAD
           ref: values
         - repoURL: https://pagopa.github.io/interop-eks-cronjob-chart
