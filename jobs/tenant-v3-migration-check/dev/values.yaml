@@ -37,7 +37,7 @@ externalSecrets:
 
 cronjob:
   suspend: false
-  schedule: "0 4 * * *"
+  schedule: "0 19 * * *"
   failedJobsHistoryLimit: 1
   successfulJobsHistoryLimit: 1
   concurrencyPolicy: Forbid
