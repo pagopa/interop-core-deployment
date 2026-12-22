@@ -24,3 +24,8 @@ status.CONFIGMAP_NOT_FOUND,0,References to a ConfigMap not found in commons/<env
 status.KEY_NOT_FOUND,0,References to a key missing from an existing ConfigMap; blocking
 referencesRequiringEnvOrderReview,2,ConfigMap references used by a sibling env value via $(VAR)
 workloadsRequiringEnvOrderReview,2,Workload values files with order-sensitive ConfigMap references
+commonValues.status.OK,1777,Direct common values template actions resolved to literal strings; not a Helm render or equivalence check
+commonValues.status.OK.direct,1668,"Resolved template actions that are the entire variable value, ignoring surrounding whitespace"
+commonValues.status.OK.embedded,109,Resolved template actions embedded in a variable value; multiple actions are counted separately
+commonValues.status.MISSING,0,Direct common values template actions whose paths are absent from values-commons.yaml
+commonValues.status.UNVERIFIED,0,Common values template actions that could not be statically resolved

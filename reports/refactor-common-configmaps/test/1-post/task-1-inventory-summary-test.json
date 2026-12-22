@@ -123,5 +123,30 @@
     "metric": "workloadsRequiringEnvOrderReview",
     "value": 2,
     "description": "Workload values files with order-sensitive ConfigMap references"
+  },
+  {
+    "metric": "commonValues.status.OK",
+    "value": 1778,
+    "description": "Direct common values template actions resolved to literal strings; not a Helm render or equivalence check"
+  },
+  {
+    "metric": "commonValues.status.OK.direct",
+    "value": 1678,
+    "description": "Resolved template actions that are the entire variable value, ignoring surrounding whitespace"
+  },
+  {
+    "metric": "commonValues.status.OK.embedded",
+    "value": 100,
+    "description": "Resolved template actions embedded in a variable value; multiple actions are counted separately"
+  },
+  {
+    "metric": "commonValues.status.MISSING",
+    "value": 0,
+    "description": "Direct common values template actions whose paths are absent from values-commons.yaml"
+  },
+  {
+    "metric": "commonValues.status.UNVERIFIED",
+    "value": 0,
+    "description": "Common values template actions that could not be statically resolved"
   }
 ]

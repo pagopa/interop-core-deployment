@@ -79,6 +79,79 @@ describe("common ConfigMap migration policy", () => {
     fs.rmSync(root, { recursive: true, force: true });
   });
 
+  it("reports common values actions separately without changing the legacy inventory", () => {
+    write(valuesFile, YAML.stringify({
+      commons: { runtime: { shared: "shared", empty: "", number: 7, nested: { value: "x" }, templated: "{{.Values.local.x}}" } },
+    }));
+    write("microservices/api/dev/values.yaml", `configmap:
+  IGNORED: "{{.Values.commons.runtime.shared}}"
+deployment:
+  envFromConfigmaps:
+    LEGACY: "common-runtime.SHARED"
+    LOCAL: "{{.Values.name}}.LOCAL"
+  env:
+    SHARED: " {{.Values.commons.runtime.shared}} "
+    URL: "jdbc:{{ .Values.commons.runtime.shared }}:{{.Values.commons.runtime.missing}}"
+    JOIN: "{{.Values.commons.runtime.shared}}:{{.Values.commons.runtime.empty}}"
+    EMPTY: "{{- .Values.commons.runtime.empty -}}"
+    COMPLEX: '{{ default "x" .Values.commons.runtime.shared }}'
+    NUMBER: "{{.Values.commons.runtime.number}}"
+    OBJECT: "{{.Values.commons.runtime.nested}}"
+    TEMPLATED: "{{.Values.commons.runtime.templated}}"
+  initContainers:
+    - name: init
+      env:
+        SHARED: "{{.Values.commons.runtime.shared}}"
+frontend:
+  env.js:
+    window.pagopa_env:
+      FLAG: "{{.Values.commons.runtime.shared}}"
+      fromConfigmaps:
+        LOCAL: "{{.Values.name}}.FLAG"
+`);
+    write("jobs/worker/dev/values.yaml", `cronjob:
+  env:
+    SHARED: "{{.Values.commons.runtime.shared}}"
+`);
+    const result = run("task1-verify");
+    expect(result.status, result.stderr + result.stdout).toBe(0);
+    const summary = report("task-1-inventory-summary-dev.json");
+    const metric = (name: string) => summary.find((row) => row.metric === name)?.value;
+    expect(metric("status.OK")).toBe(1);
+    expect(metric("status.TEMPLATE_REFERENCE")).toBe(2);
+    expect(metric("references")).toBe(3);
+    expect(metric("commonValues.status.OK")).toBe(8);
+    expect(metric("commonValues.status.OK.direct")).toBe(5);
+    expect(metric("commonValues.status.OK.embedded")).toBe(3);
+    expect(metric("commonValues.status.MISSING")).toBe(1);
+    expect(metric("commonValues.status.UNVERIFIED")).toBe(4);
+    expect(read(`${reports}/task-1-inventory-summary-dev.csv`)).toContain("commonValues.status.OK.direct,5,");
+    expect(read(`${reports}/task-1-inventory-summary-dev.csv`)).toContain("commonValues.status.OK.embedded,3,");
+    expect(report("task-1-inventory-dev.json")).toHaveLength(3);
+    succeed("task2-classify");
+    expect(report("task-2-classify-common-configmaps-dev.json").find((row) => row.key === "SHARED"))
+      .toMatchObject({ classification: "WORKLOAD_VALUE", distinctWorkloadCount: 1 });
+  });
+
+  it("reports unavailable common values as unverified without changing inventory success", () => {
+    write("microservices/api/dev/values.yaml", `deployment:
+  env:
+    VALUE: "{{.Values.commons.runtime.shared}}"
+`);
+    for (const invalid of [undefined, "commons: [invalid"]) {
+      if (invalid !== undefined) write(valuesFile, invalid);
+      const result = run("task1-verify");
+      expect(result.status, result.stderr + result.stdout).toBe(0);
+      expect(result.stderr).toContain("Cannot read common values:");
+      const summary = report("task-1-inventory-summary-dev.json");
+      expect(summary.find((row) => row.metric === "commonValues.status.OK")?.value).toBe(0);
+      expect(summary.find((row) => row.metric === "commonValues.status.OK.direct")?.value).toBe(0);
+      expect(summary.find((row) => row.metric === "commonValues.status.OK.embedded")?.value).toBe(0);
+      expect(summary.find((row) => row.metric === "commonValues.status.MISSING")?.value).toBe(0);
+      expect(summary.find((row) => row.metric === "commonValues.status.UNVERIFIED")?.value).toBe(1);
+    }
+  });
+
   it("counts distinct workloads globally per key, not individual sections or grouped report rows", () => {
     write("microservices/api/dev/values.yaml", `deployment:
   envFromConfigmaps:
@@ -95,7 +168,8 @@ describe("common ConfigMap migration policy", () => {
     JOB_SHARED: "common-runtime.SHARED"
 `);
     succeed("task1-verify");
-    succeed("task2-classify");
+    const result = run("task2-classify");
+    expect(result.status, result.stderr + result.stdout).toBe(0);
     const classification = report("task-2-classify-common-configmaps-dev.json");
     const shared = classification.filter((row) => row.key === "SHARED");
     expect(shared).toHaveLength(3);
@@ -114,6 +188,25 @@ describe("common ConfigMap migration policy", () => {
     expect(classification.find((row) => row.key === "UNUSED")).toMatchObject({
       referenceCount: 0, distinctWorkloadCount: 0, keyReferenceCount: 0, classification: "OBSOLETE",
     });
+
+    const summary = report("task-2-classify-summary-dev.json");
+    const metric = (name: string) => summary.find((row) => row.metric === name)?.value;
+    expect(metric("rows")).toBe(7);
+    expect(metric("configMapKeys")).toBe(4);
+    expect(metric("references")).toBe(5);
+    expect(metric("classification.COMMON_VALUE")).toBe(1);
+    expect(metric("classification.WORKLOAD_VALUE")).toBe(1);
+    expect(metric("classification.OBSOLETE")).toBe(2);
+    expect(read(`${reports}/task-2-classify-summary-dev.csv`)).toContain("classification.COMMON_VALUE,1,Distinct ConfigMap keys");
+    expect(result.stdout).toContain("Classification report rows generated (grouped references): 7");
+    expect(result.stdout).toContain("COMMON_VALUE keys: 1");
+
+    const mappingResult = run("task3-build-mapping");
+    expect(mappingResult.status, mappingResult.stderr + mappingResult.stdout).toBe(0);
+    expect(mappingResult.stdout).toContain("Mapping rows generated (distinct ConfigMap keys): 4");
+    expect(mappingResult.stdout).toContain("Common values to generate: 4");
+    succeed("task5-build-common-values");
+    expect(Object.keys(YAML.parse(read(valuesFile)).commons.runtime)).toHaveLength(4);
 
     succeed("task0-compare-environments");
     const compared = report("task-0-compare-cross-environment-classification.json");
@@ -201,6 +294,37 @@ describe("common ConfigMap migration policy", () => {
 
     succeed("task7-migrate-workloads", "--apply");
     succeed("task6-validate-common-values");
+  });
+
+  it("counts identical key names in different ConfigMaps separately", () => {
+    write("commons/dev/configmaps/other.yaml", YAML.stringify({
+      apiVersion: "v1",
+      kind: "ConfigMap",
+      metadata: { name: "common-other" },
+      data: { SHARED: "other" },
+    }));
+    write("microservices/api/dev/values.yaml", `deployment:
+  envFromConfigmaps:
+    FIRST: "common-runtime.SHARED"
+    SECOND: "common-other.SHARED"
+`);
+    succeed("task1-verify");
+    succeed("task2-classify");
+    const summary = report("task-2-classify-summary-dev.json");
+    expect(summary.find((row) => row.metric === "classification.WORKLOAD_VALUE")?.value).toBe(2);
+    succeed("task3-build-mapping");
+    expect(report("task-3-mapping-common-values-dev.json").filter((row) => row.sourceKey === "SHARED"))
+      .toHaveLength(2);
+  });
+
+  it("distinguishes retained ConfigMap entries from common values in mapping totals", () => {
+    map([["SHARED", "COMMON_VALUE", 2], ["RETAINED", "KEEP_AS_CONFIGMAP", 1]]);
+    const result = run("task3-build-mapping");
+    expect(result.status, result.stderr + result.stdout).toBe(0);
+    expect(result.stdout).toContain("Mapping rows generated (distinct ConfigMap keys): 2");
+    expect(result.stdout).toContain("Common values to generate: 1");
+    succeed("task5-build-common-values");
+    expect(Object.keys(YAML.parse(read(valuesFile)).commons.runtime)).toHaveLength(1);
   });
 
   it("builds values without COMMON_VALUE rows and rejects missing or changed single/zero-consumer values", () => {

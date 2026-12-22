@@ -303,7 +303,8 @@ function main(): void {
   console.log(`Input classification: ${path.relative(args.root, args.classificationJson)}`);
   console.log(`Output CSV: ${path.relative(args.root, args.outputCsv)}`);
   console.log(`Output JSON: ${path.relative(args.root, args.outputJson)}`);
-  console.log(`Rows generated: ${mappingRows.length}`);
+  console.log(`Mapping rows generated (distinct ConfigMap keys): ${mappingRows.length}`);
+  console.log(`Common values to generate: ${mappingRows.filter((row) => row.destinationType === "COMMON_VALUE").length}`);
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {

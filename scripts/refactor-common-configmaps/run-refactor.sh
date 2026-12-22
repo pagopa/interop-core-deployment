@@ -37,6 +37,12 @@ KEEP_AS_CONFIGMAP and Flyway migration ConfigMaps remain excluded.
 Regenerate task 3 mapping reports created before this migration policy.
 In classification/comparison reports, referenceCount counts distinct workloads per key and environment;
 keyReferenceCount counts individual references, including multiple sections of the same workload.
+Classification summary totals count distinct ConfigMap/key pairs, not grouped report rows.
+Mapping rows count all keys; only COMMON_VALUE destinations become values-commons.yaml keys.
+Inventory summary commonValues.status.* counts Helm template actions in workload env and frontend values;
+direct paths are checked against values-commons.yaml, while complex or unavailable values are unverified.
+commonValues.status.OK is the sum of OK.direct (whole variable value) and OK.embedded (part of a value).
+These informational counts do not change legacy status.OK or the inventory validation outcome.
 Keep the reports of prepare: the baseline must describe the configuration before the migration.
 EOF
 }

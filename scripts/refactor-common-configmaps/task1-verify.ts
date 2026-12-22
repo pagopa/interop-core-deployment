@@ -1,6 +1,7 @@
 import * as fs from "fs";
 import * as path from "path";
 import { isMap, isScalar, isSeq } from "yaml";
+import { collectCommonValuesActions, commonValuesMetrics, type CommonValuesAction } from "./common-values-inventory.js";
 import { csvEscape, summaryMetricsToCsv, type SummaryMetric } from "./csv.js";
 import { writeJsonReport } from "./json-report.js";
 import { readApplicationConfigMaps } from "./migration-assets.js";
@@ -408,10 +409,13 @@ function main(): void {
   ];
 
   const rows: Array<InventoryRow & { usedByEnv: string[] }> = [];
+  const commonValuesActions: CommonValuesAction[] = [];
 
   for (const wf of workloads) {
     const refs: CollectedReference[] = [];
-    collectConfigMapRefs(yamlDocument(wf.valuesFileAbs).contents, "", refs);
+    const contents = yamlDocument(wf.valuesFileAbs).contents;
+    collectConfigMapRefs(contents, "", refs);
+    collectCommonValuesActions(contents, "", commonValuesActions);
 
     for (const ref of refs) {
       rows.push({
@@ -470,9 +474,11 @@ function main(): void {
       statusCounts: byStatus,
   });
   const attention = rows.filter((row) => row.usedByEnv.length > 0);
+  const commonValues = commonValuesMetrics(args.root, args.env, commonValuesActions);
   metrics.push(
     { metric: "referencesRequiringEnvOrderReview", value: attention.length, description: "ConfigMap references used by a sibling env value via $(VAR)" },
     { metric: "workloadsRequiringEnvOrderReview", value: new Set(attention.map((row) => row.valuesFile)).size, description: "Workload values files with order-sensitive ConfigMap references" },
+    ...commonValues,
   );
   console.log(`ConfigMap references requiring env order review: ${attention.length}. See usedByEnv in the inventory.`);
   metrics.unshift(
@@ -496,6 +502,9 @@ function main(): void {
 
   for (const status of INVENTORY_STATUSES) {
     console.log(`${status}: ${byStatus.get(status) ?? 0}`);
+  }
+  for (const { metric, value } of commonValues) {
+    console.log(`${metric}: ${value}`);
   }
 
   if (blockingIssues.length > 0) {
