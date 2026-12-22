@@ -1,10 +1,8 @@
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
-import { IGNORED_MIGRATION_DOMAINS, readSourceConfigMaps, type SourceConfigMap } from '../flyway/common.js';
+import { readSourceConfigMaps, sourceConfigMapForMigrationDomain, type SourceConfigMap } from '../flyway/common.js';
 import { readFlywayReference, workloadValuesFiles } from '../flyway/workloads.js';
-
-export { IGNORED_MIGRATION_DOMAINS };
 
 export interface InventoryOptions {
   root: string;
@@ -27,13 +25,15 @@ export type ContainerType = 'initContainer' | 'container' | 'none' | '';
 
 /**
  * referenceType values:
- * - repository: legacy (migrationsConfigmap), target (migrationDomain), ignored (known exception)
+ * - repository: legacy (migrationsConfigmap) or target (migrationDomain)
  * - cluster: volume, projected (projected volume source), envFrom, env
  */
 export interface ConsumerEntry {
   workloadType: string;
   workloadName: string;
   configMap: string;
+  /** Source ConfigMap when configMap is a mapped migrationDomain. */
+  sourceConfigMap?: string;
   referenceType: string;
   containerType?: ContainerType;
   containerName?: string;
@@ -58,7 +58,7 @@ export interface InventoryReport {
   issues: string[];
 }
 
-export type AnomalyCode = 'CM_UNDEFINED' | 'CM_UNREFERENCED' | 'CM_IGNORED';
+export type AnomalyCode = 'CM_UNDEFINED' | 'CM_UNREFERENCED';
 export type Severity = 'critical' | 'warning' | 'info';
 
 export interface Anomaly {
@@ -85,14 +85,6 @@ export const ANOMALY_DEFINITIONS: Record<AnomalyCode, { title: string; severity:
     description: {
       repository: 'Migration ConfigMap is defined in commons/<env>/configmaps but no workload values reference it. It may be obsolete or a workload is missing its flywayInitContainer reference.',
       cluster: 'Migration ConfigMap exists in the namespace but no Deployment or CronJob references it. It may be an orphan left by a previous release.',
-    },
-  },
-  CM_IGNORED: {
-    title: 'Migration ConfigMap ignored',
-    severity: 'info',
-    description: {
-      repository: 'Known exception, excluded from checks:',
-      cluster: 'Known exception, excluded from checks:',
     },
   },
 };
@@ -146,11 +138,13 @@ export function repositoryConsumers(root: string, environment: string): { consum
     }
     for (const [configMap, referenceType] of [[reference.legacy, 'legacy'], [reference.target, 'target']] as const) {
       if (!configMap) continue;
+      const sourceConfigMap = referenceType === 'target' ? sourceConfigMapForMigrationDomain(configMap) : configMap;
       consumers.push({
         workloadType: workload.workloadType,
         workloadName: reference.workloadName,
         configMap,
-        referenceType: IGNORED_MIGRATION_DOMAINS.has(configMap) ? 'ignored' : referenceType,
+        ...(sourceConfigMap && sourceConfigMap !== configMap ? { sourceConfigMap } : {}),
+        referenceType,
         containerType: 'initContainer',
         file: relative(root, workload.file),
       });
@@ -184,29 +178,21 @@ function unique(values: Array<string | undefined>): string[] {
  */
 export function computeAnomalies(source: InventorySource, environment: string, definedConfigMaps: string[], migrations: MigrationEntry[], consumers: ConsumerEntry[]): Anomaly[] {
   const defined = new Set(definedConfigMaps);
-  const referenced = new Set(consumers.map(item => item.configMap));
+  const sourceName = (consumer: ConsumerEntry) => source === 'repository' ? consumer.sourceConfigMap ?? consumer.configMap : consumer.configMap;
+  const referenced = new Set(consumers.map(sourceName));
   const anomalies: Anomaly[] = [];
   for (const configMap of [...new Set([...defined, ...referenced])].sort()) {
-    const users = consumers.filter(item => item.configMap === configMap);
-    const ignoredReason = IGNORED_MIGRATION_DOMAINS.get(configMap);
+    const users = consumers.filter(item => sourceName(item) === configMap);
     let code: AnomalyCode | undefined;
-    let description = '';
-    if (ignoredReason) {
-      code = 'CM_IGNORED';
-      const state = defined.has(configMap) ? 'present' : 'not present';
-      description = `${ANOMALY_DEFINITIONS.CM_IGNORED.description[source]} ${ignoredReason} (ConfigMap ${state} in ${source}).`;
-    } else if (!defined.has(configMap)) {
-      code = 'CM_UNDEFINED';
-    } else if (!users.length) {
-      code = 'CM_UNREFERENCED';
-    }
+    if (!defined.has(configMap)) code = 'CM_UNDEFINED';
+    else if (!users.length) code = 'CM_UNREFERENCED';
     if (!code) continue;
     const keys = migrations.filter(item => item.configMap === configMap).length;
     anomalies.push({
       code,
       severity: ANOMALY_DEFINITIONS[code].severity,
       configMap,
-      description: (description || ANOMALY_DEFINITIONS[code].description[source]).replaceAll('<env>', environment),
+      description: ANOMALY_DEFINITIONS[code].description[source].replaceAll('<env>', environment),
       affectedItems: users.length ? unique(users.map(workloadId)) : [`${keys} migration key(s), no workload`],
       sourceFiles: unique(users.map(item => item.file)),
     });
@@ -229,8 +215,9 @@ export function writeReports(report: InventoryReport, outputDir: string, stem: s
 
   const workloadsByConfigMap = new Map<string, Set<string>>();
   for (const consumer of report.consumers) {
-    if (!workloadsByConfigMap.has(consumer.configMap)) workloadsByConfigMap.set(consumer.configMap, new Set());
-    workloadsByConfigMap.get(consumer.configMap)!.add(workloadId(consumer));
+    const configMap = report.source === 'repository' ? consumer.sourceConfigMap ?? consumer.configMap : consumer.configMap;
+    if (!workloadsByConfigMap.has(configMap)) workloadsByConfigMap.set(configMap, new Set());
+    workloadsByConfigMap.get(configMap)!.add(workloadId(consumer));
   }
 
   writeCsv(join(outputDir, `${stem}-configmaps.csv`), [
@@ -239,14 +226,14 @@ export function writeReports(report: InventoryReport, outputDir: string, stem: s
   ]);
 
   writeCsv(join(outputDir, `${stem}-workloads.csv`), [
-    ['configMap', 'workloadType', 'workloadName', 'referenceType', 'file'],
-    ...report.consumers.map(item => [item.configMap, item.workloadType, item.workloadName, item.referenceType, item.file ?? '']),
+    ['configMap', 'sourceConfigMap', 'workloadType', 'workloadName', 'referenceType', 'file'],
+    ...report.consumers.map(item => [item.configMap, item.sourceConfigMap ?? '', item.workloadType, item.workloadName, item.referenceType, item.file ?? '']),
   ]);
 
   const mapping = [...report.consumers].sort((a, b) => `${workloadId(a)}/${a.containerName ?? ''}/${a.configMap}`.localeCompare(`${workloadId(b)}/${b.containerName ?? ''}/${b.configMap}`));
   writeCsv(join(outputDir, `${stem}-mapping.csv`), [
-    ['workloadType', 'workloadName', 'containerType', 'containerName', 'configMap', 'referenceType', 'volumeName', 'mountPath', 'file'],
-    ...mapping.map(item => [item.workloadType, item.workloadName, item.containerType ?? '', item.containerName ?? '', item.configMap, item.referenceType, item.volumeName ?? '', item.mountPath ?? '', item.file ?? '']),
+    ['workloadType', 'workloadName', 'containerType', 'containerName', 'configMap', 'sourceConfigMap', 'referenceType', 'volumeName', 'mountPath', 'file'],
+    ...mapping.map(item => [item.workloadType, item.workloadName, item.containerType ?? '', item.containerName ?? '', item.configMap, item.sourceConfigMap ?? '', item.referenceType, item.volumeName ?? '', item.mountPath ?? '', item.file ?? '']),
   ]);
 
   writeCsv(join(outputDir, `${stem}-anomalies.csv`), [
@@ -303,20 +290,23 @@ export function assertInventoryReport(value: unknown, label: string): asserts va
     record(item, 'consumer');
     for (const key of ['workloadType', 'workloadName', 'configMap', 'referenceType']) text(item[key], `consumer.${key}`);
     if (item.workloadType !== 'Deployment' && item.workloadType !== 'CronJob') invalid('unsupported consumer workloadType');
-    const allowed = value.source === 'repository' ? ['legacy', 'target', 'ignored'] : ['volume', 'projected', 'envFrom', 'env'];
+    const allowed = value.source === 'repository' ? ['legacy', 'target'] : ['volume', 'projected', 'envFrom', 'env'];
     if (typeof item.referenceType !== 'string' || !allowed.includes(item.referenceType)) invalid('unsupported consumer referenceType');
-    for (const key of ['containerName', 'volumeName', 'mountPath', 'file']) {
+    for (const key of ['containerName', 'volumeName', 'mountPath', 'file', 'sourceConfigMap']) {
       if (item[key] !== undefined && typeof item[key] !== 'string') invalid(`consumer.${key} must be a string`);
     }
     if (item.containerType !== undefined && !['initContainer', 'container', 'none', ''].includes(String(item.containerType))) invalid('unsupported consumer containerType');
-    if (value.source === 'repository' && !value.configMaps.includes(String(item.configMap)) && !IGNORED_MIGRATION_DOMAINS.has(String(item.configMap))) {
+    const sourceConfigMap = item.sourceConfigMap ?? (item.referenceType === 'target'
+      ? sourceConfigMapForMigrationDomain(String(item.configMap))
+      : item.configMap);
+    if (value.source === 'repository' && (typeof sourceConfigMap !== 'string' || !value.configMaps.includes(sourceConfigMap))) {
       invalid(`consumer references unknown domain '${item.configMap}'`);
     }
   }
   list(value.anomalies, 'anomalies');
   for (const item of value.anomalies) {
     record(item, 'anomaly');
-    if (typeof item.code !== 'string' || !['CM_UNDEFINED', 'CM_UNREFERENCED', 'CM_IGNORED'].includes(item.code)) invalid('unsupported anomaly code');
+    if (typeof item.code !== 'string' || !['CM_UNDEFINED', 'CM_UNREFERENCED'].includes(item.code)) invalid('unsupported anomaly code');
     if (typeof item.severity !== 'string' || !['critical', 'warning', 'info'].includes(item.severity)) invalid('unsupported anomaly severity');
     text(item.configMap, 'anomaly.configMap');
     text(item.description, 'anomaly.description');

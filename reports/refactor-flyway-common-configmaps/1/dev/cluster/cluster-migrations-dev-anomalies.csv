@@ -1,0 +1,3 @@
+code,severity,configMap,description,affectedItems,sourceFiles
+CM_UNREFERENCED,warning,common-flyway-jwt-schema,Migration ConfigMap exists in the namespace but no Deployment or CronJob references it. It may be an orphan left by a previous release.,"1 migration key(s), no workload",
+CM_IGNORED,info,common-db-migrations,"Known exception, excluded from checks: MongoDB migration used only by deprecated Scala services authorization-management and notifier. (ConfigMap present in cluster).",Deployment/interop-be-authorization-management; Deployment/interop-be-notifier,

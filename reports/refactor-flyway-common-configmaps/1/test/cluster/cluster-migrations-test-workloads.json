@@ -1,0 +1,376 @@
+{
+  "schemaVersion": 1,
+  "reportType": "workloads",
+  "source": "cluster",
+  "environment": "test",
+  "namespace": "test",
+  "generatedAt": "2026-12-21T15:22:51.345Z",
+  "configMaps": [
+    "common-db-migrations",
+    "event-store-migrations",
+    "flyway-digest-tracking",
+    "flyway-in-app-notification",
+    "flyway-m2m-events",
+    "flyway-read-model-agreement",
+    "flyway-read-model-attribute-registry",
+    "flyway-read-model-catalog",
+    "flyway-read-model-client",
+    "flyway-read-model-delegation",
+    "flyway-read-model-eservice-template",
+    "flyway-read-model-key",
+    "flyway-read-model-notification-config",
+    "flyway-read-model-producer-key",
+    "flyway-read-model-producer-keychain",
+    "flyway-read-model-purpose",
+    "flyway-read-model-purpose-template",
+    "flyway-read-model-tenant",
+    "flyway-scheduled-notification",
+    "flyway-tenant-kind-history"
+  ],
+  "migrations": [],
+  "consumers": [
+    {
+      "workloadType": "Deployment",
+      "workloadName": "interop-be-authorization-management",
+      "configMap": "common-db-migrations",
+      "referenceType": "projected",
+      "volumeName": "migrations-files",
+      "containerType": "initContainer",
+      "containerName": "migrate-db",
+      "mountPath": "/flyway/sql"
+    },
+    {
+      "workloadType": "Deployment",
+      "workloadName": "interop-be-notifier",
+      "configMap": "common-db-migrations",
+      "referenceType": "projected",
+      "volumeName": "migrations-files",
+      "containerType": "initContainer",
+      "containerName": "migrate-db",
+      "mountPath": "/flyway/sql"
+    },
+    {
+      "workloadType": "Deployment",
+      "workloadName": "interop-be-agreement-process",
+      "configMap": "event-store-migrations",
+      "referenceType": "projected",
+      "volumeName": "migrations-files",
+      "containerType": "initContainer",
+      "containerName": "migrate-db",
+      "mountPath": "/flyway/sql"
+    },
+    {
+      "workloadType": "Deployment",
+      "workloadName": "interop-be-attribute-registry-process",
+      "configMap": "event-store-migrations",
+      "referenceType": "projected",
+      "volumeName": "migrations-files",
+      "containerType": "initContainer",
+      "containerName": "migrate-db",
+      "mountPath": "/flyway/sql"
+    },
+    {
+      "workloadType": "Deployment",
+      "workloadName": "interop-be-authorization-process",
+      "configMap": "event-store-migrations",
+      "referenceType": "projected",
+      "volumeName": "migrations-files",
+      "containerType": "initContainer",
+      "containerName": "migrate-db",
+      "mountPath": "/flyway/sql"
+    },
+    {
+      "workloadType": "Deployment",
+      "workloadName": "interop-be-catalog-process",
+      "configMap": "event-store-migrations",
+      "referenceType": "projected",
+      "volumeName": "migrations-files",
+      "containerType": "initContainer",
+      "containerName": "migrate-db",
+      "mountPath": "/flyway/sql"
+    },
+    {
+      "workloadType": "Deployment",
+      "workloadName": "interop-be-delegation-process",
+      "configMap": "event-store-migrations",
+      "referenceType": "projected",
+      "volumeName": "migrations-files",
+      "containerType": "initContainer",
+      "containerName": "migrate-db",
+      "mountPath": "/flyway/sql"
+    },
+    {
+      "workloadType": "Deployment",
+      "workloadName": "interop-be-eservice-template-process",
+      "configMap": "event-store-migrations",
+      "referenceType": "projected",
+      "volumeName": "migrations-files",
+      "containerType": "initContainer",
+      "containerName": "migrate-db",
+      "mountPath": "/flyway/sql"
+    },
+    {
+      "workloadType": "Deployment",
+      "workloadName": "interop-be-notification-config-process",
+      "configMap": "event-store-migrations",
+      "referenceType": "projected",
+      "volumeName": "migrations-files",
+      "containerType": "initContainer",
+      "containerName": "migrate-db",
+      "mountPath": "/flyway/sql"
+    },
+    {
+      "workloadType": "Deployment",
+      "workloadName": "interop-be-purpose-process",
+      "configMap": "event-store-migrations",
+      "referenceType": "projected",
+      "volumeName": "migrations-files",
+      "containerType": "initContainer",
+      "containerName": "migrate-db",
+      "mountPath": "/flyway/sql"
+    },
+    {
+      "workloadType": "Deployment",
+      "workloadName": "interop-be-purpose-template-process",
+      "configMap": "event-store-migrations",
+      "referenceType": "projected",
+      "volumeName": "migrations-files",
+      "containerType": "initContainer",
+      "containerName": "migrate-db",
+      "mountPath": "/flyway/sql"
+    },
+    {
+      "workloadType": "Deployment",
+      "workloadName": "interop-be-tenant-process",
+      "configMap": "event-store-migrations",
+      "referenceType": "projected",
+      "volumeName": "migrations-files",
+      "containerType": "initContainer",
+      "containerName": "migrate-db",
+      "mountPath": "/flyway/sql"
+    },
+    {
+      "workloadType": "CronJob",
+      "workloadName": "interop-be-email-digest-dispatcher",
+      "configMap": "flyway-digest-tracking",
+      "referenceType": "projected",
+      "volumeName": "migrations-files",
+      "containerType": "initContainer",
+      "containerName": "migrate-db",
+      "mountPath": "/flyway/sql"
+    },
+    {
+      "workloadType": "Deployment",
+      "workloadName": "interop-be-in-app-notification-dispatcher",
+      "configMap": "flyway-in-app-notification",
+      "referenceType": "projected",
+      "volumeName": "migrations-files",
+      "containerType": "initContainer",
+      "containerName": "migrate-db",
+      "mountPath": "/flyway/sql"
+    },
+    {
+      "workloadType": "Deployment",
+      "workloadName": "interop-be-in-app-notification-manager",
+      "configMap": "flyway-in-app-notification",
+      "referenceType": "projected",
+      "volumeName": "migrations-files",
+      "containerType": "initContainer",
+      "containerName": "migrate-db",
+      "mountPath": "/flyway/sql"
+    },
+    {
+      "workloadType": "Deployment",
+      "workloadName": "interop-be-m2m-event-dispatcher",
+      "configMap": "flyway-m2m-events",
+      "referenceType": "projected",
+      "volumeName": "migrations-files",
+      "containerType": "initContainer",
+      "containerName": "migrate-db",
+      "mountPath": "/flyway/sql"
+    },
+    {
+      "workloadType": "Deployment",
+      "workloadName": "interop-be-m2m-event-manager",
+      "configMap": "flyway-m2m-events",
+      "referenceType": "projected",
+      "volumeName": "migrations-files",
+      "containerType": "initContainer",
+      "containerName": "migrate-db",
+      "mountPath": "/flyway/sql"
+    },
+    {
+      "workloadType": "Deployment",
+      "workloadName": "interop-be-agreement-readmodel-writer-sql",
+      "configMap": "flyway-read-model-agreement",
+      "referenceType": "projected",
+      "volumeName": "migrations-files",
+      "containerType": "initContainer",
+      "containerName": "migrate-db",
+      "mountPath": "/flyway/sql"
+    },
+    {
+      "workloadType": "Deployment",
+      "workloadName": "interop-be-attribute-registry-readmodel-writer-sql",
+      "configMap": "flyway-read-model-attribute-registry",
+      "referenceType": "projected",
+      "volumeName": "migrations-files",
+      "containerType": "initContainer",
+      "containerName": "migrate-db",
+      "mountPath": "/flyway/sql"
+    },
+    {
+      "workloadType": "Deployment",
+      "workloadName": "interop-be-catalog-readmodel-writer-sql",
+      "configMap": "flyway-read-model-catalog",
+      "referenceType": "projected",
+      "volumeName": "migrations-files",
+      "containerType": "initContainer",
+      "containerName": "migrate-db",
+      "mountPath": "/flyway/sql"
+    },
+    {
+      "workloadType": "Deployment",
+      "workloadName": "interop-be-client-readmodel-writer-sql",
+      "configMap": "flyway-read-model-client",
+      "referenceType": "projected",
+      "volumeName": "migrations-files",
+      "containerType": "initContainer",
+      "containerName": "migrate-db",
+      "mountPath": "/flyway/sql"
+    },
+    {
+      "workloadType": "Deployment",
+      "workloadName": "interop-be-delegation-readmodel-writer-sql",
+      "configMap": "flyway-read-model-delegation",
+      "referenceType": "projected",
+      "volumeName": "migrations-files",
+      "containerType": "initContainer",
+      "containerName": "migrate-db",
+      "mountPath": "/flyway/sql"
+    },
+    {
+      "workloadType": "Deployment",
+      "workloadName": "interop-be-eservice-template-readmodel-writer-sql",
+      "configMap": "flyway-read-model-eservice-template",
+      "referenceType": "projected",
+      "volumeName": "migrations-files",
+      "containerType": "initContainer",
+      "containerName": "migrate-db",
+      "mountPath": "/flyway/sql"
+    },
+    {
+      "workloadType": "Deployment",
+      "workloadName": "interop-be-key-readmodel-writer-sql",
+      "configMap": "flyway-read-model-key",
+      "referenceType": "projected",
+      "volumeName": "migrations-files",
+      "containerType": "initContainer",
+      "containerName": "migrate-db",
+      "mountPath": "/flyway/sql"
+    },
+    {
+      "workloadType": "Deployment",
+      "workloadName": "interop-be-notification-config-readmodel-writer-sql",
+      "configMap": "flyway-read-model-notification-config",
+      "referenceType": "projected",
+      "volumeName": "migrations-files",
+      "containerType": "initContainer",
+      "containerName": "migrate-db",
+      "mountPath": "/flyway/sql"
+    },
+    {
+      "workloadType": "Deployment",
+      "workloadName": "interop-be-producer-key-readmodel-writer-sql",
+      "configMap": "flyway-read-model-producer-key",
+      "referenceType": "projected",
+      "volumeName": "migrations-files",
+      "containerType": "initContainer",
+      "containerName": "migrate-db",
+      "mountPath": "/flyway/sql"
+    },
+    {
+      "workloadType": "Deployment",
+      "workloadName": "interop-be-producer-keychain-readmodel-writer-sql",
+      "configMap": "flyway-read-model-producer-keychain",
+      "referenceType": "projected",
+      "volumeName": "migrations-files",
+      "containerType": "initContainer",
+      "containerName": "migrate-db",
+      "mountPath": "/flyway/sql"
+    },
+    {
+      "workloadType": "Deployment",
+      "workloadName": "interop-be-purpose-template-readmodel-writer-sql",
+      "configMap": "flyway-read-model-purpose-template",
+      "referenceType": "projected",
+      "volumeName": "migrations-files",
+      "containerType": "initContainer",
+      "containerName": "migrate-db",
+      "mountPath": "/flyway/sql"
+    },
+    {
+      "workloadType": "Deployment",
+      "workloadName": "interop-be-purpose-readmodel-writer-sql",
+      "configMap": "flyway-read-model-purpose",
+      "referenceType": "projected",
+      "volumeName": "migrations-files",
+      "containerType": "initContainer",
+      "containerName": "migrate-db",
+      "mountPath": "/flyway/sql"
+    },
+    {
+      "workloadType": "Deployment",
+      "workloadName": "interop-be-tenant-readmodel-writer-sql",
+      "configMap": "flyway-read-model-tenant",
+      "referenceType": "projected",
+      "volumeName": "migrations-files",
+      "containerType": "initContainer",
+      "containerName": "migrate-db",
+      "mountPath": "/flyway/sql"
+    },
+    {
+      "workloadType": "CronJob",
+      "workloadName": "interop-be-email-scheduled-notification-dispatcher",
+      "configMap": "flyway-scheduled-notification",
+      "referenceType": "projected",
+      "volumeName": "migrations-files",
+      "containerType": "initContainer",
+      "containerName": "migrate-db",
+      "mountPath": "/flyway/sql"
+    },
+    {
+      "workloadType": "CronJob",
+      "workloadName": "interop-be-in-app-scheduled-notification-dispatcher",
+      "configMap": "flyway-scheduled-notification",
+      "referenceType": "projected",
+      "volumeName": "migrations-files",
+      "containerType": "initContainer",
+      "containerName": "migrate-db",
+      "mountPath": "/flyway/sql"
+    },
+    {
+      "workloadType": "Deployment",
+      "workloadName": "interop-be-scheduled-notification-scheduler",
+      "configMap": "flyway-scheduled-notification",
+      "referenceType": "projected",
+      "volumeName": "migrations-files",
+      "containerType": "initContainer",
+      "containerName": "migrate-db",
+      "mountPath": "/flyway/sql"
+    },
+    {
+      "workloadType": "Deployment",
+      "workloadName": "interop-be-tenant-kind-history-consumer",
+      "configMap": "flyway-tenant-kind-history",
+      "referenceType": "projected",
+      "volumeName": "migrations-files",
+      "containerType": "initContainer",
+      "containerName": "migrate-db",
+      "mountPath": "/flyway/sql"
+    }
+  ],
+  "anomalies": [],
+  "issues": [],
+  "context": "interop-test-context"
+}

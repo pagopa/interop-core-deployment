@@ -1,0 +1,231 @@
+{
+  "schemaVersion": 1,
+  "phase": "generate",
+  "environment": "test",
+  "root": "/Users/michele.dellipaoli/Desktop/workspace/interop/interop-core-deployment",
+  "generatedAt": "2026-12-21T15:23:27.036Z",
+  "parameters": {
+    "prune": false
+  },
+  "success": true,
+  "summary": {
+    "total": 20,
+    "bySeverity": {
+      "critical": 0,
+      "warning": 0,
+      "info": 0,
+      "ok": 20
+    },
+    "byStatus": {
+      "CREATED": 20
+    }
+  },
+  "statusDefinitions": {
+    "CREATED": {
+      "severity": "ok",
+      "description": "Migration values file did not exist and has been created from the ConfigMap."
+    }
+  },
+  "items": [
+    {
+      "status": "CREATED",
+      "configMap": "flyway-digest-tracking",
+      "keys": 1,
+      "sourceFile": "commons/test/configmaps/flyway-digest-tracking-configmap.yaml",
+      "targetFile": "commons/test/migrations/flyway-digest-tracking.yaml",
+      "detail": "1 migration key(s) from commons/test/configmaps/flyway-digest-tracking-configmap.yaml; commons/test/migrations/flyway-digest-tracking.yaml created.",
+      "severity": "ok",
+      "description": "Migration values file did not exist and has been created from the ConfigMap."
+    },
+    {
+      "status": "CREATED",
+      "configMap": "event-store-migrations",
+      "keys": 1,
+      "sourceFile": "commons/test/configmaps/flyway-event-store-migrations-configmap.yaml",
+      "targetFile": "commons/test/migrations/event-store-migrations.yaml",
+      "detail": "1 migration key(s) from commons/test/configmaps/flyway-event-store-migrations-configmap.yaml; commons/test/migrations/event-store-migrations.yaml created.",
+      "severity": "ok",
+      "description": "Migration values file did not exist and has been created from the ConfigMap."
+    },
+    {
+      "status": "CREATED",
+      "configMap": "flyway-in-app-notification",
+      "keys": 4,
+      "sourceFile": "commons/test/configmaps/flyway-in-app-notification-db-migrations-configmap.yaml",
+      "targetFile": "commons/test/migrations/flyway-in-app-notification.yaml",
+      "detail": "4 migration key(s) from commons/test/configmaps/flyway-in-app-notification-db-migrations-configmap.yaml; commons/test/migrations/flyway-in-app-notification.yaml created.",
+      "severity": "ok",
+      "description": "Migration values file did not exist and has been created from the ConfigMap."
+    },
+    {
+      "status": "CREATED",
+      "configMap": "flyway-m2m-events",
+      "keys": 2,
+      "sourceFile": "commons/test/configmaps/flyway-m2m-events-configmap.yaml",
+      "targetFile": "commons/test/migrations/flyway-m2m-events.yaml",
+      "detail": "2 migration key(s) from commons/test/configmaps/flyway-m2m-events-configmap.yaml; commons/test/migrations/flyway-m2m-events.yaml created.",
+      "severity": "ok",
+      "description": "Migration values file did not exist and has been created from the ConfigMap."
+    },
+    {
+      "status": "CREATED",
+      "configMap": "flyway-read-model-agreement",
+      "keys": 9,
+      "sourceFile": "commons/test/configmaps/flyway-readmodel-agreement-configmap.yaml",
+      "targetFile": "commons/test/migrations/flyway-read-model-agreement.yaml",
+      "detail": "9 migration key(s) from commons/test/configmaps/flyway-readmodel-agreement-configmap.yaml; commons/test/migrations/flyway-read-model-agreement.yaml created.",
+      "severity": "ok",
+      "description": "Migration values file did not exist and has been created from the ConfigMap."
+    },
+    {
+      "status": "CREATED",
+      "configMap": "flyway-read-model-attribute-registry",
+      "keys": 9,
+      "sourceFile": "commons/test/configmaps/flyway-readmodel-attribute-registry-configmap.yaml",
+      "targetFile": "commons/test/migrations/flyway-read-model-attribute-registry.yaml",
+      "detail": "9 migration key(s) from commons/test/configmaps/flyway-readmodel-attribute-registry-configmap.yaml; commons/test/migrations/flyway-read-model-attribute-registry.yaml created.",
+      "severity": "ok",
+      "description": "Migration values file did not exist and has been created from the ConfigMap."
+    },
+    {
+      "status": "CREATED",
+      "configMap": "flyway-read-model-catalog",
+      "keys": 24,
+      "sourceFile": "commons/test/configmaps/flyway-readmodel-catalog-configmap.yaml",
+      "targetFile": "commons/test/migrations/flyway-read-model-catalog.yaml",
+      "detail": "24 migration key(s) from commons/test/configmaps/flyway-readmodel-catalog-configmap.yaml; commons/test/migrations/flyway-read-model-catalog.yaml created.",
+      "severity": "ok",
+      "description": "Migration values file did not exist and has been created from the ConfigMap."
+    },
+    {
+      "status": "CREATED",
+      "configMap": "flyway-read-model-client",
+      "keys": 4,
+      "sourceFile": "commons/test/configmaps/flyway-readmodel-client-configmap.yaml",
+      "targetFile": "commons/test/migrations/flyway-read-model-client.yaml",
+      "detail": "4 migration key(s) from commons/test/configmaps/flyway-readmodel-client-configmap.yaml; commons/test/migrations/flyway-read-model-client.yaml created.",
+      "severity": "ok",
+      "description": "Migration values file did not exist and has been created from the ConfigMap."
+    },
+    {
+      "status": "CREATED",
+      "configMap": "flyway-read-model-delegation",
+      "keys": 9,
+      "sourceFile": "commons/test/configmaps/flyway-readmodel-delegation-configmap.yaml",
+      "targetFile": "commons/test/migrations/flyway-read-model-delegation.yaml",
+      "detail": "9 migration key(s) from commons/test/configmaps/flyway-readmodel-delegation-configmap.yaml; commons/test/migrations/flyway-read-model-delegation.yaml created.",
+      "severity": "ok",
+      "description": "Migration values file did not exist and has been created from the ConfigMap."
+    },
+    {
+      "status": "CREATED",
+      "configMap": "flyway-read-model-eservice-template",
+      "keys": 12,
+      "sourceFile": "commons/test/configmaps/flyway-readmodel-eservice-template-configmap.yaml",
+      "targetFile": "commons/test/migrations/flyway-read-model-eservice-template.yaml",
+      "detail": "12 migration key(s) from commons/test/configmaps/flyway-readmodel-eservice-template-configmap.yaml; commons/test/migrations/flyway-read-model-eservice-template.yaml created.",
+      "severity": "ok",
+      "description": "Migration values file did not exist and has been created from the ConfigMap."
+    },
+    {
+      "status": "CREATED",
+      "configMap": "flyway-read-model-key",
+      "keys": 3,
+      "sourceFile": "commons/test/configmaps/flyway-readmodel-key-configmap.yaml",
+      "targetFile": "commons/test/migrations/flyway-read-model-key.yaml",
+      "detail": "3 migration key(s) from commons/test/configmaps/flyway-readmodel-key-configmap.yaml; commons/test/migrations/flyway-read-model-key.yaml created.",
+      "severity": "ok",
+      "description": "Migration values file did not exist and has been created from the ConfigMap."
+    },
+    {
+      "status": "CREATED",
+      "configMap": "flyway-read-model-notification-config",
+      "keys": 6,
+      "sourceFile": "commons/test/configmaps/flyway-readmodel-notification-config-configmap.yaml",
+      "targetFile": "commons/test/migrations/flyway-read-model-notification-config.yaml",
+      "detail": "6 migration key(s) from commons/test/configmaps/flyway-readmodel-notification-config-configmap.yaml; commons/test/migrations/flyway-read-model-notification-config.yaml created.",
+      "severity": "ok",
+      "description": "Migration values file did not exist and has been created from the ConfigMap."
+    },
+    {
+      "status": "CREATED",
+      "configMap": "flyway-read-model-producer-key",
+      "keys": 3,
+      "sourceFile": "commons/test/configmaps/flyway-readmodel-producer-key-configmap.yaml",
+      "targetFile": "commons/test/migrations/flyway-read-model-producer-key.yaml",
+      "detail": "3 migration key(s) from commons/test/configmaps/flyway-readmodel-producer-key-configmap.yaml; commons/test/migrations/flyway-read-model-producer-key.yaml created.",
+      "severity": "ok",
+      "description": "Migration values file did not exist and has been created from the ConfigMap."
+    },
+    {
+      "status": "CREATED",
+      "configMap": "flyway-read-model-producer-keychain",
+      "keys": 4,
+      "sourceFile": "commons/test/configmaps/flyway-readmodel-producer-keychain-configmap.yaml",
+      "targetFile": "commons/test/migrations/flyway-read-model-producer-keychain.yaml",
+      "detail": "4 migration key(s) from commons/test/configmaps/flyway-readmodel-producer-keychain-configmap.yaml; commons/test/migrations/flyway-read-model-producer-keychain.yaml created.",
+      "severity": "ok",
+      "description": "Migration values file did not exist and has been created from the ConfigMap."
+    },
+    {
+      "status": "CREATED",
+      "configMap": "flyway-read-model-purpose",
+      "keys": 19,
+      "sourceFile": "commons/test/configmaps/flyway-readmodel-purpose-configmap.yaml",
+      "targetFile": "commons/test/migrations/flyway-read-model-purpose.yaml",
+      "detail": "19 migration key(s) from commons/test/configmaps/flyway-readmodel-purpose-configmap.yaml; commons/test/migrations/flyway-read-model-purpose.yaml created.",
+      "severity": "ok",
+      "description": "Migration values file did not exist and has been created from the ConfigMap."
+    },
+    {
+      "status": "CREATED",
+      "configMap": "flyway-read-model-purpose-template",
+      "keys": 5,
+      "sourceFile": "commons/test/configmaps/flyway-readmodel-purpose-template-configmap.yaml",
+      "targetFile": "commons/test/migrations/flyway-read-model-purpose-template.yaml",
+      "detail": "5 migration key(s) from commons/test/configmaps/flyway-readmodel-purpose-template-configmap.yaml; commons/test/migrations/flyway-read-model-purpose-template.yaml created.",
+      "severity": "ok",
+      "description": "Migration values file did not exist and has been created from the ConfigMap."
+    },
+    {
+      "status": "CREATED",
+      "configMap": "flyway-read-model-tenant",
+      "keys": 15,
+      "sourceFile": "commons/test/configmaps/flyway-readmodel-tenant-configmap.yaml",
+      "targetFile": "commons/test/migrations/flyway-read-model-tenant.yaml",
+      "detail": "15 migration key(s) from commons/test/configmaps/flyway-readmodel-tenant-configmap.yaml; commons/test/migrations/flyway-read-model-tenant.yaml created.",
+      "severity": "ok",
+      "description": "Migration values file did not exist and has been created from the ConfigMap."
+    },
+    {
+      "status": "CREATED",
+      "configMap": "flyway-scheduled-notification",
+      "keys": 1,
+      "sourceFile": "commons/test/configmaps/flyway-scheduled-notification-db-migrations-configmap.yaml",
+      "targetFile": "commons/test/migrations/flyway-scheduled-notification.yaml",
+      "detail": "1 migration key(s) from commons/test/configmaps/flyway-scheduled-notification-db-migrations-configmap.yaml; commons/test/migrations/flyway-scheduled-notification.yaml created.",
+      "severity": "ok",
+      "description": "Migration values file did not exist and has been created from the ConfigMap."
+    },
+    {
+      "status": "CREATED",
+      "configMap": "flyway-tenant-kind-history",
+      "keys": 1,
+      "sourceFile": "commons/test/configmaps/flyway-tenant-kind-history-configmap.yaml",
+      "targetFile": "commons/test/migrations/flyway-tenant-kind-history.yaml",
+      "detail": "1 migration key(s) from commons/test/configmaps/flyway-tenant-kind-history-configmap.yaml; commons/test/migrations/flyway-tenant-kind-history.yaml created.",
+      "severity": "ok",
+      "description": "Migration values file did not exist and has been created from the ConfigMap."
+    },
+    {
+      "status": "CREATED",
+      "configMap": "common-db-migrations",
+      "keys": 1,
+      "sourceFile": "commons/test/configmaps/flyway-v1-db-migrations-configmap.yaml",
+      "targetFile": "commons/test/migrations/v1-scala-common-db-migrations.yaml",
+      "detail": "1 migration key(s) from commons/test/configmaps/flyway-v1-db-migrations-configmap.yaml; commons/test/migrations/v1-scala-common-db-migrations.yaml created.",
+      "severity": "ok",
+      "description": "Migration values file did not exist and has been created from the ConfigMap."
+    }
+  ]
+}

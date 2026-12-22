@@ -1,0 +1,949 @@
+{
+  "schemaVersion": 1,
+  "mappings": [
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/digest-tracking-db-configmap.yaml",
+        "configMap": "common-digest-tracking-db",
+        "dataKey": "DB_HOST_RO"
+      },
+      "commonPath": "commons.digestTrackingDb.dbHostRo"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/digest-tracking-db-configmap.yaml",
+        "configMap": "common-digest-tracking-db",
+        "dataKey": "DB_HOST_RW"
+      },
+      "commonPath": "commons.digestTrackingDb.dbHostRw"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/digest-tracking-db-configmap.yaml",
+        "configMap": "common-digest-tracking-db",
+        "dataKey": "DB_NAME"
+      },
+      "commonPath": "commons.digestTrackingDb.dbName"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/digest-tracking-db-configmap.yaml",
+        "configMap": "common-digest-tracking-db",
+        "dataKey": "DB_PORT"
+      },
+      "commonPath": "commons.digestTrackingDb.dbPort"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/digest-tracking-db-configmap.yaml",
+        "configMap": "common-digest-tracking-db",
+        "dataKey": "DB_SCHEMA"
+      },
+      "commonPath": "commons.digestTrackingDb.dbSchema"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/digest-tracking-db-configmap.yaml",
+        "configMap": "common-digest-tracking-db",
+        "dataKey": "DB_USE_SSL"
+      },
+      "commonPath": "commons.digestTrackingDb.dbUseSsl"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/event-store-configmap.yaml",
+        "configMap": "common-event-store",
+        "dataKey": "EVENTSTORE_DB_HOST"
+      },
+      "commonPath": "commons.eventStore.eventstoreDbHost"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/event-store-configmap.yaml",
+        "configMap": "common-event-store",
+        "dataKey": "EVENTSTORE_DB_NAME"
+      },
+      "commonPath": "commons.eventStore.eventstoreDbName"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/event-store-configmap.yaml",
+        "configMap": "common-event-store",
+        "dataKey": "EVENTSTORE_DB_PORT"
+      },
+      "commonPath": "commons.eventStore.eventstoreDbPort"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/feature-flags-configmap.yaml",
+        "configMap": "common-feature-flags",
+        "dataKey": "FEATURE_FLAG_ADMIN_CLIENT"
+      },
+      "commonPath": "commons.featureFlags.featureFlagAdminClient"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/feature-flags-configmap.yaml",
+        "configMap": "common-feature-flags",
+        "dataKey": "FEATURE_FLAG_AGREEMENT_APPROVAL_POLICY_UPDATE"
+      },
+      "commonPath": "commons.featureFlags.featureFlagAgreementApprovalPolicyUpdate"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/feature-flags-configmap.yaml",
+        "configMap": "common-feature-flags",
+        "dataKey": "FEATURE_FLAG_ASYNC_EXCHANGE"
+      },
+      "commonPath": "commons.featureFlags.featureFlagAsyncExchange"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/feature-flags-configmap.yaml",
+        "configMap": "common-feature-flags",
+        "dataKey": "FEATURE_FLAG_ATTRIBUTE_CERTIFIED_DISCRETE"
+      },
+      "commonPath": "commons.featureFlags.featureFlagAttributeCertifiedDiscrete"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/feature-flags-configmap.yaml",
+        "configMap": "common-feature-flags",
+        "dataKey": "FEATURE_FLAG_CLIENT_ASSERTION_STRICT_CLAIMS_VALIDATION"
+      },
+      "commonPath": "commons.featureFlags.featureFlagClientAssertionStrictClaimsValidation"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/feature-flags-configmap.yaml",
+        "configMap": "common-feature-flags",
+        "dataKey": "FEATURE_FLAG_DELEGATION_CONSTRAINT_SKIP"
+      },
+      "commonPath": "commons.featureFlags.featureFlagDelegationConstraintSkip"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/feature-flags-configmap.yaml",
+        "configMap": "common-feature-flags",
+        "dataKey": "FEATURE_FLAG_DPOP_CLIENT_ASSERTION_DEBUGGER"
+      },
+      "commonPath": "commons.featureFlags.featureFlagDpopClientAssertionDebugger"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/feature-flags-configmap.yaml",
+        "configMap": "common-feature-flags",
+        "dataKey": "FEATURE_FLAG_IMPROVED_PRODUCER_VERIFICATION_CLAIMS"
+      },
+      "commonPath": "commons.featureFlags.featureFlagImprovedProducerVerificationClaims"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/feature-flags-configmap.yaml",
+        "configMap": "common-feature-flags",
+        "dataKey": "FEATURE_FLAG_NEW_OPERATORS"
+      },
+      "commonPath": "commons.featureFlags.featureFlagNewOperators"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/feature-flags-configmap.yaml",
+        "configMap": "common-feature-flags",
+        "dataKey": "FEATURE_FLAG_SQL"
+      },
+      "commonPath": "commons.featureFlags.featureFlagSql"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/feature-flags-configmap.yaml",
+        "configMap": "common-feature-flags",
+        "dataKey": "FEATURE_FLAG_TENANT_KIND_IN_RISK_ANALYSIS"
+      },
+      "commonPath": "commons.featureFlags.featureFlagTenantKindInRiskAnalysis"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/in-app-notification-db-configmap.yaml",
+        "configMap": "common-in-app-notification-db",
+        "dataKey": "DB_HOST"
+      },
+      "commonPath": "commons.inAppNotificationDb.dbHost"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/in-app-notification-db-configmap.yaml",
+        "configMap": "common-in-app-notification-db",
+        "dataKey": "DB_NAME"
+      },
+      "commonPath": "commons.inAppNotificationDb.dbName"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/in-app-notification-db-configmap.yaml",
+        "configMap": "common-in-app-notification-db",
+        "dataKey": "DB_PORT"
+      },
+      "commonPath": "commons.inAppNotificationDb.dbPort"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/in-app-notification-db-configmap.yaml",
+        "configMap": "common-in-app-notification-db",
+        "dataKey": "DB_SCHEMA"
+      },
+      "commonPath": "commons.inAppNotificationDb.dbSchema"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/in-app-notification-db-configmap.yaml",
+        "configMap": "common-in-app-notification-db",
+        "dataKey": "DB_USE_SSL"
+      },
+      "commonPath": "commons.inAppNotificationDb.dbUseSsl"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/kafka-configmap.yaml",
+        "configMap": "common-kafka",
+        "dataKey": "AGREEMENT_OUTBOUND_TOPIC"
+      },
+      "commonPath": "commons.kafka.agreementOutboundTopic"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/kafka-configmap.yaml",
+        "configMap": "common-kafka",
+        "dataKey": "AGREEMENT_TOPIC"
+      },
+      "commonPath": "commons.kafka.agreementTopic"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/kafka-configmap.yaml",
+        "configMap": "common-kafka",
+        "dataKey": "API_TOKEN_AUDITING_TOPIC"
+      },
+      "commonPath": "commons.kafka.apiTokenAuditingTopic"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/kafka-configmap.yaml",
+        "configMap": "common-kafka",
+        "dataKey": "APPLICATION_AUDIT_TOPIC"
+      },
+      "commonPath": "commons.kafka.applicationAuditTopic"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/kafka-configmap.yaml",
+        "configMap": "common-kafka",
+        "dataKey": "ATTRIBUTE_TOPIC"
+      },
+      "commonPath": "commons.kafka.attributeTopic"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/kafka-configmap.yaml",
+        "configMap": "common-kafka",
+        "dataKey": "AUTHORIZATION_TOPIC"
+      },
+      "commonPath": "commons.kafka.authorizationTopic"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/kafka-configmap.yaml",
+        "configMap": "common-kafka",
+        "dataKey": "CATALOG_OUTBOUND_TOPIC"
+      },
+      "commonPath": "commons.kafka.catalogOutboundTopic"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/kafka-configmap.yaml",
+        "configMap": "common-kafka",
+        "dataKey": "CATALOG_TOPIC"
+      },
+      "commonPath": "commons.kafka.catalogTopic"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/kafka-configmap.yaml",
+        "configMap": "common-kafka",
+        "dataKey": "CONSUMER_TOKEN_AUDITING_TOPIC"
+      },
+      "commonPath": "commons.kafka.consumerTokenAuditingTopic"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/kafka-configmap.yaml",
+        "configMap": "common-kafka",
+        "dataKey": "DELEGATION_OUTBOUND_TOPIC"
+      },
+      "commonPath": "commons.kafka.delegationOutboundTopic"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/kafka-configmap.yaml",
+        "configMap": "common-kafka",
+        "dataKey": "DELEGATION_TOPIC"
+      },
+      "commonPath": "commons.kafka.delegationTopic"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/kafka-configmap.yaml",
+        "configMap": "common-kafka",
+        "dataKey": "EMAIL_DISPATCH_TOPIC"
+      },
+      "commonPath": "commons.kafka.emailDispatchTopic"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/kafka-configmap.yaml",
+        "configMap": "common-kafka",
+        "dataKey": "ESERVICE_TEMPLATE_OUTBOUND_TOPIC"
+      },
+      "commonPath": "commons.kafka.eserviceTemplateOutboundTopic"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/kafka-configmap.yaml",
+        "configMap": "common-kafka",
+        "dataKey": "ESERVICE_TEMPLATE_TOPIC"
+      },
+      "commonPath": "commons.kafka.eserviceTemplateTopic"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/kafka-configmap.yaml",
+        "configMap": "common-kafka",
+        "dataKey": "KAFKA_BROKERS"
+      },
+      "commonPath": "commons.kafka.kafkaBrokers"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/kafka-configmap.yaml",
+        "configMap": "common-kafka",
+        "dataKey": "NOTIFICATION_CONFIG_TOPIC"
+      },
+      "commonPath": "commons.kafka.notificationConfigTopic"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/kafka-configmap.yaml",
+        "configMap": "common-kafka",
+        "dataKey": "PURPOSE_OUTBOUND_TOPIC"
+      },
+      "commonPath": "commons.kafka.purposeOutboundTopic"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/kafka-configmap.yaml",
+        "configMap": "common-kafka",
+        "dataKey": "PURPOSE_TEMPLATE_TOPIC"
+      },
+      "commonPath": "commons.kafka.purposeTemplateTopic"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/kafka-configmap.yaml",
+        "configMap": "common-kafka",
+        "dataKey": "PURPOSE_TOPIC"
+      },
+      "commonPath": "commons.kafka.purposeTopic"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/kafka-configmap.yaml",
+        "configMap": "common-kafka",
+        "dataKey": "TENANT_OUTBOUND_TOPIC"
+      },
+      "commonPath": "commons.kafka.tenantOutboundTopic"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/kafka-configmap.yaml",
+        "configMap": "common-kafka",
+        "dataKey": "TENANT_TOPIC"
+      },
+      "commonPath": "commons.kafka.tenantTopic"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/m2m-events-db-configmap.yaml",
+        "configMap": "common-m2m-events-db",
+        "dataKey": "DB_HOST_RO"
+      },
+      "commonPath": "commons.m2mEventsDb.dbHostRo"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/m2m-events-db-configmap.yaml",
+        "configMap": "common-m2m-events-db",
+        "dataKey": "DB_HOST_RW"
+      },
+      "commonPath": "commons.m2mEventsDb.dbHostRw"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/m2m-events-db-configmap.yaml",
+        "configMap": "common-m2m-events-db",
+        "dataKey": "DB_NAME"
+      },
+      "commonPath": "commons.m2mEventsDb.dbName"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/m2m-events-db-configmap.yaml",
+        "configMap": "common-m2m-events-db",
+        "dataKey": "DB_PORT"
+      },
+      "commonPath": "commons.m2mEventsDb.dbPort"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/m2m-events-db-configmap.yaml",
+        "configMap": "common-m2m-events-db",
+        "dataKey": "DB_SCHEMA"
+      },
+      "commonPath": "commons.m2mEventsDb.dbSchema"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/m2m-events-db-configmap.yaml",
+        "configMap": "common-m2m-events-db",
+        "dataKey": "DB_USE_SSL"
+      },
+      "commonPath": "commons.m2mEventsDb.dbUseSsl"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/manual-archiving-configmap.yaml",
+        "configMap": "common-manual-archiving",
+        "dataKey": "GRACE_PERIOD_ARCHIVING_ESERVICE_DAYS"
+      },
+      "commonPath": "commons.manualArchiving.gracePeriodArchivingEserviceDays"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/read-model-configmap.yaml",
+        "configMap": "common-read-model",
+        "dataKey": "READMODEL_DB_HOST"
+      },
+      "commonPath": "commons.readModel.readmodelDbHost"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/read-model-configmap.yaml",
+        "configMap": "common-read-model",
+        "dataKey": "READMODEL_DB_NAME"
+      },
+      "commonPath": "commons.readModel.readmodelDbName"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/read-model-configmap.yaml",
+        "configMap": "common-read-model",
+        "dataKey": "READMODEL_DB_PORT"
+      },
+      "commonPath": "commons.readModel.readmodelDbPort"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/read-model-configmap.yaml",
+        "configMap": "common-read-model",
+        "dataKey": "READMODEL_READ_PREFERENCE"
+      },
+      "commonPath": "commons.readModel.readmodelReadPreference"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/read-model-configmap.yaml",
+        "configMap": "common-read-model",
+        "dataKey": "READMODEL_REPLICA_SET"
+      },
+      "commonPath": "commons.readModel.readmodelReplicaSet"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/common-read-model-sql.yaml",
+        "configMap": "common-read-model-sql",
+        "dataKey": "DB_HOST_RO"
+      },
+      "commonPath": "commons.readModelSql.dbHostRo"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/common-read-model-sql.yaml",
+        "configMap": "common-read-model-sql",
+        "dataKey": "DB_HOST_RW"
+      },
+      "commonPath": "commons.readModelSql.dbHostRw"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/common-read-model-sql.yaml",
+        "configMap": "common-read-model-sql",
+        "dataKey": "DB_NAME"
+      },
+      "commonPath": "commons.readModelSql.dbName"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/common-read-model-sql.yaml",
+        "configMap": "common-read-model-sql",
+        "dataKey": "DB_PORT"
+      },
+      "commonPath": "commons.readModelSql.dbPort"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/common-read-model-sql.yaml",
+        "configMap": "common-read-model-sql",
+        "dataKey": "DB_SCHEMA_AGREEMENT"
+      },
+      "commonPath": "commons.readModelSql.dbSchemaAgreement"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/common-read-model-sql.yaml",
+        "configMap": "common-read-model-sql",
+        "dataKey": "DB_SCHEMA_ATTRIBUTE"
+      },
+      "commonPath": "commons.readModelSql.dbSchemaAttribute"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/common-read-model-sql.yaml",
+        "configMap": "common-read-model-sql",
+        "dataKey": "DB_SCHEMA_CATALOG"
+      },
+      "commonPath": "commons.readModelSql.dbSchemaCatalog"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/common-read-model-sql.yaml",
+        "configMap": "common-read-model-sql",
+        "dataKey": "DB_SCHEMA_CLIENT"
+      },
+      "commonPath": "commons.readModelSql.dbSchemaClient"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/common-read-model-sql.yaml",
+        "configMap": "common-read-model-sql",
+        "dataKey": "DB_SCHEMA_CLIENT_JWK_KEY"
+      },
+      "commonPath": "commons.readModelSql.dbSchemaClientJwkKey"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/common-read-model-sql.yaml",
+        "configMap": "common-read-model-sql",
+        "dataKey": "DB_SCHEMA_DELEGATION"
+      },
+      "commonPath": "commons.readModelSql.dbSchemaDelegation"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/common-read-model-sql.yaml",
+        "configMap": "common-read-model-sql",
+        "dataKey": "DB_SCHEMA_ESERVICE_TEMPLATE"
+      },
+      "commonPath": "commons.readModelSql.dbSchemaEserviceTemplate"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/common-read-model-sql.yaml",
+        "configMap": "common-read-model-sql",
+        "dataKey": "DB_SCHEMA_NOTIFICATION_CONFIG"
+      },
+      "commonPath": "commons.readModelSql.dbSchemaNotificationConfig"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/common-read-model-sql.yaml",
+        "configMap": "common-read-model-sql",
+        "dataKey": "DB_SCHEMA_PRODUCER_JWK_KEY"
+      },
+      "commonPath": "commons.readModelSql.dbSchemaProducerJwkKey"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/common-read-model-sql.yaml",
+        "configMap": "common-read-model-sql",
+        "dataKey": "DB_SCHEMA_PRODUCER_KEYCHAIN"
+      },
+      "commonPath": "commons.readModelSql.dbSchemaProducerKeychain"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/common-read-model-sql.yaml",
+        "configMap": "common-read-model-sql",
+        "dataKey": "DB_SCHEMA_PURPOSE"
+      },
+      "commonPath": "commons.readModelSql.dbSchemaPurpose"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/common-read-model-sql.yaml",
+        "configMap": "common-read-model-sql",
+        "dataKey": "DB_SCHEMA_PURPOSE_TEMPLATE"
+      },
+      "commonPath": "commons.readModelSql.dbSchemaPurposeTemplate"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/common-read-model-sql.yaml",
+        "configMap": "common-read-model-sql",
+        "dataKey": "DB_SCHEMA_TENANT"
+      },
+      "commonPath": "commons.readModelSql.dbSchemaTenant"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/common-read-model-sql.yaml",
+        "configMap": "common-read-model-sql",
+        "dataKey": "DB_USE_SSL"
+      },
+      "commonPath": "commons.readModelSql.dbUseSsl"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/redis-configmap.yaml",
+        "configMap": "common-redis",
+        "dataKey": "REDIS_HOST"
+      },
+      "commonPath": "commons.redis.redisHost"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/redis-configmap.yaml",
+        "configMap": "common-redis",
+        "dataKey": "REDIS_PORT"
+      },
+      "commonPath": "commons.redis.redisPort"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/safe-storage-configmap.yaml",
+        "configMap": "common-safe-storage",
+        "dataKey": "BASE_URL"
+      },
+      "commonPath": "commons.safeStorage.baseUrl"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/safe-storage-configmap.yaml",
+        "configMap": "common-safe-storage",
+        "dataKey": "DOC_STATUS"
+      },
+      "commonPath": "commons.safeStorage.docStatus"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/safe-storage-configmap.yaml",
+        "configMap": "common-safe-storage",
+        "dataKey": "DOC_TYPE"
+      },
+      "commonPath": "commons.safeStorage.docType"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/safe-storage-configmap.yaml",
+        "configMap": "common-safe-storage",
+        "dataKey": "LIVE_REQUESTS_DYNAMO_TABLE_NAME"
+      },
+      "commonPath": "commons.safeStorage.liveRequestsDynamoTableName"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/scheduled-notification-db-configmap.yaml",
+        "configMap": "common-scheduled-notification-db",
+        "dataKey": "DB_HOST"
+      },
+      "commonPath": "commons.scheduledNotificationDb.dbHost"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/scheduled-notification-db-configmap.yaml",
+        "configMap": "common-scheduled-notification-db",
+        "dataKey": "DB_NAME"
+      },
+      "commonPath": "commons.scheduledNotificationDb.dbName"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/scheduled-notification-db-configmap.yaml",
+        "configMap": "common-scheduled-notification-db",
+        "dataKey": "DB_PORT"
+      },
+      "commonPath": "commons.scheduledNotificationDb.dbPort"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/scheduled-notification-db-configmap.yaml",
+        "configMap": "common-scheduled-notification-db",
+        "dataKey": "DB_SCHEMA"
+      },
+      "commonPath": "commons.scheduledNotificationDb.dbSchema"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/scheduled-notification-db-configmap.yaml",
+        "configMap": "common-scheduled-notification-db",
+        "dataKey": "DB_USE_SSL"
+      },
+      "commonPath": "commons.scheduledNotificationDb.dbUseSsl"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/selfcare-configmap.yaml",
+        "configMap": "common-selfcare",
+        "dataKey": "SELFCARE_BASE_URL"
+      },
+      "commonPath": "commons.selfcare.selfcareBaseUrl"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/selfcare-configmap.yaml",
+        "configMap": "common-selfcare",
+        "dataKey": "SELFCARE_CONTRACTS_TOPIC"
+      },
+      "commonPath": "commons.selfcare.selfcareContractsTopic"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/selfcare-configmap.yaml",
+        "configMap": "common-selfcare",
+        "dataKey": "SELFCARE_KAFKA_BROKERS"
+      },
+      "commonPath": "commons.selfcare.selfcareKafkaBrokers"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/selfcare-configmap.yaml",
+        "configMap": "common-selfcare",
+        "dataKey": "SELFCARE_LOGIN_URL"
+      },
+      "commonPath": "commons.selfcare.selfcareLoginUrl"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/selfcare-configmap.yaml",
+        "configMap": "common-selfcare",
+        "dataKey": "SELFCARE_USERS_TOPIC"
+      },
+      "commonPath": "commons.selfcare.selfcareUsersTopic"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/selfcare-configmap.yaml",
+        "configMap": "common-selfcare",
+        "dataKey": "SELFCARE_V2_URL"
+      },
+      "commonPath": "commons.selfcare.selfcareV2Url"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/services-urls-configmap.yaml",
+        "configMap": "common-services-urls",
+        "dataKey": "AGREEMENT_PROCESS_URL"
+      },
+      "commonPath": "commons.servicesUrls.agreementProcessUrl"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/services-urls-configmap.yaml",
+        "configMap": "common-services-urls",
+        "dataKey": "ATTRIBUTE_REGISTRY_PROCESS_URL"
+      },
+      "commonPath": "commons.servicesUrls.attributeRegistryProcessUrl"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/services-urls-configmap.yaml",
+        "configMap": "common-services-urls",
+        "dataKey": "AUTHORIZATION_MANAGEMENT_URL"
+      },
+      "commonPath": "commons.servicesUrls.authorizationManagementUrl"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/services-urls-configmap.yaml",
+        "configMap": "common-services-urls",
+        "dataKey": "AUTHORIZATION_PROCESS_URL"
+      },
+      "commonPath": "commons.servicesUrls.authorizationProcessUrl"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/services-urls-configmap.yaml",
+        "configMap": "common-services-urls",
+        "dataKey": "CATALOG_PROCESS_URL"
+      },
+      "commonPath": "commons.servicesUrls.catalogProcessUrl"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/services-urls-configmap.yaml",
+        "configMap": "common-services-urls",
+        "dataKey": "DELEGATION_PROCESS_URL"
+      },
+      "commonPath": "commons.servicesUrls.delegationProcessUrl"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/services-urls-configmap.yaml",
+        "configMap": "common-services-urls",
+        "dataKey": "ESERVICE_TEMPLATE_PROCESS_URL"
+      },
+      "commonPath": "commons.servicesUrls.eserviceTemplateProcessUrl"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/services-urls-configmap.yaml",
+        "configMap": "common-services-urls",
+        "dataKey": "EVENT_MANAGER_URL"
+      },
+      "commonPath": "commons.servicesUrls.eventManagerUrl"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/services-urls-configmap.yaml",
+        "configMap": "common-services-urls",
+        "dataKey": "IN_APP_NOTIFICATION_MANAGER_URL"
+      },
+      "commonPath": "commons.servicesUrls.inAppNotificationManagerUrl"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/services-urls-configmap.yaml",
+        "configMap": "common-services-urls",
+        "dataKey": "NOTIFICATION_CONFIG_PROCESS_URL"
+      },
+      "commonPath": "commons.servicesUrls.notificationConfigProcessUrl"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/services-urls-configmap.yaml",
+        "configMap": "common-services-urls",
+        "dataKey": "NOTIFIER_URL"
+      },
+      "commonPath": "commons.servicesUrls.notifierUrl"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/services-urls-configmap.yaml",
+        "configMap": "common-services-urls",
+        "dataKey": "PURPOSE_PROCESS_URL"
+      },
+      "commonPath": "commons.servicesUrls.purposeProcessUrl"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/services-urls-configmap.yaml",
+        "configMap": "common-services-urls",
+        "dataKey": "PURPOSE_TEMPLATE_PROCESS_URL"
+      },
+      "commonPath": "commons.servicesUrls.purposeTemplateProcessUrl"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/services-urls-configmap.yaml",
+        "configMap": "common-services-urls",
+        "dataKey": "TENANT_PROCESS_URL"
+      },
+      "commonPath": "commons.servicesUrls.tenantProcessUrl"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/sqs-configmap.yaml",
+        "configMap": "common-sqs",
+        "dataKey": "APPLICATION_AUDIT_FALLBACK_SQS_URL"
+      },
+      "commonPath": "commons.sqs.applicationAuditFallbackSqsUrl"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/tenant-kind-history-db-configmap.yaml",
+        "configMap": "common-tenant-kind-history-db",
+        "dataKey": "DB_HOST_RO"
+      },
+      "commonPath": "commons.tenantKindHistoryDb.dbHostRo"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/tenant-kind-history-db-configmap.yaml",
+        "configMap": "common-tenant-kind-history-db",
+        "dataKey": "DB_HOST_RW"
+      },
+      "commonPath": "commons.tenantKindHistoryDb.dbHostRw"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/tenant-kind-history-db-configmap.yaml",
+        "configMap": "common-tenant-kind-history-db",
+        "dataKey": "DB_NAME"
+      },
+      "commonPath": "commons.tenantKindHistoryDb.dbName"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/tenant-kind-history-db-configmap.yaml",
+        "configMap": "common-tenant-kind-history-db",
+        "dataKey": "DB_PORT"
+      },
+      "commonPath": "commons.tenantKindHistoryDb.dbPort"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/tenant-kind-history-db-configmap.yaml",
+        "configMap": "common-tenant-kind-history-db",
+        "dataKey": "DB_SCHEMA"
+      },
+      "commonPath": "commons.tenantKindHistoryDb.dbSchema"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/tenant-kind-history-db-configmap.yaml",
+        "configMap": "common-tenant-kind-history-db",
+        "dataKey": "DB_USE_SSL"
+      },
+      "commonPath": "commons.tenantKindHistoryDb.dbUseSsl"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/token-generation-read-model-configmap.yaml",
+        "configMap": "common-token-generation-read-model",
+        "dataKey": "PRODUCER_KEYCHAIN_PLATFORM_STATES_TABLE_NAME"
+      },
+      "commonPath": "commons.tokenGenerationReadModel.producerKeychainPlatformStatesTableName"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/token-generation-read-model-configmap.yaml",
+        "configMap": "common-token-generation-read-model",
+        "dataKey": "TOKEN_READMODEL_INTERACTIONS_TABLE_NAME"
+      },
+      "commonPath": "commons.tokenGenerationReadModel.tokenReadmodelInteractionsTableName"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/token-generation-read-model-configmap.yaml",
+        "configMap": "common-token-generation-read-model",
+        "dataKey": "TOKEN_READMODEL_PLATFORM_STATES_TABLE_NAME"
+      },
+      "commonPath": "commons.tokenGenerationReadModel.tokenReadmodelPlatformStatesTableName"
+    },
+    {
+      "legacy": {
+        "file": "commons/test/configmaps/token-generation-read-model-configmap.yaml",
+        "configMap": "common-token-generation-read-model",
+        "dataKey": "TOKEN_READMODEL_TOKEN_STATES_TABLE_NAME"
+      },
+      "commonPath": "commons.tokenGenerationReadModel.tokenReadmodelTokenStatesTableName"
+    }
+  ]
+}

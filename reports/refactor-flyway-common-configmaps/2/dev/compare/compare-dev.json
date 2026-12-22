@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-17T09:21:35.888Z",
+  "repository": "/Users/michele.dellipaoli/Desktop/workspace/interop/interop-core-deployment/reports/refactor-flyway-common-configmaps/2/dev/repository/repository-migrations-dev.json",
+  "cluster": "/Users/michele.dellipaoli/Desktop/workspace/interop/interop-core-deployment/reports/refactor-flyway-common-configmaps/2/dev/cluster/cluster-migrations-dev.json",
+  "summary": {
+    "total": 1,
+    "bySeverity": {
+      "critical": 0,
+      "warning": 1,
+      "info": 0
+    },
+    "byCode": {
+      "MIG_EXTRA_IN_CLUSTER": 1
+    },
+    "affectedConfigMaps": 1,
+    "affectedWorkloads": 0
+  },
+  "differences": [
+    {
+      "code": "MIG_EXTRA_IN_CLUSTER",
+      "severity": "warning",
+      "item": "common-flyway-jwt-schema/V1__jwt_Schema.sql",
+      "description": "Migration key exists in the cluster ConfigMap but not in the repository. Flyway may already have applied it: verify before removing.",
+      "affectedWorkloads": [],
+      "affectedConfigMaps": [
+        "common-flyway-jwt-schema"
+      ],
+      "sourceFiles": [],
+      "clusterSha256": "113ac10e63b696f2f1df141d8528c08c69647ae37e8410225965a23a58a9eaad"
+    }
+  ],
+  "success": false
+}

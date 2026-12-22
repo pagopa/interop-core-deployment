@@ -32,5 +32,5 @@ externalSecrets:
           version: uuid/77bb5551-f686-4360-a26b-831e284672f7
 
 deployment:
-  envFromConfigmaps:
-    TENANT_PROCESS_URL: "common-services-urls.TENANT_PROCESS_URL"
+  env:
+    TENANT_PROCESS_URL: "{{.Values.commons.servicesUrls.tenantProcessUrl}}"

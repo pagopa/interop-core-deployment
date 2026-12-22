@@ -1,5 +1,5 @@
 import { existsSync, readFileSync, readdirSync, realpathSync, statSync } from 'node:fs';
-import { isAbsolute, join } from 'node:path';
+import { basename, isAbsolute, join } from 'node:path';
 import { isMap, isScalar, parseDocument, type Node as YamlNode } from 'yaml';
 import { type YAMLMap } from 'yaml';
 
@@ -102,16 +102,28 @@ export function keys(node: unknown): string[] {
     : [];
 }
 
-/** Migration domains that are knowingly out of scope, with the reason shown in every report. */
-export const IGNORED_MIGRATION_DOMAINS = new Map<string, string>([
-  [
-    'common-db-migrations',
-    'MongoDB migration used only by deprecated Scala services authorization-management and notifier.',
-  ],
+/** Legacy ConfigMap names whose Flyway values use a different migration domain. */
+export const SOURCE_CONFIGMAP_MIGRATION_DOMAINS = new Map<string, string>([
+  ['common-db-migrations', 'v1-scala-common-db-migrations'],
 ]);
 
-/** Source ConfigMap files: commons/<env>/configmaps/flyway*.yaml|yml. */
+const MIGRATION_DOMAIN_SOURCE_CONFIGMAPS = new Map(
+  [...SOURCE_CONFIGMAP_MIGRATION_DOMAINS].map(([configMap, domain]) => [domain, configMap]),
+);
+
+export function migrationDomainForSourceConfigMap(configMap: string): string {
+  return SOURCE_CONFIGMAP_MIGRATION_DOMAINS.get(configMap) ?? configMap;
+}
+
+export function sourceConfigMapForMigrationDomain(domain: string): string | undefined {
+  const mappedConfigMap = MIGRATION_DOMAIN_SOURCE_CONFIGMAPS.get(domain);
+  if (mappedConfigMap) return mappedConfigMap;
+  return migrationDomainForSourceConfigMap(domain) === domain ? domain : undefined;
+}
+
+/** Flyway source files include standard flyway*.yaml|yml and the shared PostgreSQL migrations ConfigMap. */
 export const FLYWAY_SOURCE_FILE = /^flyway.*\.ya?ml$/i;
+const ADDITIONAL_FLYWAY_SOURCE_FILE = /^v1-db-migrations-configmap\.ya?ml$/i;
 
 export type SourceErrorCode = 'INVALID_CONFIGMAP' | 'INVALID_DATA' | 'NO_MIGRATIONS' | 'INVALID_VALUE';
 
@@ -151,20 +163,26 @@ export function readSourceConfigMap(file: string): SourceConfigMap {
 /** Lists the Flyway source ConfigMap files of a configmaps directory, sorted by name. */
 export function sourceConfigMapFiles(configmapDirectory: string): string[] {
   if (!existsSync(configmapDirectory) || !statSync(configmapDirectory).isDirectory()) fail(`Directory not found: ${configmapDirectory}`);
-  return files(configmapDirectory, FLYWAY_SOURCE_FILE);
+  return files(configmapDirectory, /./).filter(file => FLYWAY_SOURCE_FILE.test(basename(file)) ||
+    ADDITIONAL_FLYWAY_SOURCE_FILE.test(basename(file)));
 }
 
 /** Reads every Flyway source ConfigMap of a configmaps directory; fails on the first invalid or duplicate one. */
 export function readSourceConfigMaps(configmapDirectory: string): SourceConfigMap[] {
   const result: SourceConfigMap[] = [];
   const seen = new Map<string, string>();
+  const seenDomains = new Map<string, string>();
   for (const file of sourceConfigMapFiles(configmapDirectory)) {
     const source = readSourceConfigMap(file);
     const previous = seen.get(source.name);
     if (previous) fail(`Duplicate Flyway ConfigMap metadata.name '${source.name}' in ${previous} and ${file}.`);
+    const domain = migrationDomainForSourceConfigMap(source.name);
+    const previousDomain = seenDomains.get(domain);
+    if (previousDomain) fail(`Duplicate Flyway migration domain '${domain}' in ${previousDomain} and ${file}.`);
     seen.set(source.name, file);
+    seenDomains.set(domain, file);
     result.push(source);
   }
-  if (result.length === 0) fail(`No flyway*.yaml or flyway*.yml ConfigMaps found in ${configmapDirectory}.`);
+  if (result.length === 0) fail(`No Flyway source ConfigMaps found in ${configmapDirectory}.`);
   return result;
 }

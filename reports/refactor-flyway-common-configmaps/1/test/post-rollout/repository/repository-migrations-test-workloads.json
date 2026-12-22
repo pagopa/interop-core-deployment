@@ -1,0 +1,309 @@
+{
+  "schemaVersion": 1,
+  "reportType": "workloads",
+  "source": "repository",
+  "environment": "test",
+  "namespace": "test",
+  "generatedAt": "2026-12-21T15:39:25.816Z",
+  "configMaps": [
+    "common-db-migrations",
+    "event-store-migrations",
+    "flyway-digest-tracking",
+    "flyway-in-app-notification",
+    "flyway-m2m-events",
+    "flyway-read-model-agreement",
+    "flyway-read-model-attribute-registry",
+    "flyway-read-model-catalog",
+    "flyway-read-model-client",
+    "flyway-read-model-delegation",
+    "flyway-read-model-eservice-template",
+    "flyway-read-model-key",
+    "flyway-read-model-notification-config",
+    "flyway-read-model-producer-key",
+    "flyway-read-model-producer-keychain",
+    "flyway-read-model-purpose",
+    "flyway-read-model-purpose-template",
+    "flyway-read-model-tenant",
+    "flyway-scheduled-notification",
+    "flyway-tenant-kind-history"
+  ],
+  "migrations": [],
+  "consumers": [
+    {
+      "workloadType": "Deployment",
+      "workloadName": "interop-be-agreement-process",
+      "configMap": "event-store-migrations",
+      "referenceType": "target",
+      "containerType": "initContainer",
+      "file": "microservices/agreement-process/test/values.yaml"
+    },
+    {
+      "workloadType": "Deployment",
+      "workloadName": "interop-be-agreement-readmodel-writer-sql",
+      "configMap": "flyway-read-model-agreement",
+      "referenceType": "target",
+      "containerType": "initContainer",
+      "file": "microservices/agreement-readmodel-writer-sql/test/values.yaml"
+    },
+    {
+      "workloadType": "Deployment",
+      "workloadName": "interop-be-attribute-registry-process",
+      "configMap": "event-store-migrations",
+      "referenceType": "target",
+      "containerType": "initContainer",
+      "file": "microservices/attribute-registry-process/test/values.yaml"
+    },
+    {
+      "workloadType": "Deployment",
+      "workloadName": "interop-be-attribute-registry-readmodel-writer-sql",
+      "configMap": "flyway-read-model-attribute-registry",
+      "referenceType": "target",
+      "containerType": "initContainer",
+      "file": "microservices/attribute-registry-readmodel-writer-sql/test/values.yaml"
+    },
+    {
+      "workloadType": "Deployment",
+      "workloadName": "interop-be-authorization-management",
+      "configMap": "v1-scala-common-db-migrations",
+      "sourceConfigMap": "common-db-migrations",
+      "referenceType": "target",
+      "containerType": "initContainer",
+      "file": "microservices/authorization-management/test/values.yaml"
+    },
+    {
+      "workloadType": "Deployment",
+      "workloadName": "interop-be-authorization-process",
+      "configMap": "event-store-migrations",
+      "referenceType": "target",
+      "containerType": "initContainer",
+      "file": "microservices/authorization-process/test/values.yaml"
+    },
+    {
+      "workloadType": "Deployment",
+      "workloadName": "interop-be-catalog-process",
+      "configMap": "event-store-migrations",
+      "referenceType": "target",
+      "containerType": "initContainer",
+      "file": "microservices/catalog-process/test/values.yaml"
+    },
+    {
+      "workloadType": "Deployment",
+      "workloadName": "interop-be-catalog-readmodel-writer-sql",
+      "configMap": "flyway-read-model-catalog",
+      "referenceType": "target",
+      "containerType": "initContainer",
+      "file": "microservices/catalog-readmodel-writer-sql/test/values.yaml"
+    },
+    {
+      "workloadType": "Deployment",
+      "workloadName": "interop-be-client-readmodel-writer-sql",
+      "configMap": "flyway-read-model-client",
+      "referenceType": "target",
+      "containerType": "initContainer",
+      "file": "microservices/client-readmodel-writer-sql/test/values.yaml"
+    },
+    {
+      "workloadType": "Deployment",
+      "workloadName": "interop-be-delegation-process",
+      "configMap": "event-store-migrations",
+      "referenceType": "target",
+      "containerType": "initContainer",
+      "file": "microservices/delegation-process/test/values.yaml"
+    },
+    {
+      "workloadType": "Deployment",
+      "workloadName": "interop-be-delegation-readmodel-writer-sql",
+      "configMap": "flyway-read-model-delegation",
+      "referenceType": "target",
+      "containerType": "initContainer",
+      "file": "microservices/delegation-readmodel-writer-sql/test/values.yaml"
+    },
+    {
+      "workloadType": "Deployment",
+      "workloadName": "interop-be-eservice-template-process",
+      "configMap": "event-store-migrations",
+      "referenceType": "target",
+      "containerType": "initContainer",
+      "file": "microservices/eservice-template-process/test/values.yaml"
+    },
+    {
+      "workloadType": "Deployment",
+      "workloadName": "interop-be-eservice-template-readmodel-writer-sql",
+      "configMap": "flyway-read-model-eservice-template",
+      "referenceType": "target",
+      "containerType": "initContainer",
+      "file": "microservices/eservice-template-readmodel-writer-sql/test/values.yaml"
+    },
+    {
+      "workloadType": "Deployment",
+      "workloadName": "interop-be-in-app-notification-dispatcher",
+      "configMap": "flyway-in-app-notification",
+      "referenceType": "target",
+      "containerType": "initContainer",
+      "file": "microservices/in-app-notification-dispatcher/test/values.yaml"
+    },
+    {
+      "workloadType": "Deployment",
+      "workloadName": "interop-be-in-app-notification-manager",
+      "configMap": "flyway-in-app-notification",
+      "referenceType": "target",
+      "containerType": "initContainer",
+      "file": "microservices/in-app-notification-manager/test/values.yaml"
+    },
+    {
+      "workloadType": "Deployment",
+      "workloadName": "interop-be-key-readmodel-writer-sql",
+      "configMap": "flyway-read-model-key",
+      "referenceType": "target",
+      "containerType": "initContainer",
+      "file": "microservices/key-readmodel-writer-sql/test/values.yaml"
+    },
+    {
+      "workloadType": "Deployment",
+      "workloadName": "interop-be-m2m-event-dispatcher",
+      "configMap": "flyway-m2m-events",
+      "referenceType": "target",
+      "containerType": "initContainer",
+      "file": "microservices/m2m-event-dispatcher/test/values.yaml"
+    },
+    {
+      "workloadType": "Deployment",
+      "workloadName": "interop-be-m2m-event-manager",
+      "configMap": "flyway-m2m-events",
+      "referenceType": "target",
+      "containerType": "initContainer",
+      "file": "microservices/m2m-event-manager/test/values.yaml"
+    },
+    {
+      "workloadType": "Deployment",
+      "workloadName": "interop-be-notification-config-process",
+      "configMap": "event-store-migrations",
+      "referenceType": "target",
+      "containerType": "initContainer",
+      "file": "microservices/notification-config-process/test/values.yaml"
+    },
+    {
+      "workloadType": "Deployment",
+      "workloadName": "interop-be-notification-config-readmodel-writer-sql",
+      "configMap": "flyway-read-model-notification-config",
+      "referenceType": "target",
+      "containerType": "initContainer",
+      "file": "microservices/notification-config-readmodel-writer-sql/test/values.yaml"
+    },
+    {
+      "workloadType": "Deployment",
+      "workloadName": "interop-be-notifier",
+      "configMap": "v1-scala-common-db-migrations",
+      "sourceConfigMap": "common-db-migrations",
+      "referenceType": "target",
+      "containerType": "initContainer",
+      "file": "microservices/notifier/test/values.yaml"
+    },
+    {
+      "workloadType": "Deployment",
+      "workloadName": "interop-be-producer-key-readmodel-writer-sql",
+      "configMap": "flyway-read-model-producer-key",
+      "referenceType": "target",
+      "containerType": "initContainer",
+      "file": "microservices/producer-key-readmodel-writer-sql/test/values.yaml"
+    },
+    {
+      "workloadType": "Deployment",
+      "workloadName": "interop-be-producer-keychain-readmodel-writer-sql",
+      "configMap": "flyway-read-model-producer-keychain",
+      "referenceType": "target",
+      "containerType": "initContainer",
+      "file": "microservices/producer-keychain-readmodel-writer-sql/test/values.yaml"
+    },
+    {
+      "workloadType": "Deployment",
+      "workloadName": "interop-be-purpose-process",
+      "configMap": "event-store-migrations",
+      "referenceType": "target",
+      "containerType": "initContainer",
+      "file": "microservices/purpose-process/test/values.yaml"
+    },
+    {
+      "workloadType": "Deployment",
+      "workloadName": "interop-be-purpose-readmodel-writer-sql",
+      "configMap": "flyway-read-model-purpose",
+      "referenceType": "target",
+      "containerType": "initContainer",
+      "file": "microservices/purpose-readmodel-writer-sql/test/values.yaml"
+    },
+    {
+      "workloadType": "Deployment",
+      "workloadName": "interop-be-purpose-template-process",
+      "configMap": "event-store-migrations",
+      "referenceType": "target",
+      "containerType": "initContainer",
+      "file": "microservices/purpose-template-process/test/values.yaml"
+    },
+    {
+      "workloadType": "Deployment",
+      "workloadName": "interop-be-purpose-template-readmodel-writer-sql",
+      "configMap": "flyway-read-model-purpose-template",
+      "referenceType": "target",
+      "containerType": "initContainer",
+      "file": "microservices/purpose-template-readmodel-writer-sql/test/values.yaml"
+    },
+    {
+      "workloadType": "Deployment",
+      "workloadName": "interop-be-scheduled-notification-scheduler",
+      "configMap": "flyway-scheduled-notification",
+      "referenceType": "target",
+      "containerType": "initContainer",
+      "file": "microservices/scheduled-notification-scheduler/test/values.yaml"
+    },
+    {
+      "workloadType": "Deployment",
+      "workloadName": "interop-be-tenant-kind-history-consumer",
+      "configMap": "flyway-tenant-kind-history",
+      "referenceType": "target",
+      "containerType": "initContainer",
+      "file": "microservices/tenant-kind-history-consumer/test/values.yaml"
+    },
+    {
+      "workloadType": "Deployment",
+      "workloadName": "interop-be-tenant-process",
+      "configMap": "event-store-migrations",
+      "referenceType": "target",
+      "containerType": "initContainer",
+      "file": "microservices/tenant-process/test/values.yaml"
+    },
+    {
+      "workloadType": "Deployment",
+      "workloadName": "interop-be-tenant-readmodel-writer-sql",
+      "configMap": "flyway-read-model-tenant",
+      "referenceType": "target",
+      "containerType": "initContainer",
+      "file": "microservices/tenant-readmodel-writer-sql/test/values.yaml"
+    },
+    {
+      "workloadType": "CronJob",
+      "workloadName": "interop-be-email-digest-dispatcher",
+      "configMap": "flyway-digest-tracking",
+      "referenceType": "target",
+      "containerType": "initContainer",
+      "file": "jobs/email-digest-dispatcher/test/values.yaml"
+    },
+    {
+      "workloadType": "CronJob",
+      "workloadName": "interop-be-email-scheduled-notification-dispatcher",
+      "configMap": "flyway-scheduled-notification",
+      "referenceType": "target",
+      "containerType": "initContainer",
+      "file": "jobs/email-scheduled-notification-dispatcher/test/values.yaml"
+    },
+    {
+      "workloadType": "CronJob",
+      "workloadName": "interop-be-in-app-scheduled-notification-dispatcher",
+      "configMap": "flyway-scheduled-notification",
+      "referenceType": "target",
+      "containerType": "initContainer",
+      "file": "jobs/in-app-scheduled-notification-dispatcher/test/values.yaml"
+    }
+  ],
+  "anomalies": [],
+  "issues": []
+}
