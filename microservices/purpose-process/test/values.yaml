@@ -141,6 +141,7 @@ deployment:
     TENANT_KIND_HISTORY_DB_SCHEMA: "{{.Values.commons.tenantKindHistoryDb.dbSchema}}"
     FEATURE_FLAG_ATTRIBUTE_CERTIFIED_DISCRETE: "{{.Values.commons.featureFlags.featureFlagAttributeCertifiedDiscrete}}"
     SELFCARE_V2_URL: "{{.Values.commons.selfcare.selfcareV2Url}}"
+    FEATURE_FLAG_PRODUCER_DASHBOARD: "{{.Values.commons.featureFlags.featureFlagProducerDashboard}}"
   envFromFieldRef:
     POD_NAME: "metadata.name"
     NODE_IP: "status.hostIP"

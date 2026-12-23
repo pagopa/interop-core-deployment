@@ -74,3 +74,4 @@ cronjob:
     READMODEL_SQL_DB_SCHEMA_TENANT: "{{.Values.commons.readModelSql.dbSchemaTenant}}"
     FEATURE_FLAG_SQL: "{{.Values.commons.featureFlags.featureFlagSql}}"
     FEATURE_FLAG_ATTRIBUTE_CERTIFIED_DISCRETE: "{{.Values.commons.featureFlags.featureFlagAttributeCertifiedDiscrete}}"
+    FEATURE_FLAG_AOO_UO_ATTRIBUTES: "{{.Values.commons.featureFlags.featureFlagAooUoAttributes}}"
