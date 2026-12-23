@@ -16,6 +16,11 @@ configmap:
   ACCEPTED_AUDIENCES: "uat.interop.pagopa.it/ui,uat.interop.pagopa.it/m2m,uat.interop.pagopa.it/internal"
   ESERVICE_TEMPLATE_DOCUMENTS_CONTAINER: "interop-application-documents-{{.Values.namespace}}-es1"
   ESERVICE_TEMPLATE_DOCUMENTS_PATH: "eservice-template/docs"
+  INTERNAL_JWT_KID: "{{.Values.local.interop_be_commons.INTERNAL_KEY_IDENTIFIER}}"
+  INTERNAL_JWT_ISSUER: "{{.Values.namespace}}.interop.pagopa.it"
+  INTERNAL_JWT_AUDIENCE: "{{.Values.namespace}}.interop.pagopa.it/internal"
+  INTERNAL_JWT_SECONDS_DURATION: "3600"
+  INTERNAL_JWT_SUBJECT: "{{.Values.namespace}}.interop-m2m"
 
 externalSecrets:
   flywayInitContainer:
@@ -139,6 +144,9 @@ deployment:
     TENANT_KIND_HISTORY_DB_NAME: "{{.Values.commons.tenantKindHistoryDb.dbName}}"
     TENANT_KIND_HISTORY_DB_USE_SSL: "{{.Values.commons.tenantKindHistoryDb.dbUseSsl}}"
     TENANT_KIND_HISTORY_DB_SCHEMA: "{{.Values.commons.tenantKindHistoryDb.dbSchema}}"
+    FEATURE_FLAG_PERSONAL_DATA_PREVENTION: "{{.Values.commons.featureFlags.featureFlagPersonalDataPrevention}}"
+    FEATURE_FLAG_PRODUCER_DASHBOARD: "{{.Values.commons.featureFlags.featureFlagProducerDashboard}}"
+    PII_VALIDATOR_URL: "{{.Values.commons.servicesUrls.piiValidatorUrl}}"
   envFromFieldRef:
     POD_NAME: "metadata.name"
     NODE_IP: "status.hostIP"

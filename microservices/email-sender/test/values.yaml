@@ -60,6 +60,11 @@ deployment:
     READMODEL_SQL_DB_SCHEMA_PURPOSE: "{{.Values.commons.readModelSql.dbSchemaPurpose}}"
     READMODEL_SQL_DB_SCHEMA_PURPOSE_TEMPLATE: "{{.Values.commons.readModelSql.dbSchemaPurposeTemplate}}"
     READMODEL_SQL_DB_SCHEMA_TENANT: "{{.Values.commons.readModelSql.dbSchemaTenant}}"
+    CONTACT_DATA_DB_HOST: "{{.Values.commons.contactDataDb.dbHostRo}}"
+    CONTACT_DATA_DB_NAME: "{{.Values.commons.contactDataDb.dbName}}"
+    CONTACT_DATA_DB_PORT: "{{.Values.commons.contactDataDb.dbPort}}"
+    CONTACT_DATA_DB_USE_SSL: "{{.Values.commons.contactDataDb.dbUseSsl}}"
+    CONTACT_DATA_DB_SCHEMA: "{{.Values.commons.contactDataDb.dbSchema}}"
     SELFCARE_V2_URL: "{{.Values.commons.selfcare.selfcareV2Url}}"
   envFromFieldRef:
     AWS_ROLE_SESSION_NAME: "metadata.name"
