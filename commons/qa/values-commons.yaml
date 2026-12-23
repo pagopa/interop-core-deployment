@@ -31,7 +31,7 @@ commons:
     featureFlagPersonalDataPrevention: "true"
     featureFlagProducerDashboard: "true"
     featureFlagSql: "true"
-    featureFlagTenantEventsV3: "false"
+    featureFlagTenantEventsV3: "true"
     featureFlagTenantKindInRiskAnalysis: "true"
   inAppNotificationDb:
     dbHost: interop-platform-data-qa.cluster-cwgb5whmdqov.eu-south-1.rds.amazonaws.com
