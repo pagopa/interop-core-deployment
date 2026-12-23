@@ -54,44 +54,42 @@ cronjob:
 
   flywayInitContainer:
     create: true
-    migrationsConfigmap: "flyway-digest-tracking"
+    migrationDomain: "flyway-digest-tracking"
     env:
       FLYWAY_CREATE_SCHEMAS: true
       FLYWAY_PLACEHOLDER_REPLACEMENT: true
       FLYWAY_PLACEHOLDERS_NAMESPACE: "{{.Values.namespace}}"
-      FLYWAY_URL: jdbc:postgresql://$(POSTGRES_HOST):$(POSTGRES_PORT)/$(POSTGRES_DB)
+      FLYWAY_URL: "jdbc:postgresql://{{.Values.commons.digestTrackingDb.dbHostRw}}:{{.Values.commons.digestTrackingDb.dbPort}}/{{.Values.commons.digestTrackingDb.dbName}}"
       FLYWAY_SCHEMAS: "{{.Values.namespace}}_digest_tracking"
-    envFromConfigmaps:
-      POSTGRES_HOST: "common-digest-tracking-db.DB_HOST_RW"
-      POSTGRES_PORT: "common-digest-tracking-db.DB_PORT"
-      POSTGRES_DB: "common-digest-tracking-db.DB_NAME"
+      POSTGRES_HOST: "{{.Values.commons.digestTrackingDb.dbHostRw}}"
+      POSTGRES_PORT: "{{.Values.commons.digestTrackingDb.dbPort}}"
+      POSTGRES_DB: "{{.Values.commons.digestTrackingDb.dbName}}"
 
   env:
     BFF_URL: "https://selfcare.interop.pagopa.it/1.0/backend-for-frontend"
     DIGEST_FREQUENCY_HOURS: "24"
     #Ministero delle infrastrutture e dei trasporti,Istituto Nazionale Previdenza Sociale - INPS,Ministero del Lavoro e delle Politiche Sociali,Agenzia delle Entrate,Dipartimento della Funzione Pubblica,Ministero dell'Interno,MINISTERO DELL'UNIVERSITA' E DELLA RICERCA,Ministero dell'istruzione e del merito",
     PRIORITY_PRODUCER_IDS: "6c07e769-b418-4210-bc0f-7d56470a06e9,53b40136-65f2-424b-acfb-7fae17e35c60,2e1c950b-26d6-471a-b5ec-bd233d5b1f07,bce8d16d-d26f-4c35-a835-35cca48ff8a5,87ac321d-f13f-49f3-8aa8-2aaae9dc2115,2a9ad360-90ef-4499-ab2c-112b0fbcecc7,27aaf0d7-850b-4aca-92b8-f4df70217448,86a2adeb-bf90-4248-b471-58ba3539f423" 
+    EMAIL_DISPATCH_TOPIC: "{{.Values.commons.kafka.emailDispatchTopic}}"
+    PRODUCER_KAFKA_BROKERS: "{{.Values.commons.kafka.kafkaBrokers}}"
+    READMODEL_SQL_DB_HOST: "{{.Values.commons.readModelSql.dbHostRo}}"
+    READMODEL_SQL_DB_PORT: "{{.Values.commons.readModelSql.dbPort}}"
+    READMODEL_SQL_DB_NAME: "{{.Values.commons.readModelSql.dbName}}"
+    READMODEL_SQL_DB_USE_SSL: "{{.Values.commons.readModelSql.dbUseSsl}}"
+    READMODEL_SQL_DB_SCHEMA_AGREEMENT: "{{.Values.commons.readModelSql.dbSchemaAgreement}}"
+    READMODEL_SQL_DB_SCHEMA_ATTRIBUTE: "{{.Values.commons.readModelSql.dbSchemaAttribute}}"
+    READMODEL_SQL_DB_SCHEMA_CATALOG: "{{.Values.commons.readModelSql.dbSchemaCatalog}}"
+    READMODEL_SQL_DB_SCHEMA_DELEGATION: "{{.Values.commons.readModelSql.dbSchemaDelegation}}"
+    READMODEL_SQL_DB_SCHEMA_ESERVICE_TEMPLATE: "{{.Values.commons.readModelSql.dbSchemaEserviceTemplate}}"
+    READMODEL_SQL_DB_SCHEMA_NOTIFICATION_CONFIG: "{{.Values.commons.readModelSql.dbSchemaNotificationConfig}}"
+    READMODEL_SQL_DB_SCHEMA_PURPOSE: "{{.Values.commons.readModelSql.dbSchemaPurpose}}"
+    READMODEL_SQL_DB_SCHEMA_TENANT: "{{.Values.commons.readModelSql.dbSchemaTenant}}"
+    DIGEST_TRACKING_DB_HOST: "{{.Values.commons.digestTrackingDb.dbHostRw}}"
+    DIGEST_TRACKING_DB_PORT: "{{.Values.commons.digestTrackingDb.dbPort}}"
+    DIGEST_TRACKING_DB_NAME: "{{.Values.commons.digestTrackingDb.dbName}}"
+    DIGEST_TRACKING_DB_USE_SSL: "{{.Values.commons.digestTrackingDb.dbUseSsl}}"
+    DIGEST_TRACKING_DB_SCHEMA: "{{.Values.commons.digestTrackingDb.dbSchema}}"
     
-  envFromConfigmaps:
-    EMAIL_DISPATCH_TOPIC: "common-kafka.EMAIL_DISPATCH_TOPIC"
-    PRODUCER_KAFKA_BROKERS: "common-kafka.KAFKA_BROKERS"
-    READMODEL_SQL_DB_HOST: "common-read-model-sql.DB_HOST_RO"
-    READMODEL_SQL_DB_PORT: "common-read-model-sql.DB_PORT"
-    READMODEL_SQL_DB_NAME: "common-read-model-sql.DB_NAME"
-    READMODEL_SQL_DB_USE_SSL: "common-read-model-sql.DB_USE_SSL"
-    READMODEL_SQL_DB_SCHEMA_AGREEMENT: "common-read-model-sql.DB_SCHEMA_AGREEMENT"
-    READMODEL_SQL_DB_SCHEMA_ATTRIBUTE: "common-read-model-sql.DB_SCHEMA_ATTRIBUTE"
-    READMODEL_SQL_DB_SCHEMA_CATALOG: "common-read-model-sql.DB_SCHEMA_CATALOG"
-    READMODEL_SQL_DB_SCHEMA_DELEGATION: "common-read-model-sql.DB_SCHEMA_DELEGATION"
-    READMODEL_SQL_DB_SCHEMA_ESERVICE_TEMPLATE: "common-read-model-sql.DB_SCHEMA_ESERVICE_TEMPLATE"
-    READMODEL_SQL_DB_SCHEMA_NOTIFICATION_CONFIG: "common-read-model-sql.DB_SCHEMA_NOTIFICATION_CONFIG"
-    READMODEL_SQL_DB_SCHEMA_PURPOSE: "common-read-model-sql.DB_SCHEMA_PURPOSE"
-    READMODEL_SQL_DB_SCHEMA_TENANT: "common-read-model-sql.DB_SCHEMA_TENANT"
-    DIGEST_TRACKING_DB_HOST: "common-digest-tracking-db.DB_HOST_RW"
-    DIGEST_TRACKING_DB_PORT: "common-digest-tracking-db.DB_PORT"
-    DIGEST_TRACKING_DB_NAME: "common-digest-tracking-db.DB_NAME"
-    DIGEST_TRACKING_DB_USE_SSL: "common-digest-tracking-db.DB_USE_SSL"
-    DIGEST_TRACKING_DB_SCHEMA: "common-digest-tracking-db.DB_SCHEMA"
   envFromFieldRef:
     AWS_ROLE_SESSION_NAME: "metadata.name"
     PRODUCER_KAFKA_CLIENT_ID: "metadata.name"

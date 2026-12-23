@@ -1,0 +1,136 @@
+commons:
+  digestTrackingDb:
+    dbHostRo: interop-platform-data-att.cluster-ro-c5mm6mwy4v3q.eu-south-1.rds.amazonaws.com
+    dbHostRw: interop-platform-data-att.cluster-c5mm6mwy4v3q.eu-south-1.rds.amazonaws.com
+    dbName: digest_tracking
+    dbPort: "5432"
+    dbSchema: att_digest_tracking
+    dbUseSsl: "true"
+  eventStore:
+    eventstoreDbHost: interop-platform-data-att.cluster-c5mm6mwy4v3q.eu-south-1.rds.amazonaws.com
+    eventstoreDbName: persistence_management
+    eventstoreDbPort: "5432"
+  featureFlags:
+    featureFlagAdminClient: "true"
+    featureFlagAgreementApprovalPolicyUpdate: "true"
+    featureFlagAsyncExchange: "true"
+    featureFlagAttributeCertifiedDiscrete: "true"
+    featureFlagClientAssertionStrictClaimsValidation: "true"
+    featureFlagDelegationConstraintSkip: "true"
+    featureFlagDpopClientAssertionDebugger: "true"
+    featureFlagImprovedProducerVerificationClaims: "true"
+    featureFlagNewOperators: "true"
+    featureFlagSql: "true"
+    featureFlagTenantKindInRiskAnalysis: "false"
+  inAppNotificationDb:
+    dbHost: interop-platform-data-att.cluster-c5mm6mwy4v3q.eu-south-1.rds.amazonaws.com
+    dbName: in_app_notification
+    dbPort: "5432"
+    dbSchema: att_notification
+    dbUseSsl: "true"
+  kafka:
+    agreementOutboundTopic: outbound.att_agreement.events
+    agreementTopic: event-store.att_agreement.events
+    apiTokenAuditingTopic: att_authorization-server.generated-m2m-jwt
+    applicationAuditTopic: att_application.audit
+    attributeTopic: event-store.att_attribute_registry.events
+    authorizationTopic: event-store.att_authorization.events
+    catalogOutboundTopic: outbound.att_catalog.events
+    catalogTopic: event-store.att_catalog.events
+    consumerTokenAuditingTopic: att_authorization-server.generated-jwt
+    delegationOutboundTopic: outbound.att_delegation.events
+    delegationTopic: event-store.att_delegation.events
+    emailDispatchTopic: att_email-dispatch.emails
+    eserviceTemplateOutboundTopic: outbound.att_eservice_template.events
+    eserviceTemplateTopic: event-store.att_eservice_template.events
+    kafkaBrokers: b-1.interopplatformevents.1e4dzm.c3.kafka.eu-south-1.amazonaws.com:9098,b-2.interopplatformevents.1e4dzm.c3.kafka.eu-south-1.amazonaws.com:9098,b-3.interopplatformevents.1e4dzm.c3.kafka.eu-south-1.amazonaws.com:9098
+    notificationConfigTopic: event-store.att_notification_config.events
+    purposeOutboundTopic: outbound.att_purpose.events
+    purposeTemplateTopic: event-store.att_purpose_template.events
+    purposeTopic: event-store.att_purpose.events
+    tenantOutboundTopic: outbound.att_tenant.events
+    tenantTopic: event-store.att_tenant.events
+  m2mEventsDb:
+    dbHostRo: interop-platform-data-att.cluster-ro-c5mm6mwy4v3q.eu-south-1.rds.amazonaws.com
+    dbHostRw: interop-platform-data-att.cluster-c5mm6mwy4v3q.eu-south-1.rds.amazonaws.com
+    dbName: m2m_events
+    dbPort: "5432"
+    dbSchema: att_m2m_event
+    dbUseSsl: "true"
+  manualArchiving:
+    gracePeriodArchivingEserviceDays: "30"
+  readModel:
+    readmodelDbHost: interop-read-model-att.cluster-c5mm6mwy4v3q.eu-south-1.docdb.amazonaws.com
+    readmodelDbName: read-model
+    readmodelDbPort: "27017"
+    readmodelReadPreference: secondaryPreferred
+    readmodelReplicaSet: rs0
+  readModelSql:
+    dbHostRo: interop-platform-data-att.cluster-ro-c5mm6mwy4v3q.eu-south-1.rds.amazonaws.com
+    dbHostRw: interop-platform-data-att.cluster-c5mm6mwy4v3q.eu-south-1.rds.amazonaws.com
+    dbName: read_model
+    dbPort: "5432"
+    dbSchemaAgreement: att_agreement
+    dbSchemaAttribute: att_attribute
+    dbSchemaCatalog: att_catalog
+    dbSchemaClient: att_client
+    dbSchemaClientJwkKey: att_client_jwk_key
+    dbSchemaDelegation: att_delegation
+    dbSchemaEserviceTemplate: att_eservice_template
+    dbSchemaNotificationConfig: att_notification_config
+    dbSchemaProducerJwkKey: att_producer_jwk_key
+    dbSchemaProducerKeychain: att_producer_keychain
+    dbSchemaPurpose: att_purpose
+    dbSchemaPurposeTemplate: att_purpose_template
+    dbSchemaTenant: att_tenant
+    dbUseSsl: "true"
+  redis:
+    redisHost: redis.att.svc.cluster.local
+    redisPort: "6379"
+  safeStorage:
+    baseUrl: TBD
+    docStatus: SAVED
+    docType: INTEROP_LEGAL_FACTS
+    liveRequestsDynamoTableName: interop-safe-storage-signature-tracking-att
+  scheduledNotificationDb:
+    dbHost: interop-platform-data-att.cluster-c5mm6mwy4v3q.eu-south-1.rds.amazonaws.com
+    dbName: scheduled_notification
+    dbPort: "5432"
+    dbSchema: att_scheduled_notification
+    dbUseSsl: "true"
+  selfcare:
+    selfcareBaseUrl: https://selfcare.pagopa.it
+    selfcareContractsTopic: sc-contracts
+    selfcareKafkaBrokers: selc-p-eventhub-ns.servicebus.windows.net:9093
+    selfcareLoginUrl: https://selfcare.pagopa.it/auth/login
+    selfcareUsersTopic: sc-users
+    selfcareV2Url: https://api.selfcare.pagopa.it/external/v2
+  servicesUrls:
+    agreementProcessUrl: http://interop-be-agreement-process.att.svc.cluster.local:8088
+    attributeRegistryProcessUrl: http://interop-be-attribute-registry-process.att.svc.cluster.local:8088
+    authorizationManagementUrl: http://interop-be-authorization-management.att.svc.cluster.local:8088/authorization-management/1.0
+    authorizationProcessUrl: http://interop-be-authorization-process.att.svc.cluster.local:8088
+    catalogProcessUrl: http://interop-be-catalog-process.att.svc.cluster.local:8088
+    delegationProcessUrl: http://interop-be-delegation-process.att.svc.cluster.local:8088
+    eserviceTemplateProcessUrl: http://interop-be-eservice-template-process.att.svc.cluster.local:8088
+    eventManagerUrl: http://interop-be-m2m-event-manager.att.svc.cluster.local:8088
+    inAppNotificationManagerUrl: http://interop-be-in-app-notification-manager.att.svc.cluster.local:8088
+    notificationConfigProcessUrl: http://interop-be-notification-config-process.att.svc.cluster.local:8088
+    notifierUrl: http://interop-be-notifier.att.svc.cluster.local:8088/notifier/1.0
+    purposeProcessUrl: http://interop-be-purpose-process.att.svc.cluster.local:8088
+    purposeTemplateProcessUrl: http://interop-be-purpose-template-process.att.svc.cluster.local:8088
+    tenantProcessUrl: http://interop-be-tenant-process.att.svc.cluster.local:8088
+  sqs:
+    applicationAuditFallbackSqsUrl: https://sqs.eu-south-1.amazonaws.com/533267098416/interop-analytics-application-audit-fallback-att
+  tenantKindHistoryDb:
+    dbHostRo: interop-platform-data-att.cluster-ro-c5mm6mwy4v3q.eu-south-1.rds.amazonaws.com
+    dbHostRw: interop-platform-data-att.cluster-c5mm6mwy4v3q.eu-south-1.rds.amazonaws.com
+    dbName: tenant_kind_history
+    dbPort: "5432"
+    dbSchema: att_tenant_kind_history
+    dbUseSsl: "true"
+  tokenGenerationReadModel:
+    producerKeychainPlatformStatesTableName: interop-async-exchanges-producer-keychain-platform-states-att
+    tokenReadmodelInteractionsTableName: interop-async-exchanges-interactions-att
+    tokenReadmodelPlatformStatesTableName: interop-platform-states-att
+    tokenReadmodelTokenStatesTableName: interop-token-generation-states-att

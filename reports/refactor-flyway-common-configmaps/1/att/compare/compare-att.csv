@@ -1,0 +1,2 @@
+code,severity,item,description,repositorySha256,clusterSha256,affectedWorkloads,affectedConfigMaps,sourceFiles
+CONSUMER_EXTRA_IN_CLUSTER,warning,Deployment/interop-be-authorization-management/common-db-migrations,A workload in the cluster mounts this migration ConfigMap but the repository values do not reference it.,,,Deployment/interop-be-authorization-management,common-db-migrations,
