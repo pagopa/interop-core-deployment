@@ -36,7 +36,7 @@ externalSecrets:
           version: uuid/TBD
 
 cronjob:
-  suspend: false
+  suspend: true
   schedule: "0 7 * * *"
   failedJobsHistoryLimit: 1
   successfulJobsHistoryLimit: 1

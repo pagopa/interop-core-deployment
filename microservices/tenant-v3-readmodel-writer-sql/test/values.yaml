@@ -38,6 +38,7 @@ externalSecrets:
           property: password
 
 deployment:
+  replicas: 0
   flywayInitContainer:
     create: true
     migrationDomain: "flyway-read-model-tenant-v3"
