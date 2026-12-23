@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-23T16:31:12.417Z",
+  "repository": "/Users/michele.dellipaoli/Desktop/workspace/interop/interop-core-deployment/reports/refactor-flyway-common-configmaps/1/att/post-rollout/repository/repository-migrations-att.json",
+  "cluster": "/Users/michele.dellipaoli/Desktop/workspace/interop/interop-core-deployment/reports/refactor-flyway-common-configmaps/1/att/post-rollout/cluster/cluster-migrations-att.json",
+  "summary": {
+    "total": 1,
+    "bySeverity": {
+      "critical": 0,
+      "warning": 1,
+      "info": 0
+    },
+    "byCode": {
+      "CONSUMER_EXTRA_IN_CLUSTER": 1
+    },
+    "affectedConfigMaps": 1,
+    "affectedWorkloads": 1
+  },
+  "differences": [
+    {
+      "code": "CONSUMER_EXTRA_IN_CLUSTER",
+      "severity": "warning",
+      "item": "Deployment/interop-be-authorization-management/common-db-migrations",
+      "description": "A workload in the cluster mounts this migration ConfigMap but the repository values do not reference it.",
+      "affectedWorkloads": [
+        "Deployment/interop-be-authorization-management"
+      ],
+      "affectedConfigMaps": [
+        "common-db-migrations"
+      ],
+      "sourceFiles": []
+    }
+  ],
+  "success": false
+}
