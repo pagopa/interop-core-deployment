@@ -45,3 +45,10 @@ migrations:
       
       GRANT SELECT ON TABLE "${NAMESPACE}_tenant".events TO
         "${NAMESPACE}_tenant_events_to_v3_converter_user";
+
+    V1.2__GrantEventStoreReadAccessToTenantV3MigrationChecker.sql: |-
+      GRANT USAGE ON SCHEMA "${NAMESPACE}_tenant" TO "${NAMESPACE}_tenant_v3_migration_checker_user";
+      GRANT SELECT ON TABLE "${NAMESPACE}_tenant".events TO "${NAMESPACE}_tenant_v3_migration_checker_user";
+
+      GRANT USAGE ON SCHEMA "${NAMESPACE}_tenant_v3" TO "${NAMESPACE}_tenant_v3_migration_checker_user";
+      GRANT SELECT ON TABLE "${NAMESPACE}_tenant_v3".events TO "${NAMESPACE}_tenant_v3_migration_checker_user";

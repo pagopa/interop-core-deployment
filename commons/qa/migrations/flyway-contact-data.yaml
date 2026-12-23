@@ -21,3 +21,7 @@ migrations:
     V2__Grant_Access_TenantEventsToV3Converter_ContactData.sql: |-
       GRANT USAGE ON SCHEMA "${NAMESPACE}_contact_data" TO "${NAMESPACE}_tenant_events_to_v3_converter_user";
       GRANT SELECT, INSERT ON TABLE "${NAMESPACE}_contact_data".contact TO "${NAMESPACE}_tenant_events_to_v3_converter_user";
+
+    V2.1__Grant_Access_TenantV3MigrationChecker_ContactData.sql: |-
+      GRANT USAGE ON SCHEMA "${NAMESPACE}_contact_data" TO "${NAMESPACE}_tenant_v3_migration_checker_user";
+      GRANT SELECT ON TABLE "${NAMESPACE}_contact_data".contact TO "${NAMESPACE}_tenant_v3_migration_checker_user";

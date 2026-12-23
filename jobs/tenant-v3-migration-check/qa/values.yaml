@@ -1,0 +1,64 @@
+name: "interop-be-tenant-v3-migration-check"
+
+externalSecrets:
+  app:
+    create: true
+    data:
+      - secretKey: READMODEL_SQL_DB_USERNAME
+        remoteRef:
+          key: rds/interop-platform-data-qa/users/qa_tenant_v3_migration_checker_user
+          property: username
+          version: uuid/terraform-a10VmT4z7fA3FK1TTD08NbvvUb
+      - secretKey: READMODEL_SQL_DB_PASSWORD
+        remoteRef:
+          key: rds/interop-platform-data-qa/users/qa_tenant_v3_migration_checker_user
+          property: password
+          version: uuid/terraform-a10VmT4z7fA3FK1TTD08NbvvUb
+      - secretKey: CONTACT_DATA_DB_USERNAME
+        remoteRef:
+          key: rds/interop-platform-data-qa/users/qa_tenant_v3_migration_checker_user
+          property: username
+          version: uuid/terraform-a10VmT4z7fA3FK1TTD08NbvvUb
+      - secretKey: CONTACT_DATA_DB_PASSWORD
+        remoteRef:
+          key: rds/interop-platform-data-qa/users/qa_tenant_v3_migration_checker_user
+          property: password
+          version: uuid/terraform-a10VmT4z7fA3FK1TTD08NbvvUb
+      - secretKey: EVENTSTORE_DB_USERNAME
+        remoteRef:
+          key: rds/interop-platform-data-qa/users/qa_tenant_v3_migration_checker_user
+          property: username
+          version: uuid/terraform-a10VmT4z7fA3FK1TTD08NbvvUb
+      - secretKey: EVENTSTORE_DB_PASSWORD
+        remoteRef:
+          key: rds/interop-platform-data-qa/users/qa_tenant_v3_migration_checker_user
+          property: password
+          version: uuid/terraform-a10VmT4z7fA3FK1TTD08NbvvUb
+
+cronjob:
+  suspend: false
+  schedule: "0 7 * * *"
+  failedJobsHistoryLimit: 1
+  successfulJobsHistoryLimit: 1
+  concurrencyPolicy: Forbid
+  restartPolicy: OnFailure
+
+  env:
+    LOG_LEVEL: "info"
+    READMODEL_SQL_DB_HOST: "{{.Values.commons.readModelSql.dbHostRo}}"
+    READMODEL_SQL_DB_PORT: "{{.Values.commons.readModelSql.dbPort}}"
+    READMODEL_SQL_DB_NAME: "{{.Values.commons.readModelSql.dbName}}"
+    READMODEL_SQL_DB_USE_SSL: "{{.Values.commons.readModelSql.dbUseSsl}}"
+    READMODEL_SQL_DB_SCHEMA_TENANT: "{{.Values.commons.readModelSql.dbSchemaTenant}}"
+    READMODEL_SQL_DB_SCHEMA_TENANT_V3: "{{.Values.commons.readModelSql.dbSchemaTenantV3}}"
+    CONTACT_DATA_DB_HOST: "{{.Values.commons.contactDataDb.dbHostRo}}"
+    CONTACT_DATA_DB_PORT: "{{.Values.commons.contactDataDb.dbPort}}"
+    CONTACT_DATA_DB_NAME: "{{.Values.commons.contactDataDb.dbName}}"
+    CONTACT_DATA_DB_USE_SSL: "{{.Values.commons.contactDataDb.dbUseSsl}}"
+    CONTACT_DATA_DB_SCHEMA: "{{.Values.commons.contactDataDb.dbSchema}}"
+    EVENTSTORE_DB_HOST: "{{.Values.commons.eventStore.eventstoreDbHost}}"
+    EVENTSTORE_DB_NAME: "{{.Values.commons.eventStore.eventstoreDbName}}"
+    EVENTSTORE_DB_PORT: "{{.Values.commons.eventStore.eventstoreDbPort}}"
+    EVENTSTORE_DB_SCHEMA: "{{.Values.namespace}}_tenant"
+    EVENTSTORE_DB_USE_SSL: "true"
+    TARGET_EVENTSTORE_DB_SCHEMA: "{{.Values.namespace}}_tenant_v3"
