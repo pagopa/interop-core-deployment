@@ -1,4 +1,11 @@
 commons:
+  contactDataDb:
+    dbHostRo: interop-platform-data-test.cluster-ro-ciwztfqful5r.eu-south-1.rds.amazonaws.com
+    dbHostRw: interop-platform-data-test.cluster-ciwztfqful5r.eu-south-1.rds.amazonaws.com
+    dbName: cdm_store
+    dbPort: "5432"
+    dbSchema: test_contact_data
+    dbUseSsl: "true"
   digestTrackingDb:
     dbHostRo: interop-platform-data-test.cluster-ro-ciwztfqful5r.eu-south-1.rds.amazonaws.com
     dbHostRw: interop-platform-data-test.cluster-ciwztfqful5r.eu-south-1.rds.amazonaws.com
@@ -13,6 +20,7 @@ commons:
   featureFlags:
     featureFlagAdminClient: "true"
     featureFlagAgreementApprovalPolicyUpdate: "true"
+    featureFlagAooUoAttributes: "true"
     featureFlagAsyncExchange: "true"
     featureFlagAttributeCertifiedDiscrete: "true"
     featureFlagClientAssertionStrictClaimsValidation: "true"
@@ -20,7 +28,10 @@ commons:
     featureFlagDpopClientAssertionDebugger: "true"
     featureFlagImprovedProducerVerificationClaims: "true"
     featureFlagNewOperators: "true"
+    featureFlagPersonalDataPrevention: "true"
+    featureFlagProducerDashboard: "true"
     featureFlagSql: "true"
+    featureFlagTenantEventsV3: "false"
     featureFlagTenantKindInRiskAnalysis: "true"
   inAppNotificationDb:
     dbHost: interop-platform-data-test.cluster-ciwztfqful5r.eu-south-1.rds.amazonaws.com
@@ -50,6 +61,7 @@ commons:
     purposeTopic: event-store.test_purpose.events
     tenantOutboundTopic: outbound.test_tenant.events
     tenantTopic: event-store.test_tenant.events
+    tenantV3Topic: event-store.test_tenant_v3.events
   m2mEventsDb:
     dbHostRo: interop-platform-data-test.cluster-ro-ciwztfqful5r.eu-south-1.rds.amazonaws.com
     dbHostRw: interop-platform-data-test.cluster-ciwztfqful5r.eu-south-1.rds.amazonaws.com
@@ -83,6 +95,7 @@ commons:
     dbSchemaPurpose: test_purpose
     dbSchemaPurposeTemplate: test_purpose_template
     dbSchemaTenant: test_tenant
+    dbSchemaTenantV3: test_tenant_v3
     dbUseSsl: "true"
   redis:
     redisHost: redis.test.svc.cluster.local
@@ -117,6 +130,7 @@ commons:
     inAppNotificationManagerUrl: http://interop-be-in-app-notification-manager.test.svc.cluster.local:8088
     notificationConfigProcessUrl: http://interop-be-notification-config-process.test.svc.cluster.local:8088
     notifierUrl: http://interop-be-notifier.test.svc.cluster.local:8088/notifier/1.0
+    piiValidatorUrl: http://interop-be-pii-validator.test.svc.cluster.local:8088
     purposeProcessUrl: http://interop-be-purpose-process.test.svc.cluster.local:8088
     purposeTemplateProcessUrl: http://interop-be-purpose-template-process.test.svc.cluster.local:8088
     tenantProcessUrl: http://interop-be-tenant-process.test.svc.cluster.local:8088
